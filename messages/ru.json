@@ -313,5 +313,15 @@
 			"empty": "Эпохи не найдены",
 			"ongoing": "по н. в."
 		}
+	},
+	"squadsPage": {
+		"badge": "Комьюнити",
+		"title": "Сквады",
+		"description": "Групповые форматы: марафоны, турниры и совместные проекты наших стримеров.",
+		"stats": {
+			"squads": "{count, plural, one {# сквад} few {# сквада} many {# сквадов} other {# сквада}}",
+			"streamers": "{count, plural, one {# стример} few {# стримера} many {# стримеров} other {# стримера}}",
+			"epochs": "{count, plural, one {# эпоха} few {# эпохи} many {# эпох} other {# эпохи}}"
+		}
 	}
 }

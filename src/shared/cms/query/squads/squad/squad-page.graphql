@@ -1,4 +1,4 @@
-query GetSquadPage($slug: String) {
+﻿query GetSquadPage($slug: String) {
 	Squads(where: { slug: { equals: $slug } }, limit: 1) {
 		docs {
 			id
@@ -14,11 +14,11 @@ query GetSquadPage($slug: String) {
 			}
 			history
 
-			currentMembers: members(where: { leaveDate: { exists: false } }) {
+			currentMembers: members(where: { leftAt: { exists: false } }) {
 				docs {
 					id
 					role
-					joinDate
+					joinedAt
 					streamer {
 						id
 						name
@@ -31,12 +31,12 @@ query GetSquadPage($slug: String) {
 				}
 			}
 
-			pastMembers: members(where: { leaveDate: { exists: true } }) {
+			pastMembers: members(where: { leftAt: { exists: true } }) {
 				docs {
 					id
 					role
-					joinDate
-					leaveDate
+					joinedAt
+					leftAt
 					streamer {
 						id
 						name

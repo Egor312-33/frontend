@@ -3,8 +3,10 @@ import Link from 'next/link'
 
 import { cn } from '@/components/lib/utils'
 
-import type { Event } from '@/payload-types'
 import { formatDate } from '@/utils/format-date'
+import { getMediaCMS } from '@/utils/get-media-source'
+
+import type { EventsPageEvent } from './types'
 
 const EVENT_TYPE_LABELS: Record<string, string> = {
 	stream: 'Стрим',
@@ -23,17 +25,11 @@ const EVENT_TYPE_STYLES: Record<string, string> = {
 }
 
 type EventCardProps = {
-	event: Event
-}
-
-function getFirstYoutubeId(event: Event) {
-	const block = event.contentBlocks?.find(b => b.blockType === 'eventYoutube')
-	if (!block || block.blockType !== 'eventYoutube') return null
-	return block.url?.match(/(?:youtu\.be\/|watch\?v=|embed\/|shorts\/)([\w-]{11})/)?.[1] ?? null
+	event: EventsPageEvent
 }
 
 export function EventCard({ event }: EventCardProps) {
-	const videoId = getFirstYoutubeId(event)
+	const coverUrl = event.cover?.url ?? null
 
 	return (
 		<Link href={`/events/${event.id}`} className='group block'>
@@ -45,24 +41,12 @@ export function EventCard({ event }: EventCardProps) {
 			>
 				{/* Превью */}
 				<div className='bg-muted/50 relative aspect-video w-full overflow-hidden'>
-					{videoId ? (
-						<>
-							<img
-								src={`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`}
-								alt={event.title}
-								className='h-full w-full object-cover transition-transform duration-500 group-hover:scale-105'
-								onError={e => {
-									;(e.target as HTMLImageElement).src =
-										`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
-								}}
-							/>
-							<div className='absolute inset-0 bg-gradient-to-t from-black/60 to-transparent' />
-							<div className='absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100'>
-								<div className='bg-primary/90 flex h-12 w-12 items-center justify-center rounded-full shadow-lg'>
-									<Youtube className='text-primary-foreground h-5 w-5' />
-								</div>
-							</div>
-						</>
+					{coverUrl ? (
+						<img
+							src={getMediaCMS(coverUrl)}
+							alt={event.cover?.alt ?? event.title}
+							className='h-full w-full object-cover transition-transform duration-500 group-hover:scale-105'
+						/>
 					) : (
 						<div className='flex h-full items-center justify-center'>
 							<span className='text-muted-foreground/20 text-5xl font-black tracking-tighter'>
@@ -97,7 +81,7 @@ export function EventCard({ event }: EventCardProps) {
 						</p>
 					)}
 
-					{videoId && (
+					{event.videoSlug && (
 						<div className='mt-auto flex items-center gap-1.5 pt-1'>
 							<Youtube className='text-muted-foreground h-3 w-3' />
 							<span className='text-muted-foreground text-[10px]'>Есть видео</span>

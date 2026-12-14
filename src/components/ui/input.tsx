@@ -5,7 +5,7 @@ import { forwardRef, useId } from 'react'
 import { cn } from '../lib/utils'
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
-	label: string
+	label?: string
 	icon?: ReactNode
 	error?: string
 }
@@ -15,9 +15,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 		const id = useId()
 		return (
 			<div className='flex w-full flex-col gap-1.5'>
-				<label htmlFor={id} className='text-foreground text-left text-sm font-semibold'>
-					{label}
-				</label>
+				{label && (
+					<label htmlFor={id} className='text-foreground text-left text-sm font-semibold'>
+						{label}
+					</label>
+				)}
 
 				<div className='relative'>
 					{icon && (

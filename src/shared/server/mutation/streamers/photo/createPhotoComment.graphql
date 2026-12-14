@@ -1,0 +1,15 @@
+# src/shared/server/mutation/streamers/photo/createPhotoComment.graphql
+mutation CreatePhotoComment($input: CreatePhotoCommentInput!) {
+	createPhotoComment(input: $input) {
+		id
+		text
+		createdAt
+		isMine
+		author {
+			id
+			userName
+			displayName
+			avatar
+		}
+	}
+}

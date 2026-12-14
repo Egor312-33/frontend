@@ -92,7 +92,7 @@ export function CropModal({
 				</>
 			}
 		>
-			<div className='relative w-full overflow-hidden rounded-xl bg-black' style={{ height: height ?? width }}>
+			<div className='relative w-full overflow-hidden rounded-xl bg-overlay-bg' style={{ height: height ?? width }}>
 				<Cropper
 					image={imageSrc}
 					crop={crop}

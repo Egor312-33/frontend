@@ -6,8 +6,7 @@ import { useMemo, useState } from 'react'
 import { cn } from '@/components/lib/utils'
 
 import { EventCard } from './EventCard'
-import type { Event } from '@/payload-types'
-import { formatDate } from '@/utils/format-date'
+import type { EventsPageEvent } from './types'
 
 const EVENT_TYPES = [
 	{ key: 'all', label: 'Все' },
@@ -21,7 +20,7 @@ const EVENT_TYPES = [
 type FilterKey = (typeof EVENT_TYPES)[number]['key']
 
 type EventsTabProps = {
-	events: Event[]
+	events: EventsPageEvent[]
 }
 
 export function EventsTab({ events }: EventsTabProps) {

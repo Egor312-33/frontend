@@ -6,7 +6,7 @@ import { useEffect } from 'react'
 
 import { cn } from '../lib/utils'
 
-import { formatDate } from '@/utils/format-date'
+import { formatDateClient } from '@/utils/format-date-client'
 
 export type SquadStatsData = {
 	totalMembers: number
@@ -27,7 +27,9 @@ const TONE_ICON = {
 
 type StatItem = {
 	label: string
-	key: keyof SquadStatsData
+	key: {
+		[K in keyof SquadStatsData]: SquadStatsData[K] extends number ? K : never
+	}[keyof SquadStatsData]
 	icon: LucideIcon
 	tone: keyof typeof TONE_ICON
 }
@@ -91,7 +93,7 @@ export function SquadStats({ stats }: { stats: SquadStatsData }) {
 						<span>
 							первый —{' '}
 							<span className='text-card-foreground font-semibold drop-shadow'>
-								{formatDate(stats.firstEventDate)}
+								{formatDateClient(stats.firstEventDate)}
 							</span>
 						</span>
 					)}
@@ -99,7 +101,7 @@ export function SquadStats({ stats }: { stats: SquadStatsData }) {
 						<span>
 							последний —{' '}
 							<span className='text-card-foreground font-semibold drop-shadow'>
-								{formatDate(stats.lastEventDate)}
+								{formatDateClient(stats.lastEventDate)}
 							</span>
 						</span>
 					)}

@@ -7,9 +7,9 @@ import { SQUAD_ROLE, SQUAD_ROLE_FALLBACK_TONE } from '@/components/lib/squad/rol
 import { cn } from '@/components/lib/utils'
 import { InfoModal } from '@/components/ui/modal/infoModal'
 
-import type { SquadMemberPopulated } from '@/types/squad'
+import type { BlockssquadHistory } from '@/components/blocks/blocks.types'
 
-import { formatDate } from '@/utils/format-date'
+import { formatDateClient } from '@/utils/format-date-client'
 
 export function SquadHistoryModal({
 	isOpen,
@@ -19,10 +19,10 @@ export function SquadHistoryModal({
 }: {
 	isOpen: boolean
 	onClose: () => void
-	memberships: SquadMemberPopulated[]
+	memberships: BlockssquadHistory
 	streamerName?: string
 }) {
-	const totalSquads = new Set(memberships.map(m => m.squad.id)).size
+	const totalSquads = new Set(memberships.map(m => m.squad?.id)).size
 
 	return (
 		<InfoModal
@@ -48,14 +48,16 @@ export function SquadHistoryModal({
 					/>
 					{memberships.map(m => {
 						const squad = m.squad
-						const active = !m.leaveDate
-						const logoUrl = squad.logo.url
-						const logoAlt = squad.logo.alt
+					if (!squad) return null
+
+						const active = !m.leftAt
+						const logoUrl = squad.logo?.url
+						const logoAlt = squad.logo?.alt
 						const roleStyle = m.role ? SQUAD_ROLE[m.role].style : SQUAD_ROLE_FALLBACK_TONE
 						const roleLabel = m.role ? SQUAD_ROLE[m.role].label : '—'
 
 						return (
-							<li key={m.id ?? `${m.joinDate}-${squad.id}`} className='relative'>
+							<li key={m.id ?? `${m.joinedAt}-${squad.id}`} className='relative'>
 								<span
 									className={cn(
 										'border-background absolute top-3 -left-6 h-3 w-3 rounded-full border-2',
@@ -102,8 +104,8 @@ export function SquadHistoryModal({
 											<div className='text-muted-foreground mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs'>
 												<span className='inline-flex items-center gap-1'>
 													<CalendarRange className='h-3 w-3' />
-													{m.joinDate ? formatDate(m.joinDate) : '—'} —{' '}
-													{m.leaveDate ? formatDate(m.leaveDate) : 'по сей день'}
+													{m.joinedAt ? formatDateClient(m.joinedAt) : '—'} —{' '}
+													{m.leftAt ? formatDateClient(m.leftAt) : 'по сей день'}
 												</span>
 											</div>
 										</div>

@@ -29,15 +29,24 @@ export type Access = {
   canAccessAdmin: Scalars['Boolean']['output'];
   epoch_participants?: Maybe<Epoch_ParticipantsAccess>;
   epochs?: Maybe<EpochsAccess>;
+  event_streamers?: Maybe<Event_StreamersAccess>;
   events?: Maybe<EventsAccess>;
   media?: Maybe<MediaAccess>;
   payload_kv?: Maybe<Payload_KvAccess>;
   payload_locked_documents?: Maybe<Payload_Locked_DocumentsAccess>;
   payload_preferences?: Maybe<Payload_PreferencesAccess>;
+  photo_album_photos?: Maybe<Photo_Album_PhotosAccess>;
+  photo_albums?: Maybe<Photo_AlbumsAccess>;
+  photo_epochs?: Maybe<Photo_EpochsAccess>;
+  photo_squads?: Maybe<Photo_SquadsAccess>;
+  photo_streamers?: Maybe<Photo_StreamersAccess>;
+  photos?: Maybe<PhotosAccess>;
   reviews?: Maybe<ReviewsAccess>;
   squad_members?: Maybe<Squad_MembersAccess>;
   squads?: Maybe<SquadsAccess>;
+  stream_grid_streamers?: Maybe<Stream_Grid_StreamersAccess>;
   stream_grids?: Maybe<Stream_GridsAccess>;
+  streamer_nicknames?: Maybe<Streamer_NicknamesAccess>;
   streamers?: Maybe<StreamersAccess>;
   users?: Maybe<UsersAccess>;
 };
@@ -89,13 +98,15 @@ export type EpochParticipant = {
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   epoch?: Maybe<Epoch>;
   id: Scalars['Int']['output'];
-  roleInEpoch: EpochParticipant_RoleInEpoch;
+  joinedAt?: Maybe<Scalars['DateTime']['output']>;
+  leftAt?: Maybe<Scalars['DateTime']['output']>;
+  role: EpochParticipant_Role;
   streamer?: Maybe<Streamer>;
   styleStrategy?: Maybe<EpochParticipant_StyleStrategy>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
 };
 
-export enum EpochParticipantUpdate_RoleInEpoch_MutationInput {
+export enum EpochParticipantUpdate_Role_MutationInput {
   CoreMember = 'core_member',
   ExMember = 'ex_member',
   Guest = 'guest',
@@ -137,7 +148,29 @@ export type EpochParticipant_Id_Operator = {
   not_equals?: InputMaybe<Scalars['Int']['input']>;
 };
 
-export enum EpochParticipant_RoleInEpoch {
+export type EpochParticipant_JoinedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type EpochParticipant_LeftAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export enum EpochParticipant_Role {
   CoreMember = 'core_member',
   ExMember = 'ex_member',
   Guest = 'guest',
@@ -145,7 +178,7 @@ export enum EpochParticipant_RoleInEpoch {
   Secondary = 'secondary'
 }
 
-export enum EpochParticipant_RoleInEpoch_Input {
+export enum EpochParticipant_Role_Input {
   CoreMember = 'core_member',
   ExMember = 'ex_member',
   Guest = 'guest',
@@ -153,7 +186,7 @@ export enum EpochParticipant_RoleInEpoch_Input {
   Secondary = 'secondary'
 }
 
-export enum EpochParticipant_RoleInEpoch_MutationInput {
+export enum EpochParticipant_Role_MutationInput {
   CoreMember = 'core_member',
   ExMember = 'ex_member',
   Guest = 'guest',
@@ -161,12 +194,12 @@ export enum EpochParticipant_RoleInEpoch_MutationInput {
   Secondary = 'secondary'
 }
 
-export type EpochParticipant_RoleInEpoch_Operator = {
-  all?: InputMaybe<Array<InputMaybe<EpochParticipant_RoleInEpoch_Input>>>;
-  equals?: InputMaybe<EpochParticipant_RoleInEpoch_Input>;
-  in?: InputMaybe<Array<InputMaybe<EpochParticipant_RoleInEpoch_Input>>>;
-  not_equals?: InputMaybe<EpochParticipant_RoleInEpoch_Input>;
-  not_in?: InputMaybe<Array<InputMaybe<EpochParticipant_RoleInEpoch_Input>>>;
+export type EpochParticipant_Role_Operator = {
+  all?: InputMaybe<Array<InputMaybe<EpochParticipant_Role_Input>>>;
+  equals?: InputMaybe<EpochParticipant_Role_Input>;
+  in?: InputMaybe<Array<InputMaybe<EpochParticipant_Role_Input>>>;
+  not_equals?: InputMaybe<EpochParticipant_Role_Input>;
+  not_in?: InputMaybe<Array<InputMaybe<EpochParticipant_Role_Input>>>;
 };
 
 export type EpochParticipant_Streamer_Operator = {
@@ -218,7 +251,9 @@ export type EpochParticipant_Where = {
   createdAt?: InputMaybe<EpochParticipant_CreatedAt_Operator>;
   epoch?: InputMaybe<EpochParticipant_Epoch_Operator>;
   id?: InputMaybe<EpochParticipant_Id_Operator>;
-  roleInEpoch?: InputMaybe<EpochParticipant_RoleInEpoch_Operator>;
+  joinedAt?: InputMaybe<EpochParticipant_JoinedAt_Operator>;
+  leftAt?: InputMaybe<EpochParticipant_LeftAt_Operator>;
+  role?: InputMaybe<EpochParticipant_Role_Operator>;
   streamer?: InputMaybe<EpochParticipant_Streamer_Operator>;
   styleStrategy?: InputMaybe<EpochParticipant_StyleStrategy_Operator>;
   updatedAt?: InputMaybe<EpochParticipant_UpdatedAt_Operator>;
@@ -230,7 +265,9 @@ export type EpochParticipant_Where_And = {
   createdAt?: InputMaybe<EpochParticipant_CreatedAt_Operator>;
   epoch?: InputMaybe<EpochParticipant_Epoch_Operator>;
   id?: InputMaybe<EpochParticipant_Id_Operator>;
-  roleInEpoch?: InputMaybe<EpochParticipant_RoleInEpoch_Operator>;
+  joinedAt?: InputMaybe<EpochParticipant_JoinedAt_Operator>;
+  leftAt?: InputMaybe<EpochParticipant_LeftAt_Operator>;
+  role?: InputMaybe<EpochParticipant_Role_Operator>;
   streamer?: InputMaybe<EpochParticipant_Streamer_Operator>;
   styleStrategy?: InputMaybe<EpochParticipant_StyleStrategy_Operator>;
   updatedAt?: InputMaybe<EpochParticipant_UpdatedAt_Operator>;
@@ -242,7 +279,9 @@ export type EpochParticipant_Where_Or = {
   createdAt?: InputMaybe<EpochParticipant_CreatedAt_Operator>;
   epoch?: InputMaybe<EpochParticipant_Epoch_Operator>;
   id?: InputMaybe<EpochParticipant_Id_Operator>;
-  roleInEpoch?: InputMaybe<EpochParticipant_RoleInEpoch_Operator>;
+  joinedAt?: InputMaybe<EpochParticipant_JoinedAt_Operator>;
+  leftAt?: InputMaybe<EpochParticipant_LeftAt_Operator>;
+  role?: InputMaybe<EpochParticipant_Role_Operator>;
   streamer?: InputMaybe<EpochParticipant_Streamer_Operator>;
   styleStrategy?: InputMaybe<EpochParticipant_StyleStrategy_Operator>;
   updatedAt?: InputMaybe<EpochParticipant_UpdatedAt_Operator>;
@@ -291,7 +330,9 @@ export type EpochParticipantsDocAccessFields = {
   __typename?: 'EpochParticipantsDocAccessFields';
   createdAt?: Maybe<EpochParticipantsDocAccessFields_CreatedAt>;
   epoch?: Maybe<EpochParticipantsDocAccessFields_Epoch>;
-  roleInEpoch?: Maybe<EpochParticipantsDocAccessFields_RoleInEpoch>;
+  joinedAt?: Maybe<EpochParticipantsDocAccessFields_JoinedAt>;
+  leftAt?: Maybe<EpochParticipantsDocAccessFields_LeftAt>;
+  role?: Maybe<EpochParticipantsDocAccessFields_Role>;
   streamer?: Maybe<EpochParticipantsDocAccessFields_Streamer>;
   styleStrategy?: Maybe<EpochParticipantsDocAccessFields_StyleStrategy>;
   updatedAt?: Maybe<EpochParticipantsDocAccessFields_UpdatedAt>;
@@ -353,31 +394,87 @@ export type EpochParticipantsDocAccessFields_Epoch_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type EpochParticipantsDocAccessFields_RoleInEpoch = {
-  __typename?: 'EpochParticipantsDocAccessFields_roleInEpoch';
-  create?: Maybe<EpochParticipantsDocAccessFields_RoleInEpoch_Create>;
-  delete?: Maybe<EpochParticipantsDocAccessFields_RoleInEpoch_Delete>;
-  read?: Maybe<EpochParticipantsDocAccessFields_RoleInEpoch_Read>;
-  update?: Maybe<EpochParticipantsDocAccessFields_RoleInEpoch_Update>;
+export type EpochParticipantsDocAccessFields_JoinedAt = {
+  __typename?: 'EpochParticipantsDocAccessFields_joinedAt';
+  create?: Maybe<EpochParticipantsDocAccessFields_JoinedAt_Create>;
+  delete?: Maybe<EpochParticipantsDocAccessFields_JoinedAt_Delete>;
+  read?: Maybe<EpochParticipantsDocAccessFields_JoinedAt_Read>;
+  update?: Maybe<EpochParticipantsDocAccessFields_JoinedAt_Update>;
 };
 
-export type EpochParticipantsDocAccessFields_RoleInEpoch_Create = {
-  __typename?: 'EpochParticipantsDocAccessFields_roleInEpoch_Create';
+export type EpochParticipantsDocAccessFields_JoinedAt_Create = {
+  __typename?: 'EpochParticipantsDocAccessFields_joinedAt_Create';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EpochParticipantsDocAccessFields_RoleInEpoch_Delete = {
-  __typename?: 'EpochParticipantsDocAccessFields_roleInEpoch_Delete';
+export type EpochParticipantsDocAccessFields_JoinedAt_Delete = {
+  __typename?: 'EpochParticipantsDocAccessFields_joinedAt_Delete';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EpochParticipantsDocAccessFields_RoleInEpoch_Read = {
-  __typename?: 'EpochParticipantsDocAccessFields_roleInEpoch_Read';
+export type EpochParticipantsDocAccessFields_JoinedAt_Read = {
+  __typename?: 'EpochParticipantsDocAccessFields_joinedAt_Read';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EpochParticipantsDocAccessFields_RoleInEpoch_Update = {
-  __typename?: 'EpochParticipantsDocAccessFields_roleInEpoch_Update';
+export type EpochParticipantsDocAccessFields_JoinedAt_Update = {
+  __typename?: 'EpochParticipantsDocAccessFields_joinedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsDocAccessFields_LeftAt = {
+  __typename?: 'EpochParticipantsDocAccessFields_leftAt';
+  create?: Maybe<EpochParticipantsDocAccessFields_LeftAt_Create>;
+  delete?: Maybe<EpochParticipantsDocAccessFields_LeftAt_Delete>;
+  read?: Maybe<EpochParticipantsDocAccessFields_LeftAt_Read>;
+  update?: Maybe<EpochParticipantsDocAccessFields_LeftAt_Update>;
+};
+
+export type EpochParticipantsDocAccessFields_LeftAt_Create = {
+  __typename?: 'EpochParticipantsDocAccessFields_leftAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsDocAccessFields_LeftAt_Delete = {
+  __typename?: 'EpochParticipantsDocAccessFields_leftAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsDocAccessFields_LeftAt_Read = {
+  __typename?: 'EpochParticipantsDocAccessFields_leftAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsDocAccessFields_LeftAt_Update = {
+  __typename?: 'EpochParticipantsDocAccessFields_leftAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsDocAccessFields_Role = {
+  __typename?: 'EpochParticipantsDocAccessFields_role';
+  create?: Maybe<EpochParticipantsDocAccessFields_Role_Create>;
+  delete?: Maybe<EpochParticipantsDocAccessFields_Role_Delete>;
+  read?: Maybe<EpochParticipantsDocAccessFields_Role_Read>;
+  update?: Maybe<EpochParticipantsDocAccessFields_Role_Update>;
+};
+
+export type EpochParticipantsDocAccessFields_Role_Create = {
+  __typename?: 'EpochParticipantsDocAccessFields_role_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsDocAccessFields_Role_Delete = {
+  __typename?: 'EpochParticipantsDocAccessFields_role_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsDocAccessFields_Role_Read = {
+  __typename?: 'EpochParticipantsDocAccessFields_role_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsDocAccessFields_Role_Update = {
+  __typename?: 'EpochParticipantsDocAccessFields_role_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -469,7 +566,9 @@ export type EpochParticipantsFields = {
   __typename?: 'EpochParticipantsFields';
   createdAt?: Maybe<EpochParticipantsFields_CreatedAt>;
   epoch?: Maybe<EpochParticipantsFields_Epoch>;
-  roleInEpoch?: Maybe<EpochParticipantsFields_RoleInEpoch>;
+  joinedAt?: Maybe<EpochParticipantsFields_JoinedAt>;
+  leftAt?: Maybe<EpochParticipantsFields_LeftAt>;
+  role?: Maybe<EpochParticipantsFields_Role>;
   streamer?: Maybe<EpochParticipantsFields_Streamer>;
   styleStrategy?: Maybe<EpochParticipantsFields_StyleStrategy>;
   updatedAt?: Maybe<EpochParticipantsFields_UpdatedAt>;
@@ -531,31 +630,87 @@ export type EpochParticipantsFields_Epoch_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type EpochParticipantsFields_RoleInEpoch = {
-  __typename?: 'EpochParticipantsFields_roleInEpoch';
-  create?: Maybe<EpochParticipantsFields_RoleInEpoch_Create>;
-  delete?: Maybe<EpochParticipantsFields_RoleInEpoch_Delete>;
-  read?: Maybe<EpochParticipantsFields_RoleInEpoch_Read>;
-  update?: Maybe<EpochParticipantsFields_RoleInEpoch_Update>;
+export type EpochParticipantsFields_JoinedAt = {
+  __typename?: 'EpochParticipantsFields_joinedAt';
+  create?: Maybe<EpochParticipantsFields_JoinedAt_Create>;
+  delete?: Maybe<EpochParticipantsFields_JoinedAt_Delete>;
+  read?: Maybe<EpochParticipantsFields_JoinedAt_Read>;
+  update?: Maybe<EpochParticipantsFields_JoinedAt_Update>;
 };
 
-export type EpochParticipantsFields_RoleInEpoch_Create = {
-  __typename?: 'EpochParticipantsFields_roleInEpoch_Create';
+export type EpochParticipantsFields_JoinedAt_Create = {
+  __typename?: 'EpochParticipantsFields_joinedAt_Create';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EpochParticipantsFields_RoleInEpoch_Delete = {
-  __typename?: 'EpochParticipantsFields_roleInEpoch_Delete';
+export type EpochParticipantsFields_JoinedAt_Delete = {
+  __typename?: 'EpochParticipantsFields_joinedAt_Delete';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EpochParticipantsFields_RoleInEpoch_Read = {
-  __typename?: 'EpochParticipantsFields_roleInEpoch_Read';
+export type EpochParticipantsFields_JoinedAt_Read = {
+  __typename?: 'EpochParticipantsFields_joinedAt_Read';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EpochParticipantsFields_RoleInEpoch_Update = {
-  __typename?: 'EpochParticipantsFields_roleInEpoch_Update';
+export type EpochParticipantsFields_JoinedAt_Update = {
+  __typename?: 'EpochParticipantsFields_joinedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsFields_LeftAt = {
+  __typename?: 'EpochParticipantsFields_leftAt';
+  create?: Maybe<EpochParticipantsFields_LeftAt_Create>;
+  delete?: Maybe<EpochParticipantsFields_LeftAt_Delete>;
+  read?: Maybe<EpochParticipantsFields_LeftAt_Read>;
+  update?: Maybe<EpochParticipantsFields_LeftAt_Update>;
+};
+
+export type EpochParticipantsFields_LeftAt_Create = {
+  __typename?: 'EpochParticipantsFields_leftAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsFields_LeftAt_Delete = {
+  __typename?: 'EpochParticipantsFields_leftAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsFields_LeftAt_Read = {
+  __typename?: 'EpochParticipantsFields_leftAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsFields_LeftAt_Update = {
+  __typename?: 'EpochParticipantsFields_leftAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsFields_Role = {
+  __typename?: 'EpochParticipantsFields_role';
+  create?: Maybe<EpochParticipantsFields_Role_Create>;
+  delete?: Maybe<EpochParticipantsFields_Role_Delete>;
+  read?: Maybe<EpochParticipantsFields_Role_Read>;
+  update?: Maybe<EpochParticipantsFields_Role_Update>;
+};
+
+export type EpochParticipantsFields_Role_Create = {
+  __typename?: 'EpochParticipantsFields_role_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsFields_Role_Delete = {
+  __typename?: 'EpochParticipantsFields_role_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsFields_Role_Read = {
+  __typename?: 'EpochParticipantsFields_role_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EpochParticipantsFields_Role_Update = {
+  __typename?: 'EpochParticipantsFields_role_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -1741,53 +1896,417 @@ export type EpochsUpdateDocAccess = {
 
 export type Event = {
   __typename?: 'Event';
-  contentBlocks?: Maybe<Array<Event_ContentBlocks>>;
-  coverImage?: Maybe<Media>;
+  cover?: Maybe<Media>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   date: Scalars['DateTime']['output'];
   description?: Maybe<Scalars['String']['output']>;
   epoch?: Maybe<Epoch>;
   grid?: Maybe<StreamGrid>;
   id: Scalars['Int']['output'];
-  streamersPresent?: Maybe<Array<Streamer>>;
+  streamers?: Maybe<Event_Streamers>;
   title: Scalars['String']['output'];
   type: Event_Type;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
   videoSlug?: Maybe<Scalars['String']['output']>;
 };
 
-export type EventQuote = {
-  __typename?: 'EventQuote';
-  author?: Maybe<Scalars['String']['output']>;
-  blockName?: Maybe<Scalars['String']['output']>;
-  blockType?: Maybe<Scalars['String']['output']>;
-  id?: Maybe<Scalars['String']['output']>;
-  text: Scalars['String']['output'];
+
+export type EventStreamersArgs = {
+  count?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  where?: InputMaybe<EventStreamer_Where>;
 };
 
-export type EventReport = {
-  __typename?: 'EventReport';
-  blockName?: Maybe<Scalars['String']['output']>;
-  blockType?: Maybe<Scalars['String']['output']>;
-  htmlReport?: Maybe<Scalars['JSON']['output']>;
-  id?: Maybe<Scalars['String']['output']>;
-  title?: Maybe<Scalars['String']['output']>;
+export type EventStreamer = {
+  __typename?: 'EventStreamer';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  event?: Maybe<Event>;
+  id: Scalars['Int']['output'];
+  streamer?: Maybe<Streamer>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
 };
 
-
-export type EventReportHtmlReportArgs = {
-  depth?: InputMaybe<Scalars['Int']['input']>;
+export type EventStreamer_CreatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
 };
 
-export type EventSmc = {
-  __typename?: 'EventSMC';
-  blockName?: Maybe<Scalars['String']['output']>;
-  blockType?: Maybe<Scalars['String']['output']>;
-  caption?: Maybe<Scalars['String']['output']>;
-  id?: Maybe<Scalars['String']['output']>;
-  videoId?: Maybe<Scalars['String']['output']>;
-  videoSlug: Scalars['String']['output'];
-  videoTitle?: Maybe<Scalars['String']['output']>;
+export type EventStreamer_Event_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type EventStreamer_Id_Operator = {
+  equals?: InputMaybe<Scalars['Int']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['Int']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  less_than?: InputMaybe<Scalars['Int']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  not_equals?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type EventStreamer_Streamer_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type EventStreamer_UpdatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type EventStreamer_Where = {
+  AND?: InputMaybe<Array<InputMaybe<EventStreamer_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<EventStreamer_Where_Or>>>;
+  createdAt?: InputMaybe<EventStreamer_CreatedAt_Operator>;
+  event?: InputMaybe<EventStreamer_Event_Operator>;
+  id?: InputMaybe<EventStreamer_Id_Operator>;
+  streamer?: InputMaybe<EventStreamer_Streamer_Operator>;
+  updatedAt?: InputMaybe<EventStreamer_UpdatedAt_Operator>;
+};
+
+export type EventStreamer_Where_And = {
+  AND?: InputMaybe<Array<InputMaybe<EventStreamer_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<EventStreamer_Where_Or>>>;
+  createdAt?: InputMaybe<EventStreamer_CreatedAt_Operator>;
+  event?: InputMaybe<EventStreamer_Event_Operator>;
+  id?: InputMaybe<EventStreamer_Id_Operator>;
+  streamer?: InputMaybe<EventStreamer_Streamer_Operator>;
+  updatedAt?: InputMaybe<EventStreamer_UpdatedAt_Operator>;
+};
+
+export type EventStreamer_Where_Or = {
+  AND?: InputMaybe<Array<InputMaybe<EventStreamer_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<EventStreamer_Where_Or>>>;
+  createdAt?: InputMaybe<EventStreamer_CreatedAt_Operator>;
+  event?: InputMaybe<EventStreamer_Event_Operator>;
+  id?: InputMaybe<EventStreamer_Id_Operator>;
+  streamer?: InputMaybe<EventStreamer_Streamer_Operator>;
+  updatedAt?: InputMaybe<EventStreamer_UpdatedAt_Operator>;
+};
+
+export type EventStreamers = {
+  __typename?: 'EventStreamers';
+  docs: Array<EventStreamer>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPrevPage: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  nextPage?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  page: Scalars['Int']['output'];
+  pagingCounter: Scalars['Int']['output'];
+  prevPage?: Maybe<Scalars['Int']['output']>;
+  totalDocs: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type EventStreamersCreateAccess = {
+  __typename?: 'EventStreamersCreateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type EventStreamersCreateDocAccess = {
+  __typename?: 'EventStreamersCreateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type EventStreamersDeleteAccess = {
+  __typename?: 'EventStreamersDeleteAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type EventStreamersDeleteDocAccess = {
+  __typename?: 'EventStreamersDeleteDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type EventStreamersDocAccessFields = {
+  __typename?: 'EventStreamersDocAccessFields';
+  createdAt?: Maybe<EventStreamersDocAccessFields_CreatedAt>;
+  event?: Maybe<EventStreamersDocAccessFields_Event>;
+  streamer?: Maybe<EventStreamersDocAccessFields_Streamer>;
+  updatedAt?: Maybe<EventStreamersDocAccessFields_UpdatedAt>;
+};
+
+export type EventStreamersDocAccessFields_CreatedAt = {
+  __typename?: 'EventStreamersDocAccessFields_createdAt';
+  create?: Maybe<EventStreamersDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<EventStreamersDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<EventStreamersDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<EventStreamersDocAccessFields_CreatedAt_Update>;
+};
+
+export type EventStreamersDocAccessFields_CreatedAt_Create = {
+  __typename?: 'EventStreamersDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'EventStreamersDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_CreatedAt_Read = {
+  __typename?: 'EventStreamersDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_CreatedAt_Update = {
+  __typename?: 'EventStreamersDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_Event = {
+  __typename?: 'EventStreamersDocAccessFields_event';
+  create?: Maybe<EventStreamersDocAccessFields_Event_Create>;
+  delete?: Maybe<EventStreamersDocAccessFields_Event_Delete>;
+  read?: Maybe<EventStreamersDocAccessFields_Event_Read>;
+  update?: Maybe<EventStreamersDocAccessFields_Event_Update>;
+};
+
+export type EventStreamersDocAccessFields_Event_Create = {
+  __typename?: 'EventStreamersDocAccessFields_event_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_Event_Delete = {
+  __typename?: 'EventStreamersDocAccessFields_event_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_Event_Read = {
+  __typename?: 'EventStreamersDocAccessFields_event_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_Event_Update = {
+  __typename?: 'EventStreamersDocAccessFields_event_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_Streamer = {
+  __typename?: 'EventStreamersDocAccessFields_streamer';
+  create?: Maybe<EventStreamersDocAccessFields_Streamer_Create>;
+  delete?: Maybe<EventStreamersDocAccessFields_Streamer_Delete>;
+  read?: Maybe<EventStreamersDocAccessFields_Streamer_Read>;
+  update?: Maybe<EventStreamersDocAccessFields_Streamer_Update>;
+};
+
+export type EventStreamersDocAccessFields_Streamer_Create = {
+  __typename?: 'EventStreamersDocAccessFields_streamer_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_Streamer_Delete = {
+  __typename?: 'EventStreamersDocAccessFields_streamer_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_Streamer_Read = {
+  __typename?: 'EventStreamersDocAccessFields_streamer_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_Streamer_Update = {
+  __typename?: 'EventStreamersDocAccessFields_streamer_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_UpdatedAt = {
+  __typename?: 'EventStreamersDocAccessFields_updatedAt';
+  create?: Maybe<EventStreamersDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<EventStreamersDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<EventStreamersDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<EventStreamersDocAccessFields_UpdatedAt_Update>;
+};
+
+export type EventStreamersDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'EventStreamersDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'EventStreamersDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'EventStreamersDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'EventStreamersDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields = {
+  __typename?: 'EventStreamersFields';
+  createdAt?: Maybe<EventStreamersFields_CreatedAt>;
+  event?: Maybe<EventStreamersFields_Event>;
+  streamer?: Maybe<EventStreamersFields_Streamer>;
+  updatedAt?: Maybe<EventStreamersFields_UpdatedAt>;
+};
+
+export type EventStreamersFields_CreatedAt = {
+  __typename?: 'EventStreamersFields_createdAt';
+  create?: Maybe<EventStreamersFields_CreatedAt_Create>;
+  delete?: Maybe<EventStreamersFields_CreatedAt_Delete>;
+  read?: Maybe<EventStreamersFields_CreatedAt_Read>;
+  update?: Maybe<EventStreamersFields_CreatedAt_Update>;
+};
+
+export type EventStreamersFields_CreatedAt_Create = {
+  __typename?: 'EventStreamersFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_CreatedAt_Delete = {
+  __typename?: 'EventStreamersFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_CreatedAt_Read = {
+  __typename?: 'EventStreamersFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_CreatedAt_Update = {
+  __typename?: 'EventStreamersFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_Event = {
+  __typename?: 'EventStreamersFields_event';
+  create?: Maybe<EventStreamersFields_Event_Create>;
+  delete?: Maybe<EventStreamersFields_Event_Delete>;
+  read?: Maybe<EventStreamersFields_Event_Read>;
+  update?: Maybe<EventStreamersFields_Event_Update>;
+};
+
+export type EventStreamersFields_Event_Create = {
+  __typename?: 'EventStreamersFields_event_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_Event_Delete = {
+  __typename?: 'EventStreamersFields_event_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_Event_Read = {
+  __typename?: 'EventStreamersFields_event_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_Event_Update = {
+  __typename?: 'EventStreamersFields_event_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_Streamer = {
+  __typename?: 'EventStreamersFields_streamer';
+  create?: Maybe<EventStreamersFields_Streamer_Create>;
+  delete?: Maybe<EventStreamersFields_Streamer_Delete>;
+  read?: Maybe<EventStreamersFields_Streamer_Read>;
+  update?: Maybe<EventStreamersFields_Streamer_Update>;
+};
+
+export type EventStreamersFields_Streamer_Create = {
+  __typename?: 'EventStreamersFields_streamer_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_Streamer_Delete = {
+  __typename?: 'EventStreamersFields_streamer_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_Streamer_Read = {
+  __typename?: 'EventStreamersFields_streamer_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_Streamer_Update = {
+  __typename?: 'EventStreamersFields_streamer_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_UpdatedAt = {
+  __typename?: 'EventStreamersFields_updatedAt';
+  create?: Maybe<EventStreamersFields_UpdatedAt_Create>;
+  delete?: Maybe<EventStreamersFields_UpdatedAt_Delete>;
+  read?: Maybe<EventStreamersFields_UpdatedAt_Read>;
+  update?: Maybe<EventStreamersFields_UpdatedAt_Update>;
+};
+
+export type EventStreamersFields_UpdatedAt_Create = {
+  __typename?: 'EventStreamersFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_UpdatedAt_Delete = {
+  __typename?: 'EventStreamersFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_UpdatedAt_Read = {
+  __typename?: 'EventStreamersFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersFields_UpdatedAt_Update = {
+  __typename?: 'EventStreamersFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type EventStreamersReadAccess = {
+  __typename?: 'EventStreamersReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type EventStreamersReadDocAccess = {
+  __typename?: 'EventStreamersReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type EventStreamersUpdateAccess = {
+  __typename?: 'EventStreamersUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type EventStreamersUpdateDocAccess = {
+  __typename?: 'EventStreamersUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
 };
 
 export enum EventUpdate_Type_MutationInput {
@@ -1798,18 +2317,14 @@ export enum EventUpdate_Type_MutationInput {
   Trip = 'trip'
 }
 
-export type EventYoutube = {
-  __typename?: 'EventYoutube';
-  blockName?: Maybe<Scalars['String']['output']>;
-  blockType?: Maybe<Scalars['String']['output']>;
-  caption?: Maybe<Scalars['String']['output']>;
-  id?: Maybe<Scalars['String']['output']>;
-  url: Scalars['String']['output'];
+export type Event_Streamers = {
+  __typename?: 'Event_Streamers';
+  docs: Array<EventStreamer>;
+  hasNextPage: Scalars['Boolean']['output'];
+  totalDocs?: Maybe<Scalars['Int']['output']>;
 };
 
-export type Event_ContentBlocks = EventQuote | EventReport | EventSmc | EventYoutube;
-
-export type Event_CoverImage_Operator = {
+export type Event_Cover_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
   equals?: InputMaybe<Scalars['JSON']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
@@ -1872,15 +2387,6 @@ export type Event_Id_Operator = {
   less_than?: InputMaybe<Scalars['Int']['input']>;
   less_than_equal?: InputMaybe<Scalars['Int']['input']>;
   not_equals?: InputMaybe<Scalars['Int']['input']>;
-};
-
-export type Event_StreamersPresent_Operator = {
-  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
-  equals?: InputMaybe<Scalars['JSON']['input']>;
-  exists?: InputMaybe<Scalars['Boolean']['input']>;
-  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
-  not_equals?: InputMaybe<Scalars['JSON']['input']>;
-  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
 };
 
 export type Event_Title_Operator = {
@@ -1950,14 +2456,13 @@ export type Event_VideoSlug_Operator = {
 export type Event_Where = {
   AND?: InputMaybe<Array<InputMaybe<Event_Where_And>>>;
   OR?: InputMaybe<Array<InputMaybe<Event_Where_Or>>>;
-  coverImage?: InputMaybe<Event_CoverImage_Operator>;
+  cover?: InputMaybe<Event_Cover_Operator>;
   createdAt?: InputMaybe<Event_CreatedAt_Operator>;
   date?: InputMaybe<Event_Date_Operator>;
   description?: InputMaybe<Event_Description_Operator>;
   epoch?: InputMaybe<Event_Epoch_Operator>;
   grid?: InputMaybe<Event_Grid_Operator>;
   id?: InputMaybe<Event_Id_Operator>;
-  streamersPresent?: InputMaybe<Event_StreamersPresent_Operator>;
   title?: InputMaybe<Event_Title_Operator>;
   type?: InputMaybe<Event_Type_Operator>;
   updatedAt?: InputMaybe<Event_UpdatedAt_Operator>;
@@ -1967,14 +2472,13 @@ export type Event_Where = {
 export type Event_Where_And = {
   AND?: InputMaybe<Array<InputMaybe<Event_Where_And>>>;
   OR?: InputMaybe<Array<InputMaybe<Event_Where_Or>>>;
-  coverImage?: InputMaybe<Event_CoverImage_Operator>;
+  cover?: InputMaybe<Event_Cover_Operator>;
   createdAt?: InputMaybe<Event_CreatedAt_Operator>;
   date?: InputMaybe<Event_Date_Operator>;
   description?: InputMaybe<Event_Description_Operator>;
   epoch?: InputMaybe<Event_Epoch_Operator>;
   grid?: InputMaybe<Event_Grid_Operator>;
   id?: InputMaybe<Event_Id_Operator>;
-  streamersPresent?: InputMaybe<Event_StreamersPresent_Operator>;
   title?: InputMaybe<Event_Title_Operator>;
   type?: InputMaybe<Event_Type_Operator>;
   updatedAt?: InputMaybe<Event_UpdatedAt_Operator>;
@@ -1984,14 +2488,13 @@ export type Event_Where_And = {
 export type Event_Where_Or = {
   AND?: InputMaybe<Array<InputMaybe<Event_Where_And>>>;
   OR?: InputMaybe<Array<InputMaybe<Event_Where_Or>>>;
-  coverImage?: InputMaybe<Event_CoverImage_Operator>;
+  cover?: InputMaybe<Event_Cover_Operator>;
   createdAt?: InputMaybe<Event_CreatedAt_Operator>;
   date?: InputMaybe<Event_Date_Operator>;
   description?: InputMaybe<Event_Description_Operator>;
   epoch?: InputMaybe<Event_Epoch_Operator>;
   grid?: InputMaybe<Event_Grid_Operator>;
   id?: InputMaybe<Event_Id_Operator>;
-  streamersPresent?: InputMaybe<Event_StreamersPresent_Operator>;
   title?: InputMaybe<Event_Title_Operator>;
   type?: InputMaybe<Event_Type_Operator>;
   updatedAt?: InputMaybe<Event_UpdatedAt_Operator>;
@@ -2039,73 +2542,44 @@ export type EventsDeleteDocAccess = {
 
 export type EventsDocAccessFields = {
   __typename?: 'EventsDocAccessFields';
-  contentBlocks?: Maybe<EventsDocAccessFields_ContentBlocks>;
-  coverImage?: Maybe<EventsDocAccessFields_CoverImage>;
+  cover?: Maybe<EventsDocAccessFields_Cover>;
   createdAt?: Maybe<EventsDocAccessFields_CreatedAt>;
   date?: Maybe<EventsDocAccessFields_Date>;
   description?: Maybe<EventsDocAccessFields_Description>;
   epoch?: Maybe<EventsDocAccessFields_Epoch>;
   grid?: Maybe<EventsDocAccessFields_Grid>;
-  streamersPresent?: Maybe<EventsDocAccessFields_StreamersPresent>;
+  streamers?: Maybe<EventsDocAccessFields_Streamers>;
   title?: Maybe<EventsDocAccessFields_Title>;
   type?: Maybe<EventsDocAccessFields_Type>;
   updatedAt?: Maybe<EventsDocAccessFields_UpdatedAt>;
   videoSlug?: Maybe<EventsDocAccessFields_VideoSlug>;
 };
 
-export type EventsDocAccessFields_ContentBlocks = {
-  __typename?: 'EventsDocAccessFields_contentBlocks';
-  create?: Maybe<EventsDocAccessFields_ContentBlocks_Create>;
-  delete?: Maybe<EventsDocAccessFields_ContentBlocks_Delete>;
-  read?: Maybe<EventsDocAccessFields_ContentBlocks_Read>;
-  update?: Maybe<EventsDocAccessFields_ContentBlocks_Update>;
+export type EventsDocAccessFields_Cover = {
+  __typename?: 'EventsDocAccessFields_cover';
+  create?: Maybe<EventsDocAccessFields_Cover_Create>;
+  delete?: Maybe<EventsDocAccessFields_Cover_Delete>;
+  read?: Maybe<EventsDocAccessFields_Cover_Read>;
+  update?: Maybe<EventsDocAccessFields_Cover_Update>;
 };
 
-export type EventsDocAccessFields_ContentBlocks_Create = {
-  __typename?: 'EventsDocAccessFields_contentBlocks_Create';
+export type EventsDocAccessFields_Cover_Create = {
+  __typename?: 'EventsDocAccessFields_cover_Create';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EventsDocAccessFields_ContentBlocks_Delete = {
-  __typename?: 'EventsDocAccessFields_contentBlocks_Delete';
+export type EventsDocAccessFields_Cover_Delete = {
+  __typename?: 'EventsDocAccessFields_cover_Delete';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EventsDocAccessFields_ContentBlocks_Read = {
-  __typename?: 'EventsDocAccessFields_contentBlocks_Read';
+export type EventsDocAccessFields_Cover_Read = {
+  __typename?: 'EventsDocAccessFields_cover_Read';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EventsDocAccessFields_ContentBlocks_Update = {
-  __typename?: 'EventsDocAccessFields_contentBlocks_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type EventsDocAccessFields_CoverImage = {
-  __typename?: 'EventsDocAccessFields_coverImage';
-  create?: Maybe<EventsDocAccessFields_CoverImage_Create>;
-  delete?: Maybe<EventsDocAccessFields_CoverImage_Delete>;
-  read?: Maybe<EventsDocAccessFields_CoverImage_Read>;
-  update?: Maybe<EventsDocAccessFields_CoverImage_Update>;
-};
-
-export type EventsDocAccessFields_CoverImage_Create = {
-  __typename?: 'EventsDocAccessFields_coverImage_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type EventsDocAccessFields_CoverImage_Delete = {
-  __typename?: 'EventsDocAccessFields_coverImage_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type EventsDocAccessFields_CoverImage_Read = {
-  __typename?: 'EventsDocAccessFields_coverImage_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type EventsDocAccessFields_CoverImage_Update = {
-  __typename?: 'EventsDocAccessFields_coverImage_Update';
+export type EventsDocAccessFields_Cover_Update = {
+  __typename?: 'EventsDocAccessFields_cover_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -2249,31 +2723,31 @@ export type EventsDocAccessFields_Grid_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type EventsDocAccessFields_StreamersPresent = {
-  __typename?: 'EventsDocAccessFields_streamersPresent';
-  create?: Maybe<EventsDocAccessFields_StreamersPresent_Create>;
-  delete?: Maybe<EventsDocAccessFields_StreamersPresent_Delete>;
-  read?: Maybe<EventsDocAccessFields_StreamersPresent_Read>;
-  update?: Maybe<EventsDocAccessFields_StreamersPresent_Update>;
+export type EventsDocAccessFields_Streamers = {
+  __typename?: 'EventsDocAccessFields_streamers';
+  create?: Maybe<EventsDocAccessFields_Streamers_Create>;
+  delete?: Maybe<EventsDocAccessFields_Streamers_Delete>;
+  read?: Maybe<EventsDocAccessFields_Streamers_Read>;
+  update?: Maybe<EventsDocAccessFields_Streamers_Update>;
 };
 
-export type EventsDocAccessFields_StreamersPresent_Create = {
-  __typename?: 'EventsDocAccessFields_streamersPresent_Create';
+export type EventsDocAccessFields_Streamers_Create = {
+  __typename?: 'EventsDocAccessFields_streamers_Create';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EventsDocAccessFields_StreamersPresent_Delete = {
-  __typename?: 'EventsDocAccessFields_streamersPresent_Delete';
+export type EventsDocAccessFields_Streamers_Delete = {
+  __typename?: 'EventsDocAccessFields_streamers_Delete';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EventsDocAccessFields_StreamersPresent_Read = {
-  __typename?: 'EventsDocAccessFields_streamersPresent_Read';
+export type EventsDocAccessFields_Streamers_Read = {
+  __typename?: 'EventsDocAccessFields_streamers_Read';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EventsDocAccessFields_StreamersPresent_Update = {
-  __typename?: 'EventsDocAccessFields_streamersPresent_Update';
+export type EventsDocAccessFields_Streamers_Update = {
+  __typename?: 'EventsDocAccessFields_streamers_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -2391,73 +2865,44 @@ export type EventsDocAccessFields_VideoSlug_Update = {
 
 export type EventsFields = {
   __typename?: 'EventsFields';
-  contentBlocks?: Maybe<EventsFields_ContentBlocks>;
-  coverImage?: Maybe<EventsFields_CoverImage>;
+  cover?: Maybe<EventsFields_Cover>;
   createdAt?: Maybe<EventsFields_CreatedAt>;
   date?: Maybe<EventsFields_Date>;
   description?: Maybe<EventsFields_Description>;
   epoch?: Maybe<EventsFields_Epoch>;
   grid?: Maybe<EventsFields_Grid>;
-  streamersPresent?: Maybe<EventsFields_StreamersPresent>;
+  streamers?: Maybe<EventsFields_Streamers>;
   title?: Maybe<EventsFields_Title>;
   type?: Maybe<EventsFields_Type>;
   updatedAt?: Maybe<EventsFields_UpdatedAt>;
   videoSlug?: Maybe<EventsFields_VideoSlug>;
 };
 
-export type EventsFields_ContentBlocks = {
-  __typename?: 'EventsFields_contentBlocks';
-  create?: Maybe<EventsFields_ContentBlocks_Create>;
-  delete?: Maybe<EventsFields_ContentBlocks_Delete>;
-  read?: Maybe<EventsFields_ContentBlocks_Read>;
-  update?: Maybe<EventsFields_ContentBlocks_Update>;
+export type EventsFields_Cover = {
+  __typename?: 'EventsFields_cover';
+  create?: Maybe<EventsFields_Cover_Create>;
+  delete?: Maybe<EventsFields_Cover_Delete>;
+  read?: Maybe<EventsFields_Cover_Read>;
+  update?: Maybe<EventsFields_Cover_Update>;
 };
 
-export type EventsFields_ContentBlocks_Create = {
-  __typename?: 'EventsFields_contentBlocks_Create';
+export type EventsFields_Cover_Create = {
+  __typename?: 'EventsFields_cover_Create';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EventsFields_ContentBlocks_Delete = {
-  __typename?: 'EventsFields_contentBlocks_Delete';
+export type EventsFields_Cover_Delete = {
+  __typename?: 'EventsFields_cover_Delete';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EventsFields_ContentBlocks_Read = {
-  __typename?: 'EventsFields_contentBlocks_Read';
+export type EventsFields_Cover_Read = {
+  __typename?: 'EventsFields_cover_Read';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EventsFields_ContentBlocks_Update = {
-  __typename?: 'EventsFields_contentBlocks_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type EventsFields_CoverImage = {
-  __typename?: 'EventsFields_coverImage';
-  create?: Maybe<EventsFields_CoverImage_Create>;
-  delete?: Maybe<EventsFields_CoverImage_Delete>;
-  read?: Maybe<EventsFields_CoverImage_Read>;
-  update?: Maybe<EventsFields_CoverImage_Update>;
-};
-
-export type EventsFields_CoverImage_Create = {
-  __typename?: 'EventsFields_coverImage_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type EventsFields_CoverImage_Delete = {
-  __typename?: 'EventsFields_coverImage_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type EventsFields_CoverImage_Read = {
-  __typename?: 'EventsFields_coverImage_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type EventsFields_CoverImage_Update = {
-  __typename?: 'EventsFields_coverImage_Update';
+export type EventsFields_Cover_Update = {
+  __typename?: 'EventsFields_cover_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -2601,31 +3046,31 @@ export type EventsFields_Grid_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type EventsFields_StreamersPresent = {
-  __typename?: 'EventsFields_streamersPresent';
-  create?: Maybe<EventsFields_StreamersPresent_Create>;
-  delete?: Maybe<EventsFields_StreamersPresent_Delete>;
-  read?: Maybe<EventsFields_StreamersPresent_Read>;
-  update?: Maybe<EventsFields_StreamersPresent_Update>;
+export type EventsFields_Streamers = {
+  __typename?: 'EventsFields_streamers';
+  create?: Maybe<EventsFields_Streamers_Create>;
+  delete?: Maybe<EventsFields_Streamers_Delete>;
+  read?: Maybe<EventsFields_Streamers_Read>;
+  update?: Maybe<EventsFields_Streamers_Update>;
 };
 
-export type EventsFields_StreamersPresent_Create = {
-  __typename?: 'EventsFields_streamersPresent_Create';
+export type EventsFields_Streamers_Create = {
+  __typename?: 'EventsFields_streamers_Create';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EventsFields_StreamersPresent_Delete = {
-  __typename?: 'EventsFields_streamersPresent_Delete';
+export type EventsFields_Streamers_Delete = {
+  __typename?: 'EventsFields_streamers_Delete';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EventsFields_StreamersPresent_Read = {
-  __typename?: 'EventsFields_streamersPresent_Read';
+export type EventsFields_Streamers_Read = {
+  __typename?: 'EventsFields_streamers_Read';
   permission: Scalars['Boolean']['output'];
 };
 
-export type EventsFields_StreamersPresent_Update = {
-  __typename?: 'EventsFields_streamersPresent_Update';
+export type EventsFields_Streamers_Update = {
+  __typename?: 'EventsFields_streamers_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -2772,15 +3217,6 @@ export type GridCounts = {
   marathon: Scalars['Int']['output'];
   series: Scalars['Int']['output'];
   tournament: Scalars['Int']['output'];
-};
-
-export type Hero = {
-  __typename?: 'Hero';
-  blockName?: Maybe<Scalars['String']['output']>;
-  blockType?: Maybe<Scalars['String']['output']>;
-  id?: Maybe<Scalars['String']['output']>;
-  subtitle?: Maybe<Scalars['String']['output']>;
-  title?: Maybe<Scalars['String']['output']>;
 };
 
 export type Media = {
@@ -3742,46 +4178,79 @@ export type Media_Width_Operator = {
   not_equals?: InputMaybe<Scalars['Float']['input']>;
 };
 
+export type MonthCount = {
+  __typename?: 'MonthCount';
+  count: Scalars['Int']['output'];
+  month: Scalars['String']['output'];
+};
+
 export type Mutation = {
   __typename?: 'Mutation';
   createEpoch?: Maybe<Epoch>;
   createEpochParticipant?: Maybe<EpochParticipant>;
   createEvent?: Maybe<Event>;
+  createEventStreamer?: Maybe<EventStreamer>;
   createMedia?: Maybe<Media>;
   createPayloadKv?: Maybe<PayloadKv>;
   createPayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   createPayloadPreference?: Maybe<PayloadPreference>;
+  createPhoto?: Maybe<Photo>;
+  createPhotoAlbum?: Maybe<PhotoAlbum>;
+  createPhotoAlbumPhoto?: Maybe<PhotoAlbumPhoto>;
+  createPhotoEpoch?: Maybe<PhotoEpoch>;
+  createPhotoSquad?: Maybe<PhotoSquad>;
+  createPhotoStreamer?: Maybe<PhotoStreamer>;
   createReview?: Maybe<Review>;
   createSquad?: Maybe<Squad>;
   createSquadMember?: Maybe<SquadMember>;
   createStreamGrid?: Maybe<StreamGrid>;
+  createStreamGridStreamer?: Maybe<StreamGridStreamer>;
   createStreamer?: Maybe<Streamer>;
+  createStreamerNickname?: Maybe<StreamerNickname>;
   createUser?: Maybe<User>;
   deleteEpoch?: Maybe<Epoch>;
   deleteEpochParticipant?: Maybe<EpochParticipant>;
   deleteEvent?: Maybe<Event>;
+  deleteEventStreamer?: Maybe<EventStreamer>;
   deleteMedia?: Maybe<Media>;
   deletePayloadKv?: Maybe<PayloadKv>;
   deletePayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   deletePayloadPreference?: Maybe<PayloadPreference>;
+  deletePhoto?: Maybe<Photo>;
+  deletePhotoAlbum?: Maybe<PhotoAlbum>;
+  deletePhotoAlbumPhoto?: Maybe<PhotoAlbumPhoto>;
+  deletePhotoEpoch?: Maybe<PhotoEpoch>;
+  deletePhotoSquad?: Maybe<PhotoSquad>;
+  deletePhotoStreamer?: Maybe<PhotoStreamer>;
   deleteReview?: Maybe<Review>;
   deleteSquad?: Maybe<Squad>;
   deleteSquadMember?: Maybe<SquadMember>;
   deleteStreamGrid?: Maybe<StreamGrid>;
+  deleteStreamGridStreamer?: Maybe<StreamGridStreamer>;
   deleteStreamer?: Maybe<Streamer>;
+  deleteStreamerNickname?: Maybe<StreamerNickname>;
   deleteUser?: Maybe<User>;
   duplicateEpoch?: Maybe<Epoch>;
   duplicateEpochParticipant?: Maybe<EpochParticipant>;
   duplicateEvent?: Maybe<Event>;
+  duplicateEventStreamer?: Maybe<EventStreamer>;
   duplicateMedia?: Maybe<Media>;
   duplicatePayloadKv?: Maybe<PayloadKv>;
   duplicatePayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   duplicatePayloadPreference?: Maybe<PayloadPreference>;
+  duplicatePhoto?: Maybe<Photo>;
+  duplicatePhotoAlbum?: Maybe<PhotoAlbum>;
+  duplicatePhotoAlbumPhoto?: Maybe<PhotoAlbumPhoto>;
+  duplicatePhotoEpoch?: Maybe<PhotoEpoch>;
+  duplicatePhotoSquad?: Maybe<PhotoSquad>;
+  duplicatePhotoStreamer?: Maybe<PhotoStreamer>;
   duplicateReview?: Maybe<Review>;
   duplicateSquad?: Maybe<Squad>;
   duplicateSquadMember?: Maybe<SquadMember>;
   duplicateStreamGrid?: Maybe<StreamGrid>;
+  duplicateStreamGridStreamer?: Maybe<StreamGridStreamer>;
   duplicateStreamer?: Maybe<Streamer>;
+  duplicateStreamerNickname?: Maybe<StreamerNickname>;
   forgotPasswordUser: Scalars['Boolean']['output'];
   loginUser?: Maybe<UsersLoginResult>;
   logoutUser?: Maybe<Scalars['String']['output']>;
@@ -3791,15 +4260,24 @@ export type Mutation = {
   updateEpoch?: Maybe<Epoch>;
   updateEpochParticipant?: Maybe<EpochParticipant>;
   updateEvent?: Maybe<Event>;
+  updateEventStreamer?: Maybe<EventStreamer>;
   updateMedia?: Maybe<Media>;
   updatePayloadKv?: Maybe<PayloadKv>;
   updatePayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   updatePayloadPreference?: Maybe<PayloadPreference>;
+  updatePhoto?: Maybe<Photo>;
+  updatePhotoAlbum?: Maybe<PhotoAlbum>;
+  updatePhotoAlbumPhoto?: Maybe<PhotoAlbumPhoto>;
+  updatePhotoEpoch?: Maybe<PhotoEpoch>;
+  updatePhotoSquad?: Maybe<PhotoSquad>;
+  updatePhotoStreamer?: Maybe<PhotoStreamer>;
   updateReview?: Maybe<Review>;
   updateSquad?: Maybe<Squad>;
   updateSquadMember?: Maybe<SquadMember>;
   updateStreamGrid?: Maybe<StreamGrid>;
+  updateStreamGridStreamer?: Maybe<StreamGridStreamer>;
   updateStreamer?: Maybe<Streamer>;
+  updateStreamerNickname?: Maybe<StreamerNickname>;
   updateUser?: Maybe<User>;
   verifyEmailUser?: Maybe<Scalars['Boolean']['output']>;
 };
@@ -3819,6 +4297,12 @@ export type MutationCreateEpochParticipantArgs = {
 
 export type MutationCreateEventArgs = {
   data: MutationEventInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateEventStreamerArgs = {
+  data: MutationEventStreamerInput;
   draft?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
@@ -3847,6 +4331,42 @@ export type MutationCreatePayloadPreferenceArgs = {
 };
 
 
+export type MutationCreatePhotoArgs = {
+  data: MutationPhotoInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreatePhotoAlbumArgs = {
+  data: MutationPhotoAlbumInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreatePhotoAlbumPhotoArgs = {
+  data: MutationPhotoAlbumPhotoInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreatePhotoEpochArgs = {
+  data: MutationPhotoEpochInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreatePhotoSquadArgs = {
+  data: MutationPhotoSquadInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreatePhotoStreamerArgs = {
+  data: MutationPhotoStreamerInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type MutationCreateReviewArgs = {
   data: MutationReviewInput;
   draft?: InputMaybe<Scalars['Boolean']['input']>;
@@ -3871,8 +4391,20 @@ export type MutationCreateStreamGridArgs = {
 };
 
 
+export type MutationCreateStreamGridStreamerArgs = {
+  data: MutationStreamGridStreamerInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type MutationCreateStreamerArgs = {
   data: MutationStreamerInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateStreamerNicknameArgs = {
+  data: MutationStreamerNicknameInput;
   draft?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
@@ -3896,6 +4428,12 @@ export type MutationDeleteEpochParticipantArgs = {
 
 
 export type MutationDeleteEventArgs = {
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationDeleteEventStreamerArgs = {
   id: Scalars['Int']['input'];
   trash?: InputMaybe<Scalars['Boolean']['input']>;
 };
@@ -3925,6 +4463,42 @@ export type MutationDeletePayloadPreferenceArgs = {
 };
 
 
+export type MutationDeletePhotoArgs = {
+  id: Scalars['String']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationDeletePhotoAlbumArgs = {
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationDeletePhotoAlbumPhotoArgs = {
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationDeletePhotoEpochArgs = {
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationDeletePhotoSquadArgs = {
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationDeletePhotoStreamerArgs = {
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type MutationDeleteReviewArgs = {
   id: Scalars['Int']['input'];
   trash?: InputMaybe<Scalars['Boolean']['input']>;
@@ -3949,7 +4523,19 @@ export type MutationDeleteStreamGridArgs = {
 };
 
 
+export type MutationDeleteStreamGridStreamerArgs = {
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type MutationDeleteStreamerArgs = {
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationDeleteStreamerNicknameArgs = {
   id: Scalars['Int']['input'];
   trash?: InputMaybe<Scalars['Boolean']['input']>;
 };
@@ -3979,6 +4565,12 @@ export type MutationDuplicateEventArgs = {
 };
 
 
+export type MutationDuplicateEventStreamerArgs = {
+  data: MutationEventStreamerInput;
+  id: Scalars['Int']['input'];
+};
+
+
 export type MutationDuplicateMediaArgs = {
   data: MutationMediaInput;
   id: Scalars['Int']['input'];
@@ -3999,6 +4591,42 @@ export type MutationDuplicatePayloadLockedDocumentArgs = {
 
 export type MutationDuplicatePayloadPreferenceArgs = {
   data: MutationPayloadPreferenceInput;
+  id: Scalars['Int']['input'];
+};
+
+
+export type MutationDuplicatePhotoArgs = {
+  data: MutationPhotoInput;
+  id: Scalars['String']['input'];
+};
+
+
+export type MutationDuplicatePhotoAlbumArgs = {
+  data: MutationPhotoAlbumInput;
+  id: Scalars['Int']['input'];
+};
+
+
+export type MutationDuplicatePhotoAlbumPhotoArgs = {
+  data: MutationPhotoAlbumPhotoInput;
+  id: Scalars['Int']['input'];
+};
+
+
+export type MutationDuplicatePhotoEpochArgs = {
+  data: MutationPhotoEpochInput;
+  id: Scalars['Int']['input'];
+};
+
+
+export type MutationDuplicatePhotoSquadArgs = {
+  data: MutationPhotoSquadInput;
+  id: Scalars['Int']['input'];
+};
+
+
+export type MutationDuplicatePhotoStreamerArgs = {
+  data: MutationPhotoStreamerInput;
   id: Scalars['Int']['input'];
 };
 
@@ -4027,8 +4655,20 @@ export type MutationDuplicateStreamGridArgs = {
 };
 
 
+export type MutationDuplicateStreamGridStreamerArgs = {
+  data: MutationStreamGridStreamerInput;
+  id: Scalars['Int']['input'];
+};
+
+
 export type MutationDuplicateStreamerArgs = {
   data: MutationStreamerInput;
+  id: Scalars['Int']['input'];
+};
+
+
+export type MutationDuplicateStreamerNicknameArgs = {
+  data: MutationStreamerNicknameInput;
   id: Scalars['Int']['input'];
 };
 
@@ -4087,6 +4727,15 @@ export type MutationUpdateEventArgs = {
 };
 
 
+export type MutationUpdateEventStreamerArgs = {
+  autosave?: InputMaybe<Scalars['Boolean']['input']>;
+  data: MutationEventStreamerUpdateInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type MutationUpdateMediaArgs = {
   autosave?: InputMaybe<Scalars['Boolean']['input']>;
   data: MutationMediaUpdateInput;
@@ -4117,6 +4766,60 @@ export type MutationUpdatePayloadLockedDocumentArgs = {
 export type MutationUpdatePayloadPreferenceArgs = {
   autosave?: InputMaybe<Scalars['Boolean']['input']>;
   data: MutationPayloadPreferenceUpdateInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationUpdatePhotoArgs = {
+  autosave?: InputMaybe<Scalars['Boolean']['input']>;
+  data: MutationPhotoUpdateInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['String']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationUpdatePhotoAlbumArgs = {
+  autosave?: InputMaybe<Scalars['Boolean']['input']>;
+  data: MutationPhotoAlbumUpdateInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationUpdatePhotoAlbumPhotoArgs = {
+  autosave?: InputMaybe<Scalars['Boolean']['input']>;
+  data: MutationPhotoAlbumPhotoUpdateInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationUpdatePhotoEpochArgs = {
+  autosave?: InputMaybe<Scalars['Boolean']['input']>;
+  data: MutationPhotoEpochUpdateInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationUpdatePhotoSquadArgs = {
+  autosave?: InputMaybe<Scalars['Boolean']['input']>;
+  data: MutationPhotoSquadUpdateInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationUpdatePhotoStreamerArgs = {
+  autosave?: InputMaybe<Scalars['Boolean']['input']>;
+  data: MutationPhotoStreamerUpdateInput;
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   id: Scalars['Int']['input'];
   trash?: InputMaybe<Scalars['Boolean']['input']>;
@@ -4159,9 +4862,27 @@ export type MutationUpdateStreamGridArgs = {
 };
 
 
+export type MutationUpdateStreamGridStreamerArgs = {
+  autosave?: InputMaybe<Scalars['Boolean']['input']>;
+  data: MutationStreamGridStreamerUpdateInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type MutationUpdateStreamerArgs = {
   autosave?: InputMaybe<Scalars['Boolean']['input']>;
   data: MutationStreamerUpdateInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationUpdateStreamerNicknameArgs = {
+  autosave?: InputMaybe<Scalars['Boolean']['input']>;
+  data: MutationStreamerNicknameUpdateInput;
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   id: Scalars['Int']['input'];
   trash?: InputMaybe<Scalars['Boolean']['input']>;
@@ -4446,12 +5167,21 @@ export type PayloadLockedDocumentUpdate_DocumentRelationshipInput = {
 export enum PayloadLockedDocumentUpdate_DocumentRelationshipInputRelationTo {
   EpochParticipants = 'epoch_participants',
   Epochs = 'epochs',
+  EventStreamers = 'event_streamers',
   Events = 'events',
   Media = 'media',
+  PhotoAlbumPhotos = 'photo_album_photos',
+  PhotoAlbums = 'photo_albums',
+  PhotoEpochs = 'photo_epochs',
+  PhotoSquads = 'photo_squads',
+  PhotoStreamers = 'photo_streamers',
+  Photos = 'photos',
   Reviews = 'reviews',
   SquadMembers = 'squad_members',
   Squads = 'squads',
+  StreamGridStreamers = 'stream_grid_streamers',
   StreamGrids = 'stream_grids',
+  StreamerNicknames = 'streamer_nicknames',
   Streamers = 'streamers',
   Users = 'users'
 }
@@ -4465,7 +5195,7 @@ export enum PayloadLockedDocumentUpdate_UserRelationshipInputRelationTo {
   Users = 'users'
 }
 
-export type PayloadLockedDocument_Document = Epoch | EpochParticipant | Event | Media | Review | Squad | SquadMember | StreamGrid | Streamer | User;
+export type PayloadLockedDocument_Document = Epoch | EpochParticipant | Event | EventStreamer | Media | Photo | PhotoAlbum | PhotoAlbumPhoto | PhotoEpoch | PhotoSquad | PhotoStreamer | Review | Squad | SquadMember | StreamGrid | StreamGridStreamer | Streamer | StreamerNickname | User;
 
 export type PayloadLockedDocument_DocumentRelationshipInput = {
   relationTo?: InputMaybe<PayloadLockedDocument_DocumentRelationshipInputRelationTo>;
@@ -4475,12 +5205,21 @@ export type PayloadLockedDocument_DocumentRelationshipInput = {
 export enum PayloadLockedDocument_DocumentRelationshipInputRelationTo {
   EpochParticipants = 'epoch_participants',
   Epochs = 'epochs',
+  EventStreamers = 'event_streamers',
   Events = 'events',
   Media = 'media',
+  PhotoAlbumPhotos = 'photo_album_photos',
+  PhotoAlbums = 'photo_albums',
+  PhotoEpochs = 'photo_epochs',
+  PhotoSquads = 'photo_squads',
+  PhotoStreamers = 'photo_streamers',
+  Photos = 'photos',
   Reviews = 'reviews',
   SquadMembers = 'squad_members',
   Squads = 'squads',
+  StreamGridStreamers = 'stream_grid_streamers',
   StreamGrids = 'stream_grids',
+  StreamerNicknames = 'streamer_nicknames',
   Streamers = 'streamers',
   Users = 'users'
 }
@@ -4488,12 +5227,21 @@ export enum PayloadLockedDocument_DocumentRelationshipInputRelationTo {
 export enum PayloadLockedDocument_Document_RelationTo {
   EpochParticipants = 'epoch_participants',
   Epochs = 'epochs',
+  EventStreamers = 'event_streamers',
   Events = 'events',
   Media = 'media',
+  PhotoAlbumPhotos = 'photo_album_photos',
+  PhotoAlbums = 'photo_albums',
+  PhotoEpochs = 'photo_epochs',
+  PhotoSquads = 'photo_squads',
+  PhotoStreamers = 'photo_streamers',
+  Photos = 'photos',
   Reviews = 'reviews',
   SquadMembers = 'squad_members',
   Squads = 'squads',
+  StreamGridStreamers = 'stream_grid_streamers',
   StreamGrids = 'stream_grids',
+  StreamerNicknames = 'streamer_nicknames',
   Streamers = 'streamers',
   Users = 'users'
 }
@@ -4544,12 +5292,21 @@ export type PayloadLockedDocument_Document_Relation = {
 export enum PayloadLockedDocument_Document_Relation_RelationTo {
   EpochParticipants = 'epoch_participants',
   Epochs = 'epochs',
+  EventStreamers = 'event_streamers',
   Events = 'events',
   Media = 'media',
+  PhotoAlbumPhotos = 'photo_album_photos',
+  PhotoAlbums = 'photo_albums',
+  PhotoEpochs = 'photo_epochs',
+  PhotoSquads = 'photo_squads',
+  PhotoStreamers = 'photo_streamers',
+  Photos = 'photos',
   Reviews = 'reviews',
   SquadMembers = 'squad_members',
   Squads = 'squads',
+  StreamGridStreamers = 'stream_grid_streamers',
   StreamGrids = 'stream_grids',
+  StreamerNicknames = 'streamer_nicknames',
   Streamers = 'streamers',
   Users = 'users'
 }
@@ -5485,6 +6242,2626 @@ export type PayloadPreferencesUpdateDocAccess = {
   where?: Maybe<Scalars['JSONObject']['output']>;
 };
 
+export type Photo = {
+  __typename?: 'Photo';
+  caption?: Maybe<Scalars['String']['output']>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  id: Scalars['String']['output'];
+  image?: Maybe<Media>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type PhotoAlbum = {
+  __typename?: 'PhotoAlbum';
+  cover?: Maybe<Media>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+  id: Scalars['Int']['output'];
+  photos?: Maybe<PhotoAlbum_Photos>;
+  title: Scalars['String']['output'];
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+export type PhotoAlbumPhotosArgs = {
+  count?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  where?: InputMaybe<PhotoAlbumPhoto_Where>;
+};
+
+export type PhotoAlbumPhoto = {
+  __typename?: 'PhotoAlbumPhoto';
+  album?: Maybe<PhotoAlbum>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  id: Scalars['Int']['output'];
+  photo?: Maybe<Photo>;
+  position: Scalars['Float']['output'];
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type PhotoAlbumPhoto_Album_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type PhotoAlbumPhoto_CreatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type PhotoAlbumPhoto_Id_Operator = {
+  equals?: InputMaybe<Scalars['Int']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['Int']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  less_than?: InputMaybe<Scalars['Int']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  not_equals?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type PhotoAlbumPhoto_Photo_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type PhotoAlbumPhoto_Position_Operator = {
+  equals?: InputMaybe<Scalars['Float']['input']>;
+  greater_than?: InputMaybe<Scalars['Float']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Float']['input']>;
+  less_than?: InputMaybe<Scalars['Float']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Float']['input']>;
+  not_equals?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type PhotoAlbumPhoto_UpdatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type PhotoAlbumPhoto_Where = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoAlbumPhoto_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoAlbumPhoto_Where_Or>>>;
+  album?: InputMaybe<PhotoAlbumPhoto_Album_Operator>;
+  createdAt?: InputMaybe<PhotoAlbumPhoto_CreatedAt_Operator>;
+  id?: InputMaybe<PhotoAlbumPhoto_Id_Operator>;
+  photo?: InputMaybe<PhotoAlbumPhoto_Photo_Operator>;
+  position?: InputMaybe<PhotoAlbumPhoto_Position_Operator>;
+  updatedAt?: InputMaybe<PhotoAlbumPhoto_UpdatedAt_Operator>;
+};
+
+export type PhotoAlbumPhoto_Where_And = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoAlbumPhoto_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoAlbumPhoto_Where_Or>>>;
+  album?: InputMaybe<PhotoAlbumPhoto_Album_Operator>;
+  createdAt?: InputMaybe<PhotoAlbumPhoto_CreatedAt_Operator>;
+  id?: InputMaybe<PhotoAlbumPhoto_Id_Operator>;
+  photo?: InputMaybe<PhotoAlbumPhoto_Photo_Operator>;
+  position?: InputMaybe<PhotoAlbumPhoto_Position_Operator>;
+  updatedAt?: InputMaybe<PhotoAlbumPhoto_UpdatedAt_Operator>;
+};
+
+export type PhotoAlbumPhoto_Where_Or = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoAlbumPhoto_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoAlbumPhoto_Where_Or>>>;
+  album?: InputMaybe<PhotoAlbumPhoto_Album_Operator>;
+  createdAt?: InputMaybe<PhotoAlbumPhoto_CreatedAt_Operator>;
+  id?: InputMaybe<PhotoAlbumPhoto_Id_Operator>;
+  photo?: InputMaybe<PhotoAlbumPhoto_Photo_Operator>;
+  position?: InputMaybe<PhotoAlbumPhoto_Position_Operator>;
+  updatedAt?: InputMaybe<PhotoAlbumPhoto_UpdatedAt_Operator>;
+};
+
+export type PhotoAlbumPhotos = {
+  __typename?: 'PhotoAlbumPhotos';
+  docs: Array<PhotoAlbumPhoto>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPrevPage: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  nextPage?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  page: Scalars['Int']['output'];
+  pagingCounter: Scalars['Int']['output'];
+  prevPage?: Maybe<Scalars['Int']['output']>;
+  totalDocs: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type PhotoAlbumPhotosCreateAccess = {
+  __typename?: 'PhotoAlbumPhotosCreateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbumPhotosCreateDocAccess = {
+  __typename?: 'PhotoAlbumPhotosCreateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbumPhotosDeleteAccess = {
+  __typename?: 'PhotoAlbumPhotosDeleteAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbumPhotosDeleteDocAccess = {
+  __typename?: 'PhotoAlbumPhotosDeleteDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbumPhotosDocAccessFields = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields';
+  album?: Maybe<PhotoAlbumPhotosDocAccessFields_Album>;
+  createdAt?: Maybe<PhotoAlbumPhotosDocAccessFields_CreatedAt>;
+  photo?: Maybe<PhotoAlbumPhotosDocAccessFields_Photo>;
+  position?: Maybe<PhotoAlbumPhotosDocAccessFields_Position>;
+  updatedAt?: Maybe<PhotoAlbumPhotosDocAccessFields_UpdatedAt>;
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Album = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_album';
+  create?: Maybe<PhotoAlbumPhotosDocAccessFields_Album_Create>;
+  delete?: Maybe<PhotoAlbumPhotosDocAccessFields_Album_Delete>;
+  read?: Maybe<PhotoAlbumPhotosDocAccessFields_Album_Read>;
+  update?: Maybe<PhotoAlbumPhotosDocAccessFields_Album_Update>;
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Album_Create = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_album_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Album_Delete = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_album_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Album_Read = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_album_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Album_Update = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_album_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_CreatedAt = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_createdAt';
+  create?: Maybe<PhotoAlbumPhotosDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<PhotoAlbumPhotosDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<PhotoAlbumPhotosDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<PhotoAlbumPhotosDocAccessFields_CreatedAt_Update>;
+};
+
+export type PhotoAlbumPhotosDocAccessFields_CreatedAt_Create = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_CreatedAt_Read = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_CreatedAt_Update = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Photo = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_photo';
+  create?: Maybe<PhotoAlbumPhotosDocAccessFields_Photo_Create>;
+  delete?: Maybe<PhotoAlbumPhotosDocAccessFields_Photo_Delete>;
+  read?: Maybe<PhotoAlbumPhotosDocAccessFields_Photo_Read>;
+  update?: Maybe<PhotoAlbumPhotosDocAccessFields_Photo_Update>;
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Photo_Create = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_photo_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Photo_Delete = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_photo_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Photo_Read = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_photo_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Photo_Update = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_photo_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Position = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_position';
+  create?: Maybe<PhotoAlbumPhotosDocAccessFields_Position_Create>;
+  delete?: Maybe<PhotoAlbumPhotosDocAccessFields_Position_Delete>;
+  read?: Maybe<PhotoAlbumPhotosDocAccessFields_Position_Read>;
+  update?: Maybe<PhotoAlbumPhotosDocAccessFields_Position_Update>;
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Position_Create = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_position_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Position_Delete = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_position_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Position_Read = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_position_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_Position_Update = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_position_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_UpdatedAt = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_updatedAt';
+  create?: Maybe<PhotoAlbumPhotosDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<PhotoAlbumPhotosDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<PhotoAlbumPhotosDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<PhotoAlbumPhotosDocAccessFields_UpdatedAt_Update>;
+};
+
+export type PhotoAlbumPhotosDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'PhotoAlbumPhotosDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields = {
+  __typename?: 'PhotoAlbumPhotosFields';
+  album?: Maybe<PhotoAlbumPhotosFields_Album>;
+  createdAt?: Maybe<PhotoAlbumPhotosFields_CreatedAt>;
+  photo?: Maybe<PhotoAlbumPhotosFields_Photo>;
+  position?: Maybe<PhotoAlbumPhotosFields_Position>;
+  updatedAt?: Maybe<PhotoAlbumPhotosFields_UpdatedAt>;
+};
+
+export type PhotoAlbumPhotosFields_Album = {
+  __typename?: 'PhotoAlbumPhotosFields_album';
+  create?: Maybe<PhotoAlbumPhotosFields_Album_Create>;
+  delete?: Maybe<PhotoAlbumPhotosFields_Album_Delete>;
+  read?: Maybe<PhotoAlbumPhotosFields_Album_Read>;
+  update?: Maybe<PhotoAlbumPhotosFields_Album_Update>;
+};
+
+export type PhotoAlbumPhotosFields_Album_Create = {
+  __typename?: 'PhotoAlbumPhotosFields_album_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_Album_Delete = {
+  __typename?: 'PhotoAlbumPhotosFields_album_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_Album_Read = {
+  __typename?: 'PhotoAlbumPhotosFields_album_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_Album_Update = {
+  __typename?: 'PhotoAlbumPhotosFields_album_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_CreatedAt = {
+  __typename?: 'PhotoAlbumPhotosFields_createdAt';
+  create?: Maybe<PhotoAlbumPhotosFields_CreatedAt_Create>;
+  delete?: Maybe<PhotoAlbumPhotosFields_CreatedAt_Delete>;
+  read?: Maybe<PhotoAlbumPhotosFields_CreatedAt_Read>;
+  update?: Maybe<PhotoAlbumPhotosFields_CreatedAt_Update>;
+};
+
+export type PhotoAlbumPhotosFields_CreatedAt_Create = {
+  __typename?: 'PhotoAlbumPhotosFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_CreatedAt_Delete = {
+  __typename?: 'PhotoAlbumPhotosFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_CreatedAt_Read = {
+  __typename?: 'PhotoAlbumPhotosFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_CreatedAt_Update = {
+  __typename?: 'PhotoAlbumPhotosFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_Photo = {
+  __typename?: 'PhotoAlbumPhotosFields_photo';
+  create?: Maybe<PhotoAlbumPhotosFields_Photo_Create>;
+  delete?: Maybe<PhotoAlbumPhotosFields_Photo_Delete>;
+  read?: Maybe<PhotoAlbumPhotosFields_Photo_Read>;
+  update?: Maybe<PhotoAlbumPhotosFields_Photo_Update>;
+};
+
+export type PhotoAlbumPhotosFields_Photo_Create = {
+  __typename?: 'PhotoAlbumPhotosFields_photo_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_Photo_Delete = {
+  __typename?: 'PhotoAlbumPhotosFields_photo_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_Photo_Read = {
+  __typename?: 'PhotoAlbumPhotosFields_photo_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_Photo_Update = {
+  __typename?: 'PhotoAlbumPhotosFields_photo_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_Position = {
+  __typename?: 'PhotoAlbumPhotosFields_position';
+  create?: Maybe<PhotoAlbumPhotosFields_Position_Create>;
+  delete?: Maybe<PhotoAlbumPhotosFields_Position_Delete>;
+  read?: Maybe<PhotoAlbumPhotosFields_Position_Read>;
+  update?: Maybe<PhotoAlbumPhotosFields_Position_Update>;
+};
+
+export type PhotoAlbumPhotosFields_Position_Create = {
+  __typename?: 'PhotoAlbumPhotosFields_position_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_Position_Delete = {
+  __typename?: 'PhotoAlbumPhotosFields_position_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_Position_Read = {
+  __typename?: 'PhotoAlbumPhotosFields_position_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_Position_Update = {
+  __typename?: 'PhotoAlbumPhotosFields_position_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_UpdatedAt = {
+  __typename?: 'PhotoAlbumPhotosFields_updatedAt';
+  create?: Maybe<PhotoAlbumPhotosFields_UpdatedAt_Create>;
+  delete?: Maybe<PhotoAlbumPhotosFields_UpdatedAt_Delete>;
+  read?: Maybe<PhotoAlbumPhotosFields_UpdatedAt_Read>;
+  update?: Maybe<PhotoAlbumPhotosFields_UpdatedAt_Update>;
+};
+
+export type PhotoAlbumPhotosFields_UpdatedAt_Create = {
+  __typename?: 'PhotoAlbumPhotosFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_UpdatedAt_Delete = {
+  __typename?: 'PhotoAlbumPhotosFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_UpdatedAt_Read = {
+  __typename?: 'PhotoAlbumPhotosFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosFields_UpdatedAt_Update = {
+  __typename?: 'PhotoAlbumPhotosFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumPhotosReadAccess = {
+  __typename?: 'PhotoAlbumPhotosReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbumPhotosReadDocAccess = {
+  __typename?: 'PhotoAlbumPhotosReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbumPhotosUpdateAccess = {
+  __typename?: 'PhotoAlbumPhotosUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbumPhotosUpdateDocAccess = {
+  __typename?: 'PhotoAlbumPhotosUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbum_Photos = {
+  __typename?: 'PhotoAlbum_Photos';
+  docs: Array<PhotoAlbumPhoto>;
+  hasNextPage: Scalars['Boolean']['output'];
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
+export type PhotoAlbum_Cover_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type PhotoAlbum_CreatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type PhotoAlbum_Description_Operator = {
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PhotoAlbum_Id_Operator = {
+  equals?: InputMaybe<Scalars['Int']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['Int']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  less_than?: InputMaybe<Scalars['Int']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  not_equals?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type PhotoAlbum_Title_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type PhotoAlbum_UpdatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type PhotoAlbum_Where = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoAlbum_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoAlbum_Where_Or>>>;
+  cover?: InputMaybe<PhotoAlbum_Cover_Operator>;
+  createdAt?: InputMaybe<PhotoAlbum_CreatedAt_Operator>;
+  description?: InputMaybe<PhotoAlbum_Description_Operator>;
+  id?: InputMaybe<PhotoAlbum_Id_Operator>;
+  title?: InputMaybe<PhotoAlbum_Title_Operator>;
+  updatedAt?: InputMaybe<PhotoAlbum_UpdatedAt_Operator>;
+};
+
+export type PhotoAlbum_Where_And = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoAlbum_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoAlbum_Where_Or>>>;
+  cover?: InputMaybe<PhotoAlbum_Cover_Operator>;
+  createdAt?: InputMaybe<PhotoAlbum_CreatedAt_Operator>;
+  description?: InputMaybe<PhotoAlbum_Description_Operator>;
+  id?: InputMaybe<PhotoAlbum_Id_Operator>;
+  title?: InputMaybe<PhotoAlbum_Title_Operator>;
+  updatedAt?: InputMaybe<PhotoAlbum_UpdatedAt_Operator>;
+};
+
+export type PhotoAlbum_Where_Or = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoAlbum_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoAlbum_Where_Or>>>;
+  cover?: InputMaybe<PhotoAlbum_Cover_Operator>;
+  createdAt?: InputMaybe<PhotoAlbum_CreatedAt_Operator>;
+  description?: InputMaybe<PhotoAlbum_Description_Operator>;
+  id?: InputMaybe<PhotoAlbum_Id_Operator>;
+  title?: InputMaybe<PhotoAlbum_Title_Operator>;
+  updatedAt?: InputMaybe<PhotoAlbum_UpdatedAt_Operator>;
+};
+
+export type PhotoAlbums = {
+  __typename?: 'PhotoAlbums';
+  docs: Array<PhotoAlbum>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPrevPage: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  nextPage?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  page: Scalars['Int']['output'];
+  pagingCounter: Scalars['Int']['output'];
+  prevPage?: Maybe<Scalars['Int']['output']>;
+  totalDocs: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type PhotoAlbumsCreateAccess = {
+  __typename?: 'PhotoAlbumsCreateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbumsCreateDocAccess = {
+  __typename?: 'PhotoAlbumsCreateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbumsDeleteAccess = {
+  __typename?: 'PhotoAlbumsDeleteAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbumsDeleteDocAccess = {
+  __typename?: 'PhotoAlbumsDeleteDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbumsDocAccessFields = {
+  __typename?: 'PhotoAlbumsDocAccessFields';
+  cover?: Maybe<PhotoAlbumsDocAccessFields_Cover>;
+  createdAt?: Maybe<PhotoAlbumsDocAccessFields_CreatedAt>;
+  description?: Maybe<PhotoAlbumsDocAccessFields_Description>;
+  photos?: Maybe<PhotoAlbumsDocAccessFields_Photos>;
+  title?: Maybe<PhotoAlbumsDocAccessFields_Title>;
+  updatedAt?: Maybe<PhotoAlbumsDocAccessFields_UpdatedAt>;
+};
+
+export type PhotoAlbumsDocAccessFields_Cover = {
+  __typename?: 'PhotoAlbumsDocAccessFields_cover';
+  create?: Maybe<PhotoAlbumsDocAccessFields_Cover_Create>;
+  delete?: Maybe<PhotoAlbumsDocAccessFields_Cover_Delete>;
+  read?: Maybe<PhotoAlbumsDocAccessFields_Cover_Read>;
+  update?: Maybe<PhotoAlbumsDocAccessFields_Cover_Update>;
+};
+
+export type PhotoAlbumsDocAccessFields_Cover_Create = {
+  __typename?: 'PhotoAlbumsDocAccessFields_cover_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Cover_Delete = {
+  __typename?: 'PhotoAlbumsDocAccessFields_cover_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Cover_Read = {
+  __typename?: 'PhotoAlbumsDocAccessFields_cover_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Cover_Update = {
+  __typename?: 'PhotoAlbumsDocAccessFields_cover_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_CreatedAt = {
+  __typename?: 'PhotoAlbumsDocAccessFields_createdAt';
+  create?: Maybe<PhotoAlbumsDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<PhotoAlbumsDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<PhotoAlbumsDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<PhotoAlbumsDocAccessFields_CreatedAt_Update>;
+};
+
+export type PhotoAlbumsDocAccessFields_CreatedAt_Create = {
+  __typename?: 'PhotoAlbumsDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'PhotoAlbumsDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_CreatedAt_Read = {
+  __typename?: 'PhotoAlbumsDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_CreatedAt_Update = {
+  __typename?: 'PhotoAlbumsDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Description = {
+  __typename?: 'PhotoAlbumsDocAccessFields_description';
+  create?: Maybe<PhotoAlbumsDocAccessFields_Description_Create>;
+  delete?: Maybe<PhotoAlbumsDocAccessFields_Description_Delete>;
+  read?: Maybe<PhotoAlbumsDocAccessFields_Description_Read>;
+  update?: Maybe<PhotoAlbumsDocAccessFields_Description_Update>;
+};
+
+export type PhotoAlbumsDocAccessFields_Description_Create = {
+  __typename?: 'PhotoAlbumsDocAccessFields_description_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Description_Delete = {
+  __typename?: 'PhotoAlbumsDocAccessFields_description_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Description_Read = {
+  __typename?: 'PhotoAlbumsDocAccessFields_description_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Description_Update = {
+  __typename?: 'PhotoAlbumsDocAccessFields_description_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Photos = {
+  __typename?: 'PhotoAlbumsDocAccessFields_photos';
+  create?: Maybe<PhotoAlbumsDocAccessFields_Photos_Create>;
+  delete?: Maybe<PhotoAlbumsDocAccessFields_Photos_Delete>;
+  read?: Maybe<PhotoAlbumsDocAccessFields_Photos_Read>;
+  update?: Maybe<PhotoAlbumsDocAccessFields_Photos_Update>;
+};
+
+export type PhotoAlbumsDocAccessFields_Photos_Create = {
+  __typename?: 'PhotoAlbumsDocAccessFields_photos_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Photos_Delete = {
+  __typename?: 'PhotoAlbumsDocAccessFields_photos_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Photos_Read = {
+  __typename?: 'PhotoAlbumsDocAccessFields_photos_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Photos_Update = {
+  __typename?: 'PhotoAlbumsDocAccessFields_photos_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Title = {
+  __typename?: 'PhotoAlbumsDocAccessFields_title';
+  create?: Maybe<PhotoAlbumsDocAccessFields_Title_Create>;
+  delete?: Maybe<PhotoAlbumsDocAccessFields_Title_Delete>;
+  read?: Maybe<PhotoAlbumsDocAccessFields_Title_Read>;
+  update?: Maybe<PhotoAlbumsDocAccessFields_Title_Update>;
+};
+
+export type PhotoAlbumsDocAccessFields_Title_Create = {
+  __typename?: 'PhotoAlbumsDocAccessFields_title_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Title_Delete = {
+  __typename?: 'PhotoAlbumsDocAccessFields_title_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Title_Read = {
+  __typename?: 'PhotoAlbumsDocAccessFields_title_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_Title_Update = {
+  __typename?: 'PhotoAlbumsDocAccessFields_title_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_UpdatedAt = {
+  __typename?: 'PhotoAlbumsDocAccessFields_updatedAt';
+  create?: Maybe<PhotoAlbumsDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<PhotoAlbumsDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<PhotoAlbumsDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<PhotoAlbumsDocAccessFields_UpdatedAt_Update>;
+};
+
+export type PhotoAlbumsDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'PhotoAlbumsDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'PhotoAlbumsDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'PhotoAlbumsDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'PhotoAlbumsDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields = {
+  __typename?: 'PhotoAlbumsFields';
+  cover?: Maybe<PhotoAlbumsFields_Cover>;
+  createdAt?: Maybe<PhotoAlbumsFields_CreatedAt>;
+  description?: Maybe<PhotoAlbumsFields_Description>;
+  photos?: Maybe<PhotoAlbumsFields_Photos>;
+  title?: Maybe<PhotoAlbumsFields_Title>;
+  updatedAt?: Maybe<PhotoAlbumsFields_UpdatedAt>;
+};
+
+export type PhotoAlbumsFields_Cover = {
+  __typename?: 'PhotoAlbumsFields_cover';
+  create?: Maybe<PhotoAlbumsFields_Cover_Create>;
+  delete?: Maybe<PhotoAlbumsFields_Cover_Delete>;
+  read?: Maybe<PhotoAlbumsFields_Cover_Read>;
+  update?: Maybe<PhotoAlbumsFields_Cover_Update>;
+};
+
+export type PhotoAlbumsFields_Cover_Create = {
+  __typename?: 'PhotoAlbumsFields_cover_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Cover_Delete = {
+  __typename?: 'PhotoAlbumsFields_cover_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Cover_Read = {
+  __typename?: 'PhotoAlbumsFields_cover_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Cover_Update = {
+  __typename?: 'PhotoAlbumsFields_cover_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_CreatedAt = {
+  __typename?: 'PhotoAlbumsFields_createdAt';
+  create?: Maybe<PhotoAlbumsFields_CreatedAt_Create>;
+  delete?: Maybe<PhotoAlbumsFields_CreatedAt_Delete>;
+  read?: Maybe<PhotoAlbumsFields_CreatedAt_Read>;
+  update?: Maybe<PhotoAlbumsFields_CreatedAt_Update>;
+};
+
+export type PhotoAlbumsFields_CreatedAt_Create = {
+  __typename?: 'PhotoAlbumsFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_CreatedAt_Delete = {
+  __typename?: 'PhotoAlbumsFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_CreatedAt_Read = {
+  __typename?: 'PhotoAlbumsFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_CreatedAt_Update = {
+  __typename?: 'PhotoAlbumsFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Description = {
+  __typename?: 'PhotoAlbumsFields_description';
+  create?: Maybe<PhotoAlbumsFields_Description_Create>;
+  delete?: Maybe<PhotoAlbumsFields_Description_Delete>;
+  read?: Maybe<PhotoAlbumsFields_Description_Read>;
+  update?: Maybe<PhotoAlbumsFields_Description_Update>;
+};
+
+export type PhotoAlbumsFields_Description_Create = {
+  __typename?: 'PhotoAlbumsFields_description_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Description_Delete = {
+  __typename?: 'PhotoAlbumsFields_description_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Description_Read = {
+  __typename?: 'PhotoAlbumsFields_description_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Description_Update = {
+  __typename?: 'PhotoAlbumsFields_description_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Photos = {
+  __typename?: 'PhotoAlbumsFields_photos';
+  create?: Maybe<PhotoAlbumsFields_Photos_Create>;
+  delete?: Maybe<PhotoAlbumsFields_Photos_Delete>;
+  read?: Maybe<PhotoAlbumsFields_Photos_Read>;
+  update?: Maybe<PhotoAlbumsFields_Photos_Update>;
+};
+
+export type PhotoAlbumsFields_Photos_Create = {
+  __typename?: 'PhotoAlbumsFields_photos_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Photos_Delete = {
+  __typename?: 'PhotoAlbumsFields_photos_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Photos_Read = {
+  __typename?: 'PhotoAlbumsFields_photos_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Photos_Update = {
+  __typename?: 'PhotoAlbumsFields_photos_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Title = {
+  __typename?: 'PhotoAlbumsFields_title';
+  create?: Maybe<PhotoAlbumsFields_Title_Create>;
+  delete?: Maybe<PhotoAlbumsFields_Title_Delete>;
+  read?: Maybe<PhotoAlbumsFields_Title_Read>;
+  update?: Maybe<PhotoAlbumsFields_Title_Update>;
+};
+
+export type PhotoAlbumsFields_Title_Create = {
+  __typename?: 'PhotoAlbumsFields_title_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Title_Delete = {
+  __typename?: 'PhotoAlbumsFields_title_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Title_Read = {
+  __typename?: 'PhotoAlbumsFields_title_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_Title_Update = {
+  __typename?: 'PhotoAlbumsFields_title_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_UpdatedAt = {
+  __typename?: 'PhotoAlbumsFields_updatedAt';
+  create?: Maybe<PhotoAlbumsFields_UpdatedAt_Create>;
+  delete?: Maybe<PhotoAlbumsFields_UpdatedAt_Delete>;
+  read?: Maybe<PhotoAlbumsFields_UpdatedAt_Read>;
+  update?: Maybe<PhotoAlbumsFields_UpdatedAt_Update>;
+};
+
+export type PhotoAlbumsFields_UpdatedAt_Create = {
+  __typename?: 'PhotoAlbumsFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_UpdatedAt_Delete = {
+  __typename?: 'PhotoAlbumsFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_UpdatedAt_Read = {
+  __typename?: 'PhotoAlbumsFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsFields_UpdatedAt_Update = {
+  __typename?: 'PhotoAlbumsFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoAlbumsReadAccess = {
+  __typename?: 'PhotoAlbumsReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbumsReadDocAccess = {
+  __typename?: 'PhotoAlbumsReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbumsUpdateAccess = {
+  __typename?: 'PhotoAlbumsUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoAlbumsUpdateDocAccess = {
+  __typename?: 'PhotoAlbumsUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoEpoch = {
+  __typename?: 'PhotoEpoch';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  epoch?: Maybe<Epoch>;
+  id: Scalars['Int']['output'];
+  photo?: Maybe<Photo>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type PhotoEpoch_CreatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type PhotoEpoch_Epoch_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type PhotoEpoch_Id_Operator = {
+  equals?: InputMaybe<Scalars['Int']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['Int']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  less_than?: InputMaybe<Scalars['Int']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  not_equals?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type PhotoEpoch_Photo_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type PhotoEpoch_UpdatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type PhotoEpoch_Where = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoEpoch_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoEpoch_Where_Or>>>;
+  createdAt?: InputMaybe<PhotoEpoch_CreatedAt_Operator>;
+  epoch?: InputMaybe<PhotoEpoch_Epoch_Operator>;
+  id?: InputMaybe<PhotoEpoch_Id_Operator>;
+  photo?: InputMaybe<PhotoEpoch_Photo_Operator>;
+  updatedAt?: InputMaybe<PhotoEpoch_UpdatedAt_Operator>;
+};
+
+export type PhotoEpoch_Where_And = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoEpoch_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoEpoch_Where_Or>>>;
+  createdAt?: InputMaybe<PhotoEpoch_CreatedAt_Operator>;
+  epoch?: InputMaybe<PhotoEpoch_Epoch_Operator>;
+  id?: InputMaybe<PhotoEpoch_Id_Operator>;
+  photo?: InputMaybe<PhotoEpoch_Photo_Operator>;
+  updatedAt?: InputMaybe<PhotoEpoch_UpdatedAt_Operator>;
+};
+
+export type PhotoEpoch_Where_Or = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoEpoch_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoEpoch_Where_Or>>>;
+  createdAt?: InputMaybe<PhotoEpoch_CreatedAt_Operator>;
+  epoch?: InputMaybe<PhotoEpoch_Epoch_Operator>;
+  id?: InputMaybe<PhotoEpoch_Id_Operator>;
+  photo?: InputMaybe<PhotoEpoch_Photo_Operator>;
+  updatedAt?: InputMaybe<PhotoEpoch_UpdatedAt_Operator>;
+};
+
+export type PhotoEpochs = {
+  __typename?: 'PhotoEpochs';
+  docs: Array<PhotoEpoch>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPrevPage: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  nextPage?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  page: Scalars['Int']['output'];
+  pagingCounter: Scalars['Int']['output'];
+  prevPage?: Maybe<Scalars['Int']['output']>;
+  totalDocs: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type PhotoEpochsCreateAccess = {
+  __typename?: 'PhotoEpochsCreateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoEpochsCreateDocAccess = {
+  __typename?: 'PhotoEpochsCreateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoEpochsDeleteAccess = {
+  __typename?: 'PhotoEpochsDeleteAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoEpochsDeleteDocAccess = {
+  __typename?: 'PhotoEpochsDeleteDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoEpochsDocAccessFields = {
+  __typename?: 'PhotoEpochsDocAccessFields';
+  createdAt?: Maybe<PhotoEpochsDocAccessFields_CreatedAt>;
+  epoch?: Maybe<PhotoEpochsDocAccessFields_Epoch>;
+  photo?: Maybe<PhotoEpochsDocAccessFields_Photo>;
+  updatedAt?: Maybe<PhotoEpochsDocAccessFields_UpdatedAt>;
+};
+
+export type PhotoEpochsDocAccessFields_CreatedAt = {
+  __typename?: 'PhotoEpochsDocAccessFields_createdAt';
+  create?: Maybe<PhotoEpochsDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<PhotoEpochsDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<PhotoEpochsDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<PhotoEpochsDocAccessFields_CreatedAt_Update>;
+};
+
+export type PhotoEpochsDocAccessFields_CreatedAt_Create = {
+  __typename?: 'PhotoEpochsDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'PhotoEpochsDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_CreatedAt_Read = {
+  __typename?: 'PhotoEpochsDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_CreatedAt_Update = {
+  __typename?: 'PhotoEpochsDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_Epoch = {
+  __typename?: 'PhotoEpochsDocAccessFields_epoch';
+  create?: Maybe<PhotoEpochsDocAccessFields_Epoch_Create>;
+  delete?: Maybe<PhotoEpochsDocAccessFields_Epoch_Delete>;
+  read?: Maybe<PhotoEpochsDocAccessFields_Epoch_Read>;
+  update?: Maybe<PhotoEpochsDocAccessFields_Epoch_Update>;
+};
+
+export type PhotoEpochsDocAccessFields_Epoch_Create = {
+  __typename?: 'PhotoEpochsDocAccessFields_epoch_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_Epoch_Delete = {
+  __typename?: 'PhotoEpochsDocAccessFields_epoch_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_Epoch_Read = {
+  __typename?: 'PhotoEpochsDocAccessFields_epoch_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_Epoch_Update = {
+  __typename?: 'PhotoEpochsDocAccessFields_epoch_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_Photo = {
+  __typename?: 'PhotoEpochsDocAccessFields_photo';
+  create?: Maybe<PhotoEpochsDocAccessFields_Photo_Create>;
+  delete?: Maybe<PhotoEpochsDocAccessFields_Photo_Delete>;
+  read?: Maybe<PhotoEpochsDocAccessFields_Photo_Read>;
+  update?: Maybe<PhotoEpochsDocAccessFields_Photo_Update>;
+};
+
+export type PhotoEpochsDocAccessFields_Photo_Create = {
+  __typename?: 'PhotoEpochsDocAccessFields_photo_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_Photo_Delete = {
+  __typename?: 'PhotoEpochsDocAccessFields_photo_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_Photo_Read = {
+  __typename?: 'PhotoEpochsDocAccessFields_photo_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_Photo_Update = {
+  __typename?: 'PhotoEpochsDocAccessFields_photo_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_UpdatedAt = {
+  __typename?: 'PhotoEpochsDocAccessFields_updatedAt';
+  create?: Maybe<PhotoEpochsDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<PhotoEpochsDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<PhotoEpochsDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<PhotoEpochsDocAccessFields_UpdatedAt_Update>;
+};
+
+export type PhotoEpochsDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'PhotoEpochsDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'PhotoEpochsDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'PhotoEpochsDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'PhotoEpochsDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields = {
+  __typename?: 'PhotoEpochsFields';
+  createdAt?: Maybe<PhotoEpochsFields_CreatedAt>;
+  epoch?: Maybe<PhotoEpochsFields_Epoch>;
+  photo?: Maybe<PhotoEpochsFields_Photo>;
+  updatedAt?: Maybe<PhotoEpochsFields_UpdatedAt>;
+};
+
+export type PhotoEpochsFields_CreatedAt = {
+  __typename?: 'PhotoEpochsFields_createdAt';
+  create?: Maybe<PhotoEpochsFields_CreatedAt_Create>;
+  delete?: Maybe<PhotoEpochsFields_CreatedAt_Delete>;
+  read?: Maybe<PhotoEpochsFields_CreatedAt_Read>;
+  update?: Maybe<PhotoEpochsFields_CreatedAt_Update>;
+};
+
+export type PhotoEpochsFields_CreatedAt_Create = {
+  __typename?: 'PhotoEpochsFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_CreatedAt_Delete = {
+  __typename?: 'PhotoEpochsFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_CreatedAt_Read = {
+  __typename?: 'PhotoEpochsFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_CreatedAt_Update = {
+  __typename?: 'PhotoEpochsFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_Epoch = {
+  __typename?: 'PhotoEpochsFields_epoch';
+  create?: Maybe<PhotoEpochsFields_Epoch_Create>;
+  delete?: Maybe<PhotoEpochsFields_Epoch_Delete>;
+  read?: Maybe<PhotoEpochsFields_Epoch_Read>;
+  update?: Maybe<PhotoEpochsFields_Epoch_Update>;
+};
+
+export type PhotoEpochsFields_Epoch_Create = {
+  __typename?: 'PhotoEpochsFields_epoch_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_Epoch_Delete = {
+  __typename?: 'PhotoEpochsFields_epoch_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_Epoch_Read = {
+  __typename?: 'PhotoEpochsFields_epoch_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_Epoch_Update = {
+  __typename?: 'PhotoEpochsFields_epoch_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_Photo = {
+  __typename?: 'PhotoEpochsFields_photo';
+  create?: Maybe<PhotoEpochsFields_Photo_Create>;
+  delete?: Maybe<PhotoEpochsFields_Photo_Delete>;
+  read?: Maybe<PhotoEpochsFields_Photo_Read>;
+  update?: Maybe<PhotoEpochsFields_Photo_Update>;
+};
+
+export type PhotoEpochsFields_Photo_Create = {
+  __typename?: 'PhotoEpochsFields_photo_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_Photo_Delete = {
+  __typename?: 'PhotoEpochsFields_photo_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_Photo_Read = {
+  __typename?: 'PhotoEpochsFields_photo_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_Photo_Update = {
+  __typename?: 'PhotoEpochsFields_photo_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_UpdatedAt = {
+  __typename?: 'PhotoEpochsFields_updatedAt';
+  create?: Maybe<PhotoEpochsFields_UpdatedAt_Create>;
+  delete?: Maybe<PhotoEpochsFields_UpdatedAt_Delete>;
+  read?: Maybe<PhotoEpochsFields_UpdatedAt_Read>;
+  update?: Maybe<PhotoEpochsFields_UpdatedAt_Update>;
+};
+
+export type PhotoEpochsFields_UpdatedAt_Create = {
+  __typename?: 'PhotoEpochsFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_UpdatedAt_Delete = {
+  __typename?: 'PhotoEpochsFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_UpdatedAt_Read = {
+  __typename?: 'PhotoEpochsFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsFields_UpdatedAt_Update = {
+  __typename?: 'PhotoEpochsFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoEpochsReadAccess = {
+  __typename?: 'PhotoEpochsReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoEpochsReadDocAccess = {
+  __typename?: 'PhotoEpochsReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoEpochsUpdateAccess = {
+  __typename?: 'PhotoEpochsUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoEpochsUpdateDocAccess = {
+  __typename?: 'PhotoEpochsUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoSquad = {
+  __typename?: 'PhotoSquad';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  id: Scalars['Int']['output'];
+  photo?: Maybe<Photo>;
+  squad?: Maybe<Squad>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type PhotoSquad_CreatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type PhotoSquad_Id_Operator = {
+  equals?: InputMaybe<Scalars['Int']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['Int']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  less_than?: InputMaybe<Scalars['Int']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  not_equals?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type PhotoSquad_Photo_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type PhotoSquad_Squad_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type PhotoSquad_UpdatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type PhotoSquad_Where = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoSquad_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoSquad_Where_Or>>>;
+  createdAt?: InputMaybe<PhotoSquad_CreatedAt_Operator>;
+  id?: InputMaybe<PhotoSquad_Id_Operator>;
+  photo?: InputMaybe<PhotoSquad_Photo_Operator>;
+  squad?: InputMaybe<PhotoSquad_Squad_Operator>;
+  updatedAt?: InputMaybe<PhotoSquad_UpdatedAt_Operator>;
+};
+
+export type PhotoSquad_Where_And = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoSquad_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoSquad_Where_Or>>>;
+  createdAt?: InputMaybe<PhotoSquad_CreatedAt_Operator>;
+  id?: InputMaybe<PhotoSquad_Id_Operator>;
+  photo?: InputMaybe<PhotoSquad_Photo_Operator>;
+  squad?: InputMaybe<PhotoSquad_Squad_Operator>;
+  updatedAt?: InputMaybe<PhotoSquad_UpdatedAt_Operator>;
+};
+
+export type PhotoSquad_Where_Or = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoSquad_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoSquad_Where_Or>>>;
+  createdAt?: InputMaybe<PhotoSquad_CreatedAt_Operator>;
+  id?: InputMaybe<PhotoSquad_Id_Operator>;
+  photo?: InputMaybe<PhotoSquad_Photo_Operator>;
+  squad?: InputMaybe<PhotoSquad_Squad_Operator>;
+  updatedAt?: InputMaybe<PhotoSquad_UpdatedAt_Operator>;
+};
+
+export type PhotoSquads = {
+  __typename?: 'PhotoSquads';
+  docs: Array<PhotoSquad>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPrevPage: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  nextPage?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  page: Scalars['Int']['output'];
+  pagingCounter: Scalars['Int']['output'];
+  prevPage?: Maybe<Scalars['Int']['output']>;
+  totalDocs: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type PhotoSquadsCreateAccess = {
+  __typename?: 'PhotoSquadsCreateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoSquadsCreateDocAccess = {
+  __typename?: 'PhotoSquadsCreateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoSquadsDeleteAccess = {
+  __typename?: 'PhotoSquadsDeleteAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoSquadsDeleteDocAccess = {
+  __typename?: 'PhotoSquadsDeleteDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoSquadsDocAccessFields = {
+  __typename?: 'PhotoSquadsDocAccessFields';
+  createdAt?: Maybe<PhotoSquadsDocAccessFields_CreatedAt>;
+  photo?: Maybe<PhotoSquadsDocAccessFields_Photo>;
+  squad?: Maybe<PhotoSquadsDocAccessFields_Squad>;
+  updatedAt?: Maybe<PhotoSquadsDocAccessFields_UpdatedAt>;
+};
+
+export type PhotoSquadsDocAccessFields_CreatedAt = {
+  __typename?: 'PhotoSquadsDocAccessFields_createdAt';
+  create?: Maybe<PhotoSquadsDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<PhotoSquadsDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<PhotoSquadsDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<PhotoSquadsDocAccessFields_CreatedAt_Update>;
+};
+
+export type PhotoSquadsDocAccessFields_CreatedAt_Create = {
+  __typename?: 'PhotoSquadsDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'PhotoSquadsDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_CreatedAt_Read = {
+  __typename?: 'PhotoSquadsDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_CreatedAt_Update = {
+  __typename?: 'PhotoSquadsDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_Photo = {
+  __typename?: 'PhotoSquadsDocAccessFields_photo';
+  create?: Maybe<PhotoSquadsDocAccessFields_Photo_Create>;
+  delete?: Maybe<PhotoSquadsDocAccessFields_Photo_Delete>;
+  read?: Maybe<PhotoSquadsDocAccessFields_Photo_Read>;
+  update?: Maybe<PhotoSquadsDocAccessFields_Photo_Update>;
+};
+
+export type PhotoSquadsDocAccessFields_Photo_Create = {
+  __typename?: 'PhotoSquadsDocAccessFields_photo_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_Photo_Delete = {
+  __typename?: 'PhotoSquadsDocAccessFields_photo_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_Photo_Read = {
+  __typename?: 'PhotoSquadsDocAccessFields_photo_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_Photo_Update = {
+  __typename?: 'PhotoSquadsDocAccessFields_photo_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_Squad = {
+  __typename?: 'PhotoSquadsDocAccessFields_squad';
+  create?: Maybe<PhotoSquadsDocAccessFields_Squad_Create>;
+  delete?: Maybe<PhotoSquadsDocAccessFields_Squad_Delete>;
+  read?: Maybe<PhotoSquadsDocAccessFields_Squad_Read>;
+  update?: Maybe<PhotoSquadsDocAccessFields_Squad_Update>;
+};
+
+export type PhotoSquadsDocAccessFields_Squad_Create = {
+  __typename?: 'PhotoSquadsDocAccessFields_squad_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_Squad_Delete = {
+  __typename?: 'PhotoSquadsDocAccessFields_squad_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_Squad_Read = {
+  __typename?: 'PhotoSquadsDocAccessFields_squad_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_Squad_Update = {
+  __typename?: 'PhotoSquadsDocAccessFields_squad_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_UpdatedAt = {
+  __typename?: 'PhotoSquadsDocAccessFields_updatedAt';
+  create?: Maybe<PhotoSquadsDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<PhotoSquadsDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<PhotoSquadsDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<PhotoSquadsDocAccessFields_UpdatedAt_Update>;
+};
+
+export type PhotoSquadsDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'PhotoSquadsDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'PhotoSquadsDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'PhotoSquadsDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'PhotoSquadsDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields = {
+  __typename?: 'PhotoSquadsFields';
+  createdAt?: Maybe<PhotoSquadsFields_CreatedAt>;
+  photo?: Maybe<PhotoSquadsFields_Photo>;
+  squad?: Maybe<PhotoSquadsFields_Squad>;
+  updatedAt?: Maybe<PhotoSquadsFields_UpdatedAt>;
+};
+
+export type PhotoSquadsFields_CreatedAt = {
+  __typename?: 'PhotoSquadsFields_createdAt';
+  create?: Maybe<PhotoSquadsFields_CreatedAt_Create>;
+  delete?: Maybe<PhotoSquadsFields_CreatedAt_Delete>;
+  read?: Maybe<PhotoSquadsFields_CreatedAt_Read>;
+  update?: Maybe<PhotoSquadsFields_CreatedAt_Update>;
+};
+
+export type PhotoSquadsFields_CreatedAt_Create = {
+  __typename?: 'PhotoSquadsFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_CreatedAt_Delete = {
+  __typename?: 'PhotoSquadsFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_CreatedAt_Read = {
+  __typename?: 'PhotoSquadsFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_CreatedAt_Update = {
+  __typename?: 'PhotoSquadsFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_Photo = {
+  __typename?: 'PhotoSquadsFields_photo';
+  create?: Maybe<PhotoSquadsFields_Photo_Create>;
+  delete?: Maybe<PhotoSquadsFields_Photo_Delete>;
+  read?: Maybe<PhotoSquadsFields_Photo_Read>;
+  update?: Maybe<PhotoSquadsFields_Photo_Update>;
+};
+
+export type PhotoSquadsFields_Photo_Create = {
+  __typename?: 'PhotoSquadsFields_photo_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_Photo_Delete = {
+  __typename?: 'PhotoSquadsFields_photo_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_Photo_Read = {
+  __typename?: 'PhotoSquadsFields_photo_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_Photo_Update = {
+  __typename?: 'PhotoSquadsFields_photo_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_Squad = {
+  __typename?: 'PhotoSquadsFields_squad';
+  create?: Maybe<PhotoSquadsFields_Squad_Create>;
+  delete?: Maybe<PhotoSquadsFields_Squad_Delete>;
+  read?: Maybe<PhotoSquadsFields_Squad_Read>;
+  update?: Maybe<PhotoSquadsFields_Squad_Update>;
+};
+
+export type PhotoSquadsFields_Squad_Create = {
+  __typename?: 'PhotoSquadsFields_squad_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_Squad_Delete = {
+  __typename?: 'PhotoSquadsFields_squad_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_Squad_Read = {
+  __typename?: 'PhotoSquadsFields_squad_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_Squad_Update = {
+  __typename?: 'PhotoSquadsFields_squad_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_UpdatedAt = {
+  __typename?: 'PhotoSquadsFields_updatedAt';
+  create?: Maybe<PhotoSquadsFields_UpdatedAt_Create>;
+  delete?: Maybe<PhotoSquadsFields_UpdatedAt_Delete>;
+  read?: Maybe<PhotoSquadsFields_UpdatedAt_Read>;
+  update?: Maybe<PhotoSquadsFields_UpdatedAt_Update>;
+};
+
+export type PhotoSquadsFields_UpdatedAt_Create = {
+  __typename?: 'PhotoSquadsFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_UpdatedAt_Delete = {
+  __typename?: 'PhotoSquadsFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_UpdatedAt_Read = {
+  __typename?: 'PhotoSquadsFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsFields_UpdatedAt_Update = {
+  __typename?: 'PhotoSquadsFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoSquadsReadAccess = {
+  __typename?: 'PhotoSquadsReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoSquadsReadDocAccess = {
+  __typename?: 'PhotoSquadsReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoSquadsUpdateAccess = {
+  __typename?: 'PhotoSquadsUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoSquadsUpdateDocAccess = {
+  __typename?: 'PhotoSquadsUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoStreamer = {
+  __typename?: 'PhotoStreamer';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  id: Scalars['Int']['output'];
+  photo?: Maybe<Photo>;
+  streamer?: Maybe<Streamer>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type PhotoStreamer_CreatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type PhotoStreamer_Id_Operator = {
+  equals?: InputMaybe<Scalars['Int']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['Int']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  less_than?: InputMaybe<Scalars['Int']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  not_equals?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type PhotoStreamer_Photo_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type PhotoStreamer_Streamer_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type PhotoStreamer_UpdatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type PhotoStreamer_Where = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoStreamer_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoStreamer_Where_Or>>>;
+  createdAt?: InputMaybe<PhotoStreamer_CreatedAt_Operator>;
+  id?: InputMaybe<PhotoStreamer_Id_Operator>;
+  photo?: InputMaybe<PhotoStreamer_Photo_Operator>;
+  streamer?: InputMaybe<PhotoStreamer_Streamer_Operator>;
+  updatedAt?: InputMaybe<PhotoStreamer_UpdatedAt_Operator>;
+};
+
+export type PhotoStreamer_Where_And = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoStreamer_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoStreamer_Where_Or>>>;
+  createdAt?: InputMaybe<PhotoStreamer_CreatedAt_Operator>;
+  id?: InputMaybe<PhotoStreamer_Id_Operator>;
+  photo?: InputMaybe<PhotoStreamer_Photo_Operator>;
+  streamer?: InputMaybe<PhotoStreamer_Streamer_Operator>;
+  updatedAt?: InputMaybe<PhotoStreamer_UpdatedAt_Operator>;
+};
+
+export type PhotoStreamer_Where_Or = {
+  AND?: InputMaybe<Array<InputMaybe<PhotoStreamer_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<PhotoStreamer_Where_Or>>>;
+  createdAt?: InputMaybe<PhotoStreamer_CreatedAt_Operator>;
+  id?: InputMaybe<PhotoStreamer_Id_Operator>;
+  photo?: InputMaybe<PhotoStreamer_Photo_Operator>;
+  streamer?: InputMaybe<PhotoStreamer_Streamer_Operator>;
+  updatedAt?: InputMaybe<PhotoStreamer_UpdatedAt_Operator>;
+};
+
+export type PhotoStreamers = {
+  __typename?: 'PhotoStreamers';
+  docs: Array<PhotoStreamer>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPrevPage: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  nextPage?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  page: Scalars['Int']['output'];
+  pagingCounter: Scalars['Int']['output'];
+  prevPage?: Maybe<Scalars['Int']['output']>;
+  totalDocs: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type PhotoStreamersCreateAccess = {
+  __typename?: 'PhotoStreamersCreateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoStreamersCreateDocAccess = {
+  __typename?: 'PhotoStreamersCreateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoStreamersDeleteAccess = {
+  __typename?: 'PhotoStreamersDeleteAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoStreamersDeleteDocAccess = {
+  __typename?: 'PhotoStreamersDeleteDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoStreamersDocAccessFields = {
+  __typename?: 'PhotoStreamersDocAccessFields';
+  createdAt?: Maybe<PhotoStreamersDocAccessFields_CreatedAt>;
+  photo?: Maybe<PhotoStreamersDocAccessFields_Photo>;
+  streamer?: Maybe<PhotoStreamersDocAccessFields_Streamer>;
+  updatedAt?: Maybe<PhotoStreamersDocAccessFields_UpdatedAt>;
+};
+
+export type PhotoStreamersDocAccessFields_CreatedAt = {
+  __typename?: 'PhotoStreamersDocAccessFields_createdAt';
+  create?: Maybe<PhotoStreamersDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<PhotoStreamersDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<PhotoStreamersDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<PhotoStreamersDocAccessFields_CreatedAt_Update>;
+};
+
+export type PhotoStreamersDocAccessFields_CreatedAt_Create = {
+  __typename?: 'PhotoStreamersDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'PhotoStreamersDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_CreatedAt_Read = {
+  __typename?: 'PhotoStreamersDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_CreatedAt_Update = {
+  __typename?: 'PhotoStreamersDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_Photo = {
+  __typename?: 'PhotoStreamersDocAccessFields_photo';
+  create?: Maybe<PhotoStreamersDocAccessFields_Photo_Create>;
+  delete?: Maybe<PhotoStreamersDocAccessFields_Photo_Delete>;
+  read?: Maybe<PhotoStreamersDocAccessFields_Photo_Read>;
+  update?: Maybe<PhotoStreamersDocAccessFields_Photo_Update>;
+};
+
+export type PhotoStreamersDocAccessFields_Photo_Create = {
+  __typename?: 'PhotoStreamersDocAccessFields_photo_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_Photo_Delete = {
+  __typename?: 'PhotoStreamersDocAccessFields_photo_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_Photo_Read = {
+  __typename?: 'PhotoStreamersDocAccessFields_photo_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_Photo_Update = {
+  __typename?: 'PhotoStreamersDocAccessFields_photo_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_Streamer = {
+  __typename?: 'PhotoStreamersDocAccessFields_streamer';
+  create?: Maybe<PhotoStreamersDocAccessFields_Streamer_Create>;
+  delete?: Maybe<PhotoStreamersDocAccessFields_Streamer_Delete>;
+  read?: Maybe<PhotoStreamersDocAccessFields_Streamer_Read>;
+  update?: Maybe<PhotoStreamersDocAccessFields_Streamer_Update>;
+};
+
+export type PhotoStreamersDocAccessFields_Streamer_Create = {
+  __typename?: 'PhotoStreamersDocAccessFields_streamer_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_Streamer_Delete = {
+  __typename?: 'PhotoStreamersDocAccessFields_streamer_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_Streamer_Read = {
+  __typename?: 'PhotoStreamersDocAccessFields_streamer_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_Streamer_Update = {
+  __typename?: 'PhotoStreamersDocAccessFields_streamer_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_UpdatedAt = {
+  __typename?: 'PhotoStreamersDocAccessFields_updatedAt';
+  create?: Maybe<PhotoStreamersDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<PhotoStreamersDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<PhotoStreamersDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<PhotoStreamersDocAccessFields_UpdatedAt_Update>;
+};
+
+export type PhotoStreamersDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'PhotoStreamersDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'PhotoStreamersDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'PhotoStreamersDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'PhotoStreamersDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields = {
+  __typename?: 'PhotoStreamersFields';
+  createdAt?: Maybe<PhotoStreamersFields_CreatedAt>;
+  photo?: Maybe<PhotoStreamersFields_Photo>;
+  streamer?: Maybe<PhotoStreamersFields_Streamer>;
+  updatedAt?: Maybe<PhotoStreamersFields_UpdatedAt>;
+};
+
+export type PhotoStreamersFields_CreatedAt = {
+  __typename?: 'PhotoStreamersFields_createdAt';
+  create?: Maybe<PhotoStreamersFields_CreatedAt_Create>;
+  delete?: Maybe<PhotoStreamersFields_CreatedAt_Delete>;
+  read?: Maybe<PhotoStreamersFields_CreatedAt_Read>;
+  update?: Maybe<PhotoStreamersFields_CreatedAt_Update>;
+};
+
+export type PhotoStreamersFields_CreatedAt_Create = {
+  __typename?: 'PhotoStreamersFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_CreatedAt_Delete = {
+  __typename?: 'PhotoStreamersFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_CreatedAt_Read = {
+  __typename?: 'PhotoStreamersFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_CreatedAt_Update = {
+  __typename?: 'PhotoStreamersFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_Photo = {
+  __typename?: 'PhotoStreamersFields_photo';
+  create?: Maybe<PhotoStreamersFields_Photo_Create>;
+  delete?: Maybe<PhotoStreamersFields_Photo_Delete>;
+  read?: Maybe<PhotoStreamersFields_Photo_Read>;
+  update?: Maybe<PhotoStreamersFields_Photo_Update>;
+};
+
+export type PhotoStreamersFields_Photo_Create = {
+  __typename?: 'PhotoStreamersFields_photo_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_Photo_Delete = {
+  __typename?: 'PhotoStreamersFields_photo_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_Photo_Read = {
+  __typename?: 'PhotoStreamersFields_photo_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_Photo_Update = {
+  __typename?: 'PhotoStreamersFields_photo_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_Streamer = {
+  __typename?: 'PhotoStreamersFields_streamer';
+  create?: Maybe<PhotoStreamersFields_Streamer_Create>;
+  delete?: Maybe<PhotoStreamersFields_Streamer_Delete>;
+  read?: Maybe<PhotoStreamersFields_Streamer_Read>;
+  update?: Maybe<PhotoStreamersFields_Streamer_Update>;
+};
+
+export type PhotoStreamersFields_Streamer_Create = {
+  __typename?: 'PhotoStreamersFields_streamer_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_Streamer_Delete = {
+  __typename?: 'PhotoStreamersFields_streamer_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_Streamer_Read = {
+  __typename?: 'PhotoStreamersFields_streamer_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_Streamer_Update = {
+  __typename?: 'PhotoStreamersFields_streamer_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_UpdatedAt = {
+  __typename?: 'PhotoStreamersFields_updatedAt';
+  create?: Maybe<PhotoStreamersFields_UpdatedAt_Create>;
+  delete?: Maybe<PhotoStreamersFields_UpdatedAt_Delete>;
+  read?: Maybe<PhotoStreamersFields_UpdatedAt_Read>;
+  update?: Maybe<PhotoStreamersFields_UpdatedAt_Update>;
+};
+
+export type PhotoStreamersFields_UpdatedAt_Create = {
+  __typename?: 'PhotoStreamersFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_UpdatedAt_Delete = {
+  __typename?: 'PhotoStreamersFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_UpdatedAt_Read = {
+  __typename?: 'PhotoStreamersFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersFields_UpdatedAt_Update = {
+  __typename?: 'PhotoStreamersFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotoStreamersReadAccess = {
+  __typename?: 'PhotoStreamersReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoStreamersReadDocAccess = {
+  __typename?: 'PhotoStreamersReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoStreamersUpdateAccess = {
+  __typename?: 'PhotoStreamersUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotoStreamersUpdateDocAccess = {
+  __typename?: 'PhotoStreamersUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type Photo_Caption_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Photo_CreatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type Photo_Id_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Photo_Image_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type Photo_UpdatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type Photo_Where = {
+  AND?: InputMaybe<Array<InputMaybe<Photo_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<Photo_Where_Or>>>;
+  caption?: InputMaybe<Photo_Caption_Operator>;
+  createdAt?: InputMaybe<Photo_CreatedAt_Operator>;
+  id?: InputMaybe<Photo_Id_Operator>;
+  image?: InputMaybe<Photo_Image_Operator>;
+  updatedAt?: InputMaybe<Photo_UpdatedAt_Operator>;
+};
+
+export type Photo_Where_And = {
+  AND?: InputMaybe<Array<InputMaybe<Photo_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<Photo_Where_Or>>>;
+  caption?: InputMaybe<Photo_Caption_Operator>;
+  createdAt?: InputMaybe<Photo_CreatedAt_Operator>;
+  id?: InputMaybe<Photo_Id_Operator>;
+  image?: InputMaybe<Photo_Image_Operator>;
+  updatedAt?: InputMaybe<Photo_UpdatedAt_Operator>;
+};
+
+export type Photo_Where_Or = {
+  AND?: InputMaybe<Array<InputMaybe<Photo_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<Photo_Where_Or>>>;
+  caption?: InputMaybe<Photo_Caption_Operator>;
+  createdAt?: InputMaybe<Photo_CreatedAt_Operator>;
+  id?: InputMaybe<Photo_Id_Operator>;
+  image?: InputMaybe<Photo_Image_Operator>;
+  updatedAt?: InputMaybe<Photo_UpdatedAt_Operator>;
+};
+
+export type Photos = {
+  __typename?: 'Photos';
+  docs: Array<Photo>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPrevPage: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  nextPage?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  page: Scalars['Int']['output'];
+  pagingCounter: Scalars['Int']['output'];
+  prevPage?: Maybe<Scalars['Int']['output']>;
+  totalDocs: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type PhotosCreateAccess = {
+  __typename?: 'PhotosCreateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotosCreateDocAccess = {
+  __typename?: 'PhotosCreateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotosDeleteAccess = {
+  __typename?: 'PhotosDeleteAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotosDeleteDocAccess = {
+  __typename?: 'PhotosDeleteDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotosDocAccessFields = {
+  __typename?: 'PhotosDocAccessFields';
+  caption?: Maybe<PhotosDocAccessFields_Caption>;
+  createdAt?: Maybe<PhotosDocAccessFields_CreatedAt>;
+  id?: Maybe<PhotosDocAccessFields_Id>;
+  image?: Maybe<PhotosDocAccessFields_Image>;
+  updatedAt?: Maybe<PhotosDocAccessFields_UpdatedAt>;
+};
+
+export type PhotosDocAccessFields_Caption = {
+  __typename?: 'PhotosDocAccessFields_caption';
+  create?: Maybe<PhotosDocAccessFields_Caption_Create>;
+  delete?: Maybe<PhotosDocAccessFields_Caption_Delete>;
+  read?: Maybe<PhotosDocAccessFields_Caption_Read>;
+  update?: Maybe<PhotosDocAccessFields_Caption_Update>;
+};
+
+export type PhotosDocAccessFields_Caption_Create = {
+  __typename?: 'PhotosDocAccessFields_caption_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_Caption_Delete = {
+  __typename?: 'PhotosDocAccessFields_caption_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_Caption_Read = {
+  __typename?: 'PhotosDocAccessFields_caption_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_Caption_Update = {
+  __typename?: 'PhotosDocAccessFields_caption_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_CreatedAt = {
+  __typename?: 'PhotosDocAccessFields_createdAt';
+  create?: Maybe<PhotosDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<PhotosDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<PhotosDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<PhotosDocAccessFields_CreatedAt_Update>;
+};
+
+export type PhotosDocAccessFields_CreatedAt_Create = {
+  __typename?: 'PhotosDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'PhotosDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_CreatedAt_Read = {
+  __typename?: 'PhotosDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_CreatedAt_Update = {
+  __typename?: 'PhotosDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_Id = {
+  __typename?: 'PhotosDocAccessFields_id';
+  create?: Maybe<PhotosDocAccessFields_Id_Create>;
+  delete?: Maybe<PhotosDocAccessFields_Id_Delete>;
+  read?: Maybe<PhotosDocAccessFields_Id_Read>;
+  update?: Maybe<PhotosDocAccessFields_Id_Update>;
+};
+
+export type PhotosDocAccessFields_Id_Create = {
+  __typename?: 'PhotosDocAccessFields_id_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_Id_Delete = {
+  __typename?: 'PhotosDocAccessFields_id_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_Id_Read = {
+  __typename?: 'PhotosDocAccessFields_id_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_Id_Update = {
+  __typename?: 'PhotosDocAccessFields_id_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_Image = {
+  __typename?: 'PhotosDocAccessFields_image';
+  create?: Maybe<PhotosDocAccessFields_Image_Create>;
+  delete?: Maybe<PhotosDocAccessFields_Image_Delete>;
+  read?: Maybe<PhotosDocAccessFields_Image_Read>;
+  update?: Maybe<PhotosDocAccessFields_Image_Update>;
+};
+
+export type PhotosDocAccessFields_Image_Create = {
+  __typename?: 'PhotosDocAccessFields_image_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_Image_Delete = {
+  __typename?: 'PhotosDocAccessFields_image_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_Image_Read = {
+  __typename?: 'PhotosDocAccessFields_image_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_Image_Update = {
+  __typename?: 'PhotosDocAccessFields_image_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_UpdatedAt = {
+  __typename?: 'PhotosDocAccessFields_updatedAt';
+  create?: Maybe<PhotosDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<PhotosDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<PhotosDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<PhotosDocAccessFields_UpdatedAt_Update>;
+};
+
+export type PhotosDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'PhotosDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'PhotosDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'PhotosDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'PhotosDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields = {
+  __typename?: 'PhotosFields';
+  caption?: Maybe<PhotosFields_Caption>;
+  createdAt?: Maybe<PhotosFields_CreatedAt>;
+  id?: Maybe<PhotosFields_Id>;
+  image?: Maybe<PhotosFields_Image>;
+  updatedAt?: Maybe<PhotosFields_UpdatedAt>;
+};
+
+export type PhotosFields_Caption = {
+  __typename?: 'PhotosFields_caption';
+  create?: Maybe<PhotosFields_Caption_Create>;
+  delete?: Maybe<PhotosFields_Caption_Delete>;
+  read?: Maybe<PhotosFields_Caption_Read>;
+  update?: Maybe<PhotosFields_Caption_Update>;
+};
+
+export type PhotosFields_Caption_Create = {
+  __typename?: 'PhotosFields_caption_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_Caption_Delete = {
+  __typename?: 'PhotosFields_caption_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_Caption_Read = {
+  __typename?: 'PhotosFields_caption_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_Caption_Update = {
+  __typename?: 'PhotosFields_caption_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_CreatedAt = {
+  __typename?: 'PhotosFields_createdAt';
+  create?: Maybe<PhotosFields_CreatedAt_Create>;
+  delete?: Maybe<PhotosFields_CreatedAt_Delete>;
+  read?: Maybe<PhotosFields_CreatedAt_Read>;
+  update?: Maybe<PhotosFields_CreatedAt_Update>;
+};
+
+export type PhotosFields_CreatedAt_Create = {
+  __typename?: 'PhotosFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_CreatedAt_Delete = {
+  __typename?: 'PhotosFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_CreatedAt_Read = {
+  __typename?: 'PhotosFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_CreatedAt_Update = {
+  __typename?: 'PhotosFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_Id = {
+  __typename?: 'PhotosFields_id';
+  create?: Maybe<PhotosFields_Id_Create>;
+  delete?: Maybe<PhotosFields_Id_Delete>;
+  read?: Maybe<PhotosFields_Id_Read>;
+  update?: Maybe<PhotosFields_Id_Update>;
+};
+
+export type PhotosFields_Id_Create = {
+  __typename?: 'PhotosFields_id_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_Id_Delete = {
+  __typename?: 'PhotosFields_id_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_Id_Read = {
+  __typename?: 'PhotosFields_id_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_Id_Update = {
+  __typename?: 'PhotosFields_id_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_Image = {
+  __typename?: 'PhotosFields_image';
+  create?: Maybe<PhotosFields_Image_Create>;
+  delete?: Maybe<PhotosFields_Image_Delete>;
+  read?: Maybe<PhotosFields_Image_Read>;
+  update?: Maybe<PhotosFields_Image_Update>;
+};
+
+export type PhotosFields_Image_Create = {
+  __typename?: 'PhotosFields_image_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_Image_Delete = {
+  __typename?: 'PhotosFields_image_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_Image_Read = {
+  __typename?: 'PhotosFields_image_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_Image_Update = {
+  __typename?: 'PhotosFields_image_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_UpdatedAt = {
+  __typename?: 'PhotosFields_updatedAt';
+  create?: Maybe<PhotosFields_UpdatedAt_Create>;
+  delete?: Maybe<PhotosFields_UpdatedAt_Delete>;
+  read?: Maybe<PhotosFields_UpdatedAt_Read>;
+  update?: Maybe<PhotosFields_UpdatedAt_Update>;
+};
+
+export type PhotosFields_UpdatedAt_Create = {
+  __typename?: 'PhotosFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_UpdatedAt_Delete = {
+  __typename?: 'PhotosFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_UpdatedAt_Read = {
+  __typename?: 'PhotosFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosFields_UpdatedAt_Update = {
+  __typename?: 'PhotosFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PhotosReadAccess = {
+  __typename?: 'PhotosReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotosReadDocAccess = {
+  __typename?: 'PhotosReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotosUpdateAccess = {
+  __typename?: 'PhotosUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PhotosUpdateDocAccess = {
+  __typename?: 'PhotosUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
 export type Query = {
   __typename?: 'Query';
   Access?: Maybe<Access>;
@@ -5493,6 +8870,8 @@ export type Query = {
   EpochParticipants?: Maybe<EpochParticipants>;
   Epochs?: Maybe<Epochs>;
   Event?: Maybe<Event>;
+  EventStreamer?: Maybe<EventStreamer>;
+  EventStreamers?: Maybe<EventStreamers>;
   Events?: Maybe<Events>;
   GridCounts: GridCounts;
   Media?: Maybe<Media>;
@@ -5502,6 +8881,18 @@ export type Query = {
   PayloadLockedDocuments?: Maybe<PayloadLockedDocuments>;
   PayloadPreference?: Maybe<PayloadPreference>;
   PayloadPreferences?: Maybe<PayloadPreferences>;
+  Photo?: Maybe<Photo>;
+  PhotoAlbum?: Maybe<PhotoAlbum>;
+  PhotoAlbumPhoto?: Maybe<PhotoAlbumPhoto>;
+  PhotoAlbumPhotos?: Maybe<PhotoAlbumPhotos>;
+  PhotoAlbums?: Maybe<PhotoAlbums>;
+  PhotoEpoch?: Maybe<PhotoEpoch>;
+  PhotoEpochs?: Maybe<PhotoEpochs>;
+  PhotoSquad?: Maybe<PhotoSquad>;
+  PhotoSquads?: Maybe<PhotoSquads>;
+  PhotoStreamer?: Maybe<PhotoStreamer>;
+  PhotoStreamers?: Maybe<PhotoStreamers>;
+  Photos?: Maybe<Photos>;
   Review?: Maybe<Review>;
   Reviews?: Maybe<Reviews>;
   Squad?: Maybe<Squad>;
@@ -5509,38 +8900,61 @@ export type Query = {
   SquadMembers?: Maybe<SquadMembers>;
   Squads?: Maybe<Squads>;
   StreamGrid?: Maybe<StreamGrid>;
+  StreamGridStreamer?: Maybe<StreamGridStreamer>;
+  StreamGridStreamers?: Maybe<StreamGridStreamers>;
   StreamGrids?: Maybe<StreamGrids>;
   Streamer?: Maybe<Streamer>;
+  StreamerNickname?: Maybe<StreamerNickname>;
+  StreamerNicknames?: Maybe<StreamerNicknames>;
   Streamers?: Maybe<Streamers>;
   User?: Maybe<User>;
   Users?: Maybe<Users>;
   allMedia?: Maybe<AllMedia>;
   countEpochParticipants?: Maybe<CountEpochParticipants>;
   countEpochs?: Maybe<CountEpochs>;
+  countEventStreamers?: Maybe<CountEventStreamers>;
   countEvents?: Maybe<CountEvents>;
   countPayloadKvs?: Maybe<CountPayloadKvs>;
   countPayloadLockedDocuments?: Maybe<CountPayloadLockedDocuments>;
   countPayloadPreferences?: Maybe<CountPayloadPreferences>;
+  countPhotoAlbumPhotos?: Maybe<CountPhotoAlbumPhotos>;
+  countPhotoAlbums?: Maybe<CountPhotoAlbums>;
+  countPhotoEpochs?: Maybe<CountPhotoEpochs>;
+  countPhotoSquads?: Maybe<CountPhotoSquads>;
+  countPhotoStreamers?: Maybe<CountPhotoStreamers>;
+  countPhotos?: Maybe<CountPhotos>;
   countReviews?: Maybe<CountReviews>;
   countSquadMembers?: Maybe<CountSquadMembers>;
   countSquads?: Maybe<CountSquads>;
+  countStreamGridStreamers?: Maybe<CountStreamGridStreamers>;
   countStreamGrids?: Maybe<CountStreamGrids>;
+  countStreamerNicknames?: Maybe<CountStreamerNicknames>;
   countStreamers?: Maybe<CountStreamers>;
   countUsers?: Maybe<CountUsers>;
   countallMedia?: Maybe<CountallMedia>;
   docAccessEpoch?: Maybe<EpochsDocAccess>;
   docAccessEpochParticipant?: Maybe<Epoch_ParticipantsDocAccess>;
   docAccessEvent?: Maybe<EventsDocAccess>;
+  docAccessEventStreamer?: Maybe<Event_StreamersDocAccess>;
   docAccessMedia?: Maybe<MediaDocAccess>;
   docAccessPayloadKv?: Maybe<Payload_KvDocAccess>;
   docAccessPayloadLockedDocument?: Maybe<Payload_Locked_DocumentsDocAccess>;
   docAccessPayloadPreference?: Maybe<Payload_PreferencesDocAccess>;
+  docAccessPhoto?: Maybe<PhotosDocAccess>;
+  docAccessPhotoAlbum?: Maybe<Photo_AlbumsDocAccess>;
+  docAccessPhotoAlbumPhoto?: Maybe<Photo_Album_PhotosDocAccess>;
+  docAccessPhotoEpoch?: Maybe<Photo_EpochsDocAccess>;
+  docAccessPhotoSquad?: Maybe<Photo_SquadsDocAccess>;
+  docAccessPhotoStreamer?: Maybe<Photo_StreamersDocAccess>;
   docAccessReview?: Maybe<ReviewsDocAccess>;
   docAccessSquad?: Maybe<SquadsDocAccess>;
   docAccessSquadMember?: Maybe<Squad_MembersDocAccess>;
   docAccessStreamGrid?: Maybe<Stream_GridsDocAccess>;
+  docAccessStreamGridStreamer?: Maybe<Stream_Grid_StreamersDocAccess>;
   docAccessStreamer?: Maybe<StreamersDocAccess>;
+  docAccessStreamerNickname?: Maybe<Streamer_NicknamesDocAccess>;
   docAccessUser?: Maybe<UsersDocAccess>;
+  getSquadEventStats: SquadEventStats;
   initializedUser?: Maybe<Scalars['Boolean']['output']>;
   meUser?: Maybe<UsersMe>;
 };
@@ -5591,6 +9005,26 @@ export type QueryEventArgs = {
   id: Scalars['Int']['input'];
   select?: InputMaybe<Scalars['Boolean']['input']>;
   trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryEventStreamerArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryEventStreamersArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  pagination?: InputMaybe<Scalars['Boolean']['input']>;
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<EventStreamer_Where>;
 };
 
 
@@ -5679,6 +9113,126 @@ export type QueryPayloadPreferencesArgs = {
 };
 
 
+export type QueryPhotoArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['String']['input'];
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryPhotoAlbumArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryPhotoAlbumPhotoArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryPhotoAlbumPhotosArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  pagination?: InputMaybe<Scalars['Boolean']['input']>;
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<PhotoAlbumPhoto_Where>;
+};
+
+
+export type QueryPhotoAlbumsArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  pagination?: InputMaybe<Scalars['Boolean']['input']>;
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<PhotoAlbum_Where>;
+};
+
+
+export type QueryPhotoEpochArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryPhotoEpochsArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  pagination?: InputMaybe<Scalars['Boolean']['input']>;
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<PhotoEpoch_Where>;
+};
+
+
+export type QueryPhotoSquadArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryPhotoSquadsArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  pagination?: InputMaybe<Scalars['Boolean']['input']>;
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<PhotoSquad_Where>;
+};
+
+
+export type QueryPhotoStreamerArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryPhotoStreamersArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  pagination?: InputMaybe<Scalars['Boolean']['input']>;
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<PhotoStreamer_Where>;
+};
+
+
+export type QueryPhotosArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  pagination?: InputMaybe<Scalars['Boolean']['input']>;
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<Photo_Where>;
+};
+
+
 export type QueryReviewArgs = {
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   id: Scalars['Int']['input'];
@@ -5747,6 +9301,26 @@ export type QueryStreamGridArgs = {
 };
 
 
+export type QueryStreamGridStreamerArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryStreamGridStreamersArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  pagination?: InputMaybe<Scalars['Boolean']['input']>;
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<StreamGridStreamer_Where>;
+};
+
+
 export type QueryStreamGridsArgs = {
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -5764,6 +9338,26 @@ export type QueryStreamerArgs = {
   id: Scalars['Int']['input'];
   select?: InputMaybe<Scalars['Boolean']['input']>;
   trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryStreamerNicknameArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryStreamerNicknamesArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  pagination?: InputMaybe<Scalars['Boolean']['input']>;
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<StreamerNickname_Where>;
 };
 
 
@@ -5825,6 +9419,13 @@ export type QueryCountEpochsArgs = {
 };
 
 
+export type QueryCountEventStreamersArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<EventStreamer_Where>;
+};
+
+
 export type QueryCountEventsArgs = {
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   trash?: InputMaybe<Scalars['Boolean']['input']>;
@@ -5853,6 +9454,48 @@ export type QueryCountPayloadPreferencesArgs = {
 };
 
 
+export type QueryCountPhotoAlbumPhotosArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<PhotoAlbumPhoto_Where>;
+};
+
+
+export type QueryCountPhotoAlbumsArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<PhotoAlbum_Where>;
+};
+
+
+export type QueryCountPhotoEpochsArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<PhotoEpoch_Where>;
+};
+
+
+export type QueryCountPhotoSquadsArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<PhotoSquad_Where>;
+};
+
+
+export type QueryCountPhotoStreamersArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<PhotoStreamer_Where>;
+};
+
+
+export type QueryCountPhotosArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<Photo_Where>;
+};
+
+
 export type QueryCountReviewsArgs = {
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   trash?: InputMaybe<Scalars['Boolean']['input']>;
@@ -5874,10 +9517,24 @@ export type QueryCountSquadsArgs = {
 };
 
 
+export type QueryCountStreamGridStreamersArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<StreamGridStreamer_Where>;
+};
+
+
 export type QueryCountStreamGridsArgs = {
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   trash?: InputMaybe<Scalars['Boolean']['input']>;
   where?: InputMaybe<StreamGrid_Where>;
+};
+
+
+export type QueryCountStreamerNicknamesArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<StreamerNickname_Where>;
 };
 
 
@@ -5917,6 +9574,11 @@ export type QueryDocAccessEventArgs = {
 };
 
 
+export type QueryDocAccessEventStreamerArgs = {
+  id: Scalars['Int']['input'];
+};
+
+
 export type QueryDocAccessMediaArgs = {
   id: Scalars['Int']['input'];
 };
@@ -5933,6 +9595,36 @@ export type QueryDocAccessPayloadLockedDocumentArgs = {
 
 
 export type QueryDocAccessPayloadPreferenceArgs = {
+  id: Scalars['Int']['input'];
+};
+
+
+export type QueryDocAccessPhotoArgs = {
+  id: Scalars['String']['input'];
+};
+
+
+export type QueryDocAccessPhotoAlbumArgs = {
+  id: Scalars['Int']['input'];
+};
+
+
+export type QueryDocAccessPhotoAlbumPhotoArgs = {
+  id: Scalars['Int']['input'];
+};
+
+
+export type QueryDocAccessPhotoEpochArgs = {
+  id: Scalars['Int']['input'];
+};
+
+
+export type QueryDocAccessPhotoSquadArgs = {
+  id: Scalars['Int']['input'];
+};
+
+
+export type QueryDocAccessPhotoStreamerArgs = {
   id: Scalars['Int']['input'];
 };
 
@@ -5957,7 +9649,17 @@ export type QueryDocAccessStreamGridArgs = {
 };
 
 
+export type QueryDocAccessStreamGridStreamerArgs = {
+  id: Scalars['Int']['input'];
+};
+
+
 export type QueryDocAccessStreamerArgs = {
+  id: Scalars['Int']['input'];
+};
+
+
+export type QueryDocAccessStreamerNicknameArgs = {
   id: Scalars['Int']['input'];
 };
 
@@ -5966,13 +9668,9 @@ export type QueryDocAccessUserArgs = {
   id: Scalars['Int']['input'];
 };
 
-export type Quote = {
-  __typename?: 'Quote';
-  author?: Maybe<Scalars['String']['output']>;
-  blockName?: Maybe<Scalars['String']['output']>;
-  blockType?: Maybe<Scalars['String']['output']>;
-  id?: Maybe<Scalars['String']['output']>;
-  text?: Maybe<Scalars['String']['output']>;
+
+export type QueryGetSquadEventStatsArgs = {
+  epochIds: Array<Scalars['Int']['input']>;
 };
 
 export type Review = {
@@ -6788,13 +10486,20 @@ export type SquadMembersArgs = {
   where?: InputMaybe<SquadMember_Where>;
 };
 
+export type SquadEventStats = {
+  __typename?: 'SquadEventStats';
+  eventsByMonth: Array<MonthCount>;
+  eventsByType: Array<TypeCount>;
+  totalEvents: Scalars['Int']['output'];
+};
+
 export type SquadMember = {
   __typename?: 'SquadMember';
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   id: Scalars['Int']['output'];
-  joinDate?: Maybe<Scalars['DateTime']['output']>;
-  leaveDate?: Maybe<Scalars['DateTime']['output']>;
-  role?: Maybe<SquadMember_Role>;
+  joinedAt?: Maybe<Scalars['DateTime']['output']>;
+  leftAt?: Maybe<Scalars['DateTime']['output']>;
+  role: SquadMember_Role;
   squad?: Maybe<Squad>;
   streamer?: Maybe<Streamer>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
@@ -6828,7 +10533,7 @@ export type SquadMember_Id_Operator = {
   not_equals?: InputMaybe<Scalars['Int']['input']>;
 };
 
-export type SquadMember_JoinDate_Operator = {
+export type SquadMember_JoinedAt_Operator = {
   equals?: InputMaybe<Scalars['DateTime']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
   greater_than?: InputMaybe<Scalars['DateTime']['input']>;
@@ -6839,7 +10544,7 @@ export type SquadMember_JoinDate_Operator = {
   not_equals?: InputMaybe<Scalars['DateTime']['input']>;
 };
 
-export type SquadMember_LeaveDate_Operator = {
+export type SquadMember_LeftAt_Operator = {
   equals?: InputMaybe<Scalars['DateTime']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
   greater_than?: InputMaybe<Scalars['DateTime']['input']>;
@@ -6874,7 +10579,6 @@ export enum SquadMember_Role_MutationInput {
 export type SquadMember_Role_Operator = {
   all?: InputMaybe<Array<InputMaybe<SquadMember_Role_Input>>>;
   equals?: InputMaybe<SquadMember_Role_Input>;
-  exists?: InputMaybe<Scalars['Boolean']['input']>;
   in?: InputMaybe<Array<InputMaybe<SquadMember_Role_Input>>>;
   not_equals?: InputMaybe<SquadMember_Role_Input>;
   not_in?: InputMaybe<Array<InputMaybe<SquadMember_Role_Input>>>;
@@ -6912,8 +10616,8 @@ export type SquadMember_Where = {
   OR?: InputMaybe<Array<InputMaybe<SquadMember_Where_Or>>>;
   createdAt?: InputMaybe<SquadMember_CreatedAt_Operator>;
   id?: InputMaybe<SquadMember_Id_Operator>;
-  joinDate?: InputMaybe<SquadMember_JoinDate_Operator>;
-  leaveDate?: InputMaybe<SquadMember_LeaveDate_Operator>;
+  joinedAt?: InputMaybe<SquadMember_JoinedAt_Operator>;
+  leftAt?: InputMaybe<SquadMember_LeftAt_Operator>;
   role?: InputMaybe<SquadMember_Role_Operator>;
   squad?: InputMaybe<SquadMember_Squad_Operator>;
   streamer?: InputMaybe<SquadMember_Streamer_Operator>;
@@ -6925,8 +10629,8 @@ export type SquadMember_Where_And = {
   OR?: InputMaybe<Array<InputMaybe<SquadMember_Where_Or>>>;
   createdAt?: InputMaybe<SquadMember_CreatedAt_Operator>;
   id?: InputMaybe<SquadMember_Id_Operator>;
-  joinDate?: InputMaybe<SquadMember_JoinDate_Operator>;
-  leaveDate?: InputMaybe<SquadMember_LeaveDate_Operator>;
+  joinedAt?: InputMaybe<SquadMember_JoinedAt_Operator>;
+  leftAt?: InputMaybe<SquadMember_LeftAt_Operator>;
   role?: InputMaybe<SquadMember_Role_Operator>;
   squad?: InputMaybe<SquadMember_Squad_Operator>;
   streamer?: InputMaybe<SquadMember_Streamer_Operator>;
@@ -6938,8 +10642,8 @@ export type SquadMember_Where_Or = {
   OR?: InputMaybe<Array<InputMaybe<SquadMember_Where_Or>>>;
   createdAt?: InputMaybe<SquadMember_CreatedAt_Operator>;
   id?: InputMaybe<SquadMember_Id_Operator>;
-  joinDate?: InputMaybe<SquadMember_JoinDate_Operator>;
-  leaveDate?: InputMaybe<SquadMember_LeaveDate_Operator>;
+  joinedAt?: InputMaybe<SquadMember_JoinedAt_Operator>;
+  leftAt?: InputMaybe<SquadMember_LeftAt_Operator>;
   role?: InputMaybe<SquadMember_Role_Operator>;
   squad?: InputMaybe<SquadMember_Squad_Operator>;
   streamer?: InputMaybe<SquadMember_Streamer_Operator>;
@@ -6988,8 +10692,8 @@ export type SquadMembersDeleteDocAccess = {
 export type SquadMembersDocAccessFields = {
   __typename?: 'SquadMembersDocAccessFields';
   createdAt?: Maybe<SquadMembersDocAccessFields_CreatedAt>;
-  joinDate?: Maybe<SquadMembersDocAccessFields_JoinDate>;
-  leaveDate?: Maybe<SquadMembersDocAccessFields_LeaveDate>;
+  joinedAt?: Maybe<SquadMembersDocAccessFields_JoinedAt>;
+  leftAt?: Maybe<SquadMembersDocAccessFields_LeftAt>;
   role?: Maybe<SquadMembersDocAccessFields_Role>;
   squad?: Maybe<SquadMembersDocAccessFields_Squad>;
   streamer?: Maybe<SquadMembersDocAccessFields_Streamer>;
@@ -7024,59 +10728,59 @@ export type SquadMembersDocAccessFields_CreatedAt_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersDocAccessFields_JoinDate = {
-  __typename?: 'SquadMembersDocAccessFields_joinDate';
-  create?: Maybe<SquadMembersDocAccessFields_JoinDate_Create>;
-  delete?: Maybe<SquadMembersDocAccessFields_JoinDate_Delete>;
-  read?: Maybe<SquadMembersDocAccessFields_JoinDate_Read>;
-  update?: Maybe<SquadMembersDocAccessFields_JoinDate_Update>;
+export type SquadMembersDocAccessFields_JoinedAt = {
+  __typename?: 'SquadMembersDocAccessFields_joinedAt';
+  create?: Maybe<SquadMembersDocAccessFields_JoinedAt_Create>;
+  delete?: Maybe<SquadMembersDocAccessFields_JoinedAt_Delete>;
+  read?: Maybe<SquadMembersDocAccessFields_JoinedAt_Read>;
+  update?: Maybe<SquadMembersDocAccessFields_JoinedAt_Update>;
 };
 
-export type SquadMembersDocAccessFields_JoinDate_Create = {
-  __typename?: 'SquadMembersDocAccessFields_joinDate_Create';
+export type SquadMembersDocAccessFields_JoinedAt_Create = {
+  __typename?: 'SquadMembersDocAccessFields_joinedAt_Create';
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersDocAccessFields_JoinDate_Delete = {
-  __typename?: 'SquadMembersDocAccessFields_joinDate_Delete';
+export type SquadMembersDocAccessFields_JoinedAt_Delete = {
+  __typename?: 'SquadMembersDocAccessFields_joinedAt_Delete';
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersDocAccessFields_JoinDate_Read = {
-  __typename?: 'SquadMembersDocAccessFields_joinDate_Read';
+export type SquadMembersDocAccessFields_JoinedAt_Read = {
+  __typename?: 'SquadMembersDocAccessFields_joinedAt_Read';
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersDocAccessFields_JoinDate_Update = {
-  __typename?: 'SquadMembersDocAccessFields_joinDate_Update';
+export type SquadMembersDocAccessFields_JoinedAt_Update = {
+  __typename?: 'SquadMembersDocAccessFields_joinedAt_Update';
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersDocAccessFields_LeaveDate = {
-  __typename?: 'SquadMembersDocAccessFields_leaveDate';
-  create?: Maybe<SquadMembersDocAccessFields_LeaveDate_Create>;
-  delete?: Maybe<SquadMembersDocAccessFields_LeaveDate_Delete>;
-  read?: Maybe<SquadMembersDocAccessFields_LeaveDate_Read>;
-  update?: Maybe<SquadMembersDocAccessFields_LeaveDate_Update>;
+export type SquadMembersDocAccessFields_LeftAt = {
+  __typename?: 'SquadMembersDocAccessFields_leftAt';
+  create?: Maybe<SquadMembersDocAccessFields_LeftAt_Create>;
+  delete?: Maybe<SquadMembersDocAccessFields_LeftAt_Delete>;
+  read?: Maybe<SquadMembersDocAccessFields_LeftAt_Read>;
+  update?: Maybe<SquadMembersDocAccessFields_LeftAt_Update>;
 };
 
-export type SquadMembersDocAccessFields_LeaveDate_Create = {
-  __typename?: 'SquadMembersDocAccessFields_leaveDate_Create';
+export type SquadMembersDocAccessFields_LeftAt_Create = {
+  __typename?: 'SquadMembersDocAccessFields_leftAt_Create';
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersDocAccessFields_LeaveDate_Delete = {
-  __typename?: 'SquadMembersDocAccessFields_leaveDate_Delete';
+export type SquadMembersDocAccessFields_LeftAt_Delete = {
+  __typename?: 'SquadMembersDocAccessFields_leftAt_Delete';
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersDocAccessFields_LeaveDate_Read = {
-  __typename?: 'SquadMembersDocAccessFields_leaveDate_Read';
+export type SquadMembersDocAccessFields_LeftAt_Read = {
+  __typename?: 'SquadMembersDocAccessFields_leftAt_Read';
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersDocAccessFields_LeaveDate_Update = {
-  __typename?: 'SquadMembersDocAccessFields_leaveDate_Update';
+export type SquadMembersDocAccessFields_LeftAt_Update = {
+  __typename?: 'SquadMembersDocAccessFields_leftAt_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -7195,8 +10899,8 @@ export type SquadMembersDocAccessFields_UpdatedAt_Update = {
 export type SquadMembersFields = {
   __typename?: 'SquadMembersFields';
   createdAt?: Maybe<SquadMembersFields_CreatedAt>;
-  joinDate?: Maybe<SquadMembersFields_JoinDate>;
-  leaveDate?: Maybe<SquadMembersFields_LeaveDate>;
+  joinedAt?: Maybe<SquadMembersFields_JoinedAt>;
+  leftAt?: Maybe<SquadMembersFields_LeftAt>;
   role?: Maybe<SquadMembersFields_Role>;
   squad?: Maybe<SquadMembersFields_Squad>;
   streamer?: Maybe<SquadMembersFields_Streamer>;
@@ -7231,59 +10935,59 @@ export type SquadMembersFields_CreatedAt_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersFields_JoinDate = {
-  __typename?: 'SquadMembersFields_joinDate';
-  create?: Maybe<SquadMembersFields_JoinDate_Create>;
-  delete?: Maybe<SquadMembersFields_JoinDate_Delete>;
-  read?: Maybe<SquadMembersFields_JoinDate_Read>;
-  update?: Maybe<SquadMembersFields_JoinDate_Update>;
+export type SquadMembersFields_JoinedAt = {
+  __typename?: 'SquadMembersFields_joinedAt';
+  create?: Maybe<SquadMembersFields_JoinedAt_Create>;
+  delete?: Maybe<SquadMembersFields_JoinedAt_Delete>;
+  read?: Maybe<SquadMembersFields_JoinedAt_Read>;
+  update?: Maybe<SquadMembersFields_JoinedAt_Update>;
 };
 
-export type SquadMembersFields_JoinDate_Create = {
-  __typename?: 'SquadMembersFields_joinDate_Create';
+export type SquadMembersFields_JoinedAt_Create = {
+  __typename?: 'SquadMembersFields_joinedAt_Create';
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersFields_JoinDate_Delete = {
-  __typename?: 'SquadMembersFields_joinDate_Delete';
+export type SquadMembersFields_JoinedAt_Delete = {
+  __typename?: 'SquadMembersFields_joinedAt_Delete';
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersFields_JoinDate_Read = {
-  __typename?: 'SquadMembersFields_joinDate_Read';
+export type SquadMembersFields_JoinedAt_Read = {
+  __typename?: 'SquadMembersFields_joinedAt_Read';
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersFields_JoinDate_Update = {
-  __typename?: 'SquadMembersFields_joinDate_Update';
+export type SquadMembersFields_JoinedAt_Update = {
+  __typename?: 'SquadMembersFields_joinedAt_Update';
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersFields_LeaveDate = {
-  __typename?: 'SquadMembersFields_leaveDate';
-  create?: Maybe<SquadMembersFields_LeaveDate_Create>;
-  delete?: Maybe<SquadMembersFields_LeaveDate_Delete>;
-  read?: Maybe<SquadMembersFields_LeaveDate_Read>;
-  update?: Maybe<SquadMembersFields_LeaveDate_Update>;
+export type SquadMembersFields_LeftAt = {
+  __typename?: 'SquadMembersFields_leftAt';
+  create?: Maybe<SquadMembersFields_LeftAt_Create>;
+  delete?: Maybe<SquadMembersFields_LeftAt_Delete>;
+  read?: Maybe<SquadMembersFields_LeftAt_Read>;
+  update?: Maybe<SquadMembersFields_LeftAt_Update>;
 };
 
-export type SquadMembersFields_LeaveDate_Create = {
-  __typename?: 'SquadMembersFields_leaveDate_Create';
+export type SquadMembersFields_LeftAt_Create = {
+  __typename?: 'SquadMembersFields_leftAt_Create';
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersFields_LeaveDate_Delete = {
-  __typename?: 'SquadMembersFields_leaveDate_Delete';
+export type SquadMembersFields_LeftAt_Delete = {
+  __typename?: 'SquadMembersFields_leftAt_Delete';
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersFields_LeaveDate_Read = {
-  __typename?: 'SquadMembersFields_leaveDate_Read';
+export type SquadMembersFields_LeftAt_Read = {
+  __typename?: 'SquadMembersFields_leftAt_Read';
   permission: Scalars['Boolean']['output'];
 };
 
-export type SquadMembersFields_LeaveDate_Update = {
-  __typename?: 'SquadMembersFields_leaveDate_Update';
+export type SquadMembersFields_LeftAt_Update = {
+  __typename?: 'SquadMembersFields_leftAt_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -7478,6 +11182,7 @@ export type Squad_Id_Operator = {
 export type Squad_Logo_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
   equals?: InputMaybe<Scalars['JSON']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
   in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
   not_equals?: InputMaybe<Scalars['JSON']['input']>;
   not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
@@ -8155,7 +11860,7 @@ export type StreamGrid = {
   description?: Maybe<Scalars['JSON']['output']>;
   events?: Maybe<StreamGrid_Events>;
   id: Scalars['Int']['output'];
-  participants?: Maybe<Array<StreamGrid_Participants>>;
+  participants?: Maybe<StreamGrid_Participants>;
   slug: Scalars['String']['output'];
   title: Scalars['String']['output'];
   type: StreamGrid_Type;
@@ -8176,12 +11881,572 @@ export type StreamGridEventsArgs = {
   where?: InputMaybe<Event_Where>;
 };
 
-export enum StreamGridUpdate_Participants_Role_MutationInput {
+
+export type StreamGridParticipantsArgs = {
+  count?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  where?: InputMaybe<StreamGridStreamer_Where>;
+};
+
+export type StreamGridStreamer = {
+  __typename?: 'StreamGridStreamer';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  id: Scalars['Int']['output'];
+  note?: Maybe<Scalars['String']['output']>;
+  role: StreamGridStreamer_Role;
+  streamGrid?: Maybe<StreamGrid>;
+  streamer?: Maybe<Streamer>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export enum StreamGridStreamerUpdate_Role_MutationInput {
   Guest = 'guest',
   Headliner = 'headliner',
   Organizer = 'organizer',
   Participant = 'participant'
 }
+
+export type StreamGridStreamer_CreatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type StreamGridStreamer_Id_Operator = {
+  equals?: InputMaybe<Scalars['Int']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['Int']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  less_than?: InputMaybe<Scalars['Int']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  not_equals?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type StreamGridStreamer_Note_Operator = {
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+};
+
+export enum StreamGridStreamer_Role {
+  Guest = 'guest',
+  Headliner = 'headliner',
+  Organizer = 'organizer',
+  Participant = 'participant'
+}
+
+export enum StreamGridStreamer_Role_Input {
+  Guest = 'guest',
+  Headliner = 'headliner',
+  Organizer = 'organizer',
+  Participant = 'participant'
+}
+
+export enum StreamGridStreamer_Role_MutationInput {
+  Guest = 'guest',
+  Headliner = 'headliner',
+  Organizer = 'organizer',
+  Participant = 'participant'
+}
+
+export type StreamGridStreamer_Role_Operator = {
+  all?: InputMaybe<Array<InputMaybe<StreamGridStreamer_Role_Input>>>;
+  equals?: InputMaybe<StreamGridStreamer_Role_Input>;
+  in?: InputMaybe<Array<InputMaybe<StreamGridStreamer_Role_Input>>>;
+  not_equals?: InputMaybe<StreamGridStreamer_Role_Input>;
+  not_in?: InputMaybe<Array<InputMaybe<StreamGridStreamer_Role_Input>>>;
+};
+
+export type StreamGridStreamer_StreamGrid_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type StreamGridStreamer_Streamer_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type StreamGridStreamer_UpdatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type StreamGridStreamer_Where = {
+  AND?: InputMaybe<Array<InputMaybe<StreamGridStreamer_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<StreamGridStreamer_Where_Or>>>;
+  createdAt?: InputMaybe<StreamGridStreamer_CreatedAt_Operator>;
+  id?: InputMaybe<StreamGridStreamer_Id_Operator>;
+  note?: InputMaybe<StreamGridStreamer_Note_Operator>;
+  role?: InputMaybe<StreamGridStreamer_Role_Operator>;
+  streamGrid?: InputMaybe<StreamGridStreamer_StreamGrid_Operator>;
+  streamer?: InputMaybe<StreamGridStreamer_Streamer_Operator>;
+  updatedAt?: InputMaybe<StreamGridStreamer_UpdatedAt_Operator>;
+};
+
+export type StreamGridStreamer_Where_And = {
+  AND?: InputMaybe<Array<InputMaybe<StreamGridStreamer_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<StreamGridStreamer_Where_Or>>>;
+  createdAt?: InputMaybe<StreamGridStreamer_CreatedAt_Operator>;
+  id?: InputMaybe<StreamGridStreamer_Id_Operator>;
+  note?: InputMaybe<StreamGridStreamer_Note_Operator>;
+  role?: InputMaybe<StreamGridStreamer_Role_Operator>;
+  streamGrid?: InputMaybe<StreamGridStreamer_StreamGrid_Operator>;
+  streamer?: InputMaybe<StreamGridStreamer_Streamer_Operator>;
+  updatedAt?: InputMaybe<StreamGridStreamer_UpdatedAt_Operator>;
+};
+
+export type StreamGridStreamer_Where_Or = {
+  AND?: InputMaybe<Array<InputMaybe<StreamGridStreamer_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<StreamGridStreamer_Where_Or>>>;
+  createdAt?: InputMaybe<StreamGridStreamer_CreatedAt_Operator>;
+  id?: InputMaybe<StreamGridStreamer_Id_Operator>;
+  note?: InputMaybe<StreamGridStreamer_Note_Operator>;
+  role?: InputMaybe<StreamGridStreamer_Role_Operator>;
+  streamGrid?: InputMaybe<StreamGridStreamer_StreamGrid_Operator>;
+  streamer?: InputMaybe<StreamGridStreamer_Streamer_Operator>;
+  updatedAt?: InputMaybe<StreamGridStreamer_UpdatedAt_Operator>;
+};
+
+export type StreamGridStreamers = {
+  __typename?: 'StreamGridStreamers';
+  docs: Array<StreamGridStreamer>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPrevPage: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  nextPage?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  page: Scalars['Int']['output'];
+  pagingCounter: Scalars['Int']['output'];
+  prevPage?: Maybe<Scalars['Int']['output']>;
+  totalDocs: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type StreamGridStreamersCreateAccess = {
+  __typename?: 'StreamGridStreamersCreateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type StreamGridStreamersCreateDocAccess = {
+  __typename?: 'StreamGridStreamersCreateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type StreamGridStreamersDeleteAccess = {
+  __typename?: 'StreamGridStreamersDeleteAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type StreamGridStreamersDeleteDocAccess = {
+  __typename?: 'StreamGridStreamersDeleteDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type StreamGridStreamersDocAccessFields = {
+  __typename?: 'StreamGridStreamersDocAccessFields';
+  createdAt?: Maybe<StreamGridStreamersDocAccessFields_CreatedAt>;
+  note?: Maybe<StreamGridStreamersDocAccessFields_Note>;
+  role?: Maybe<StreamGridStreamersDocAccessFields_Role>;
+  streamGrid?: Maybe<StreamGridStreamersDocAccessFields_StreamGrid>;
+  streamer?: Maybe<StreamGridStreamersDocAccessFields_Streamer>;
+  updatedAt?: Maybe<StreamGridStreamersDocAccessFields_UpdatedAt>;
+};
+
+export type StreamGridStreamersDocAccessFields_CreatedAt = {
+  __typename?: 'StreamGridStreamersDocAccessFields_createdAt';
+  create?: Maybe<StreamGridStreamersDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<StreamGridStreamersDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<StreamGridStreamersDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<StreamGridStreamersDocAccessFields_CreatedAt_Update>;
+};
+
+export type StreamGridStreamersDocAccessFields_CreatedAt_Create = {
+  __typename?: 'StreamGridStreamersDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'StreamGridStreamersDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_CreatedAt_Read = {
+  __typename?: 'StreamGridStreamersDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_CreatedAt_Update = {
+  __typename?: 'StreamGridStreamersDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_Note = {
+  __typename?: 'StreamGridStreamersDocAccessFields_note';
+  create?: Maybe<StreamGridStreamersDocAccessFields_Note_Create>;
+  delete?: Maybe<StreamGridStreamersDocAccessFields_Note_Delete>;
+  read?: Maybe<StreamGridStreamersDocAccessFields_Note_Read>;
+  update?: Maybe<StreamGridStreamersDocAccessFields_Note_Update>;
+};
+
+export type StreamGridStreamersDocAccessFields_Note_Create = {
+  __typename?: 'StreamGridStreamersDocAccessFields_note_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_Note_Delete = {
+  __typename?: 'StreamGridStreamersDocAccessFields_note_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_Note_Read = {
+  __typename?: 'StreamGridStreamersDocAccessFields_note_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_Note_Update = {
+  __typename?: 'StreamGridStreamersDocAccessFields_note_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_Role = {
+  __typename?: 'StreamGridStreamersDocAccessFields_role';
+  create?: Maybe<StreamGridStreamersDocAccessFields_Role_Create>;
+  delete?: Maybe<StreamGridStreamersDocAccessFields_Role_Delete>;
+  read?: Maybe<StreamGridStreamersDocAccessFields_Role_Read>;
+  update?: Maybe<StreamGridStreamersDocAccessFields_Role_Update>;
+};
+
+export type StreamGridStreamersDocAccessFields_Role_Create = {
+  __typename?: 'StreamGridStreamersDocAccessFields_role_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_Role_Delete = {
+  __typename?: 'StreamGridStreamersDocAccessFields_role_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_Role_Read = {
+  __typename?: 'StreamGridStreamersDocAccessFields_role_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_Role_Update = {
+  __typename?: 'StreamGridStreamersDocAccessFields_role_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_StreamGrid = {
+  __typename?: 'StreamGridStreamersDocAccessFields_streamGrid';
+  create?: Maybe<StreamGridStreamersDocAccessFields_StreamGrid_Create>;
+  delete?: Maybe<StreamGridStreamersDocAccessFields_StreamGrid_Delete>;
+  read?: Maybe<StreamGridStreamersDocAccessFields_StreamGrid_Read>;
+  update?: Maybe<StreamGridStreamersDocAccessFields_StreamGrid_Update>;
+};
+
+export type StreamGridStreamersDocAccessFields_StreamGrid_Create = {
+  __typename?: 'StreamGridStreamersDocAccessFields_streamGrid_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_StreamGrid_Delete = {
+  __typename?: 'StreamGridStreamersDocAccessFields_streamGrid_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_StreamGrid_Read = {
+  __typename?: 'StreamGridStreamersDocAccessFields_streamGrid_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_StreamGrid_Update = {
+  __typename?: 'StreamGridStreamersDocAccessFields_streamGrid_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_Streamer = {
+  __typename?: 'StreamGridStreamersDocAccessFields_streamer';
+  create?: Maybe<StreamGridStreamersDocAccessFields_Streamer_Create>;
+  delete?: Maybe<StreamGridStreamersDocAccessFields_Streamer_Delete>;
+  read?: Maybe<StreamGridStreamersDocAccessFields_Streamer_Read>;
+  update?: Maybe<StreamGridStreamersDocAccessFields_Streamer_Update>;
+};
+
+export type StreamGridStreamersDocAccessFields_Streamer_Create = {
+  __typename?: 'StreamGridStreamersDocAccessFields_streamer_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_Streamer_Delete = {
+  __typename?: 'StreamGridStreamersDocAccessFields_streamer_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_Streamer_Read = {
+  __typename?: 'StreamGridStreamersDocAccessFields_streamer_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_Streamer_Update = {
+  __typename?: 'StreamGridStreamersDocAccessFields_streamer_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_UpdatedAt = {
+  __typename?: 'StreamGridStreamersDocAccessFields_updatedAt';
+  create?: Maybe<StreamGridStreamersDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<StreamGridStreamersDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<StreamGridStreamersDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<StreamGridStreamersDocAccessFields_UpdatedAt_Update>;
+};
+
+export type StreamGridStreamersDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'StreamGridStreamersDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'StreamGridStreamersDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'StreamGridStreamersDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'StreamGridStreamersDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields = {
+  __typename?: 'StreamGridStreamersFields';
+  createdAt?: Maybe<StreamGridStreamersFields_CreatedAt>;
+  note?: Maybe<StreamGridStreamersFields_Note>;
+  role?: Maybe<StreamGridStreamersFields_Role>;
+  streamGrid?: Maybe<StreamGridStreamersFields_StreamGrid>;
+  streamer?: Maybe<StreamGridStreamersFields_Streamer>;
+  updatedAt?: Maybe<StreamGridStreamersFields_UpdatedAt>;
+};
+
+export type StreamGridStreamersFields_CreatedAt = {
+  __typename?: 'StreamGridStreamersFields_createdAt';
+  create?: Maybe<StreamGridStreamersFields_CreatedAt_Create>;
+  delete?: Maybe<StreamGridStreamersFields_CreatedAt_Delete>;
+  read?: Maybe<StreamGridStreamersFields_CreatedAt_Read>;
+  update?: Maybe<StreamGridStreamersFields_CreatedAt_Update>;
+};
+
+export type StreamGridStreamersFields_CreatedAt_Create = {
+  __typename?: 'StreamGridStreamersFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_CreatedAt_Delete = {
+  __typename?: 'StreamGridStreamersFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_CreatedAt_Read = {
+  __typename?: 'StreamGridStreamersFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_CreatedAt_Update = {
+  __typename?: 'StreamGridStreamersFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_Note = {
+  __typename?: 'StreamGridStreamersFields_note';
+  create?: Maybe<StreamGridStreamersFields_Note_Create>;
+  delete?: Maybe<StreamGridStreamersFields_Note_Delete>;
+  read?: Maybe<StreamGridStreamersFields_Note_Read>;
+  update?: Maybe<StreamGridStreamersFields_Note_Update>;
+};
+
+export type StreamGridStreamersFields_Note_Create = {
+  __typename?: 'StreamGridStreamersFields_note_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_Note_Delete = {
+  __typename?: 'StreamGridStreamersFields_note_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_Note_Read = {
+  __typename?: 'StreamGridStreamersFields_note_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_Note_Update = {
+  __typename?: 'StreamGridStreamersFields_note_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_Role = {
+  __typename?: 'StreamGridStreamersFields_role';
+  create?: Maybe<StreamGridStreamersFields_Role_Create>;
+  delete?: Maybe<StreamGridStreamersFields_Role_Delete>;
+  read?: Maybe<StreamGridStreamersFields_Role_Read>;
+  update?: Maybe<StreamGridStreamersFields_Role_Update>;
+};
+
+export type StreamGridStreamersFields_Role_Create = {
+  __typename?: 'StreamGridStreamersFields_role_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_Role_Delete = {
+  __typename?: 'StreamGridStreamersFields_role_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_Role_Read = {
+  __typename?: 'StreamGridStreamersFields_role_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_Role_Update = {
+  __typename?: 'StreamGridStreamersFields_role_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_StreamGrid = {
+  __typename?: 'StreamGridStreamersFields_streamGrid';
+  create?: Maybe<StreamGridStreamersFields_StreamGrid_Create>;
+  delete?: Maybe<StreamGridStreamersFields_StreamGrid_Delete>;
+  read?: Maybe<StreamGridStreamersFields_StreamGrid_Read>;
+  update?: Maybe<StreamGridStreamersFields_StreamGrid_Update>;
+};
+
+export type StreamGridStreamersFields_StreamGrid_Create = {
+  __typename?: 'StreamGridStreamersFields_streamGrid_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_StreamGrid_Delete = {
+  __typename?: 'StreamGridStreamersFields_streamGrid_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_StreamGrid_Read = {
+  __typename?: 'StreamGridStreamersFields_streamGrid_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_StreamGrid_Update = {
+  __typename?: 'StreamGridStreamersFields_streamGrid_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_Streamer = {
+  __typename?: 'StreamGridStreamersFields_streamer';
+  create?: Maybe<StreamGridStreamersFields_Streamer_Create>;
+  delete?: Maybe<StreamGridStreamersFields_Streamer_Delete>;
+  read?: Maybe<StreamGridStreamersFields_Streamer_Read>;
+  update?: Maybe<StreamGridStreamersFields_Streamer_Update>;
+};
+
+export type StreamGridStreamersFields_Streamer_Create = {
+  __typename?: 'StreamGridStreamersFields_streamer_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_Streamer_Delete = {
+  __typename?: 'StreamGridStreamersFields_streamer_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_Streamer_Read = {
+  __typename?: 'StreamGridStreamersFields_streamer_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_Streamer_Update = {
+  __typename?: 'StreamGridStreamersFields_streamer_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_UpdatedAt = {
+  __typename?: 'StreamGridStreamersFields_updatedAt';
+  create?: Maybe<StreamGridStreamersFields_UpdatedAt_Create>;
+  delete?: Maybe<StreamGridStreamersFields_UpdatedAt_Delete>;
+  read?: Maybe<StreamGridStreamersFields_UpdatedAt_Read>;
+  update?: Maybe<StreamGridStreamersFields_UpdatedAt_Update>;
+};
+
+export type StreamGridStreamersFields_UpdatedAt_Create = {
+  __typename?: 'StreamGridStreamersFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_UpdatedAt_Delete = {
+  __typename?: 'StreamGridStreamersFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_UpdatedAt_Read = {
+  __typename?: 'StreamGridStreamersFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersFields_UpdatedAt_Update = {
+  __typename?: 'StreamGridStreamersFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamGridStreamersReadAccess = {
+  __typename?: 'StreamGridStreamersReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type StreamGridStreamersReadDocAccess = {
+  __typename?: 'StreamGridStreamersReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type StreamGridStreamersUpdateAccess = {
+  __typename?: 'StreamGridStreamersUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type StreamGridStreamersUpdateDocAccess = {
+  __typename?: 'StreamGridStreamersUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
 
 export enum StreamGridUpdate_Type_MutationInput {
   Collab = 'collab',
@@ -8200,25 +12465,10 @@ export type StreamGrid_Events = {
 
 export type StreamGrid_Participants = {
   __typename?: 'StreamGrid_Participants';
-  id?: Maybe<Scalars['String']['output']>;
-  note?: Maybe<Scalars['String']['output']>;
-  role?: Maybe<StreamGrid_Participants_Role>;
-  streamer?: Maybe<Streamer>;
+  docs: Array<StreamGridStreamer>;
+  hasNextPage: Scalars['Boolean']['output'];
+  totalDocs?: Maybe<Scalars['Int']['output']>;
 };
-
-export enum StreamGrid_Participants_Role {
-  Guest = 'guest',
-  Headliner = 'headliner',
-  Organizer = 'organizer',
-  Participant = 'participant'
-}
-
-export enum StreamGrid_Participants_Role_MutationInput {
-  Guest = 'guest',
-  Headliner = 'headliner',
-  Organizer = 'organizer',
-  Participant = 'participant'
-}
 
 export type StreamGrid_Cover_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
@@ -8278,48 +12528,6 @@ export type StreamGrid_Id_Operator = {
   less_than?: InputMaybe<Scalars['Int']['input']>;
   less_than_equal?: InputMaybe<Scalars['Int']['input']>;
   not_equals?: InputMaybe<Scalars['Int']['input']>;
-};
-
-export type StreamGrid_Participants__Id_Operator = {
-  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  contains?: InputMaybe<Scalars['String']['input']>;
-  equals?: InputMaybe<Scalars['String']['input']>;
-  exists?: InputMaybe<Scalars['Boolean']['input']>;
-  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  like?: InputMaybe<Scalars['String']['input']>;
-  not_equals?: InputMaybe<Scalars['String']['input']>;
-  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type StreamGrid_Participants__Note_Operator = {
-  contains?: InputMaybe<Scalars['String']['input']>;
-  equals?: InputMaybe<Scalars['String']['input']>;
-  exists?: InputMaybe<Scalars['Boolean']['input']>;
-  like?: InputMaybe<Scalars['String']['input']>;
-  not_equals?: InputMaybe<Scalars['String']['input']>;
-};
-
-export enum StreamGrid_Participants__Role_Input {
-  Guest = 'guest',
-  Headliner = 'headliner',
-  Organizer = 'organizer',
-  Participant = 'participant'
-}
-
-export type StreamGrid_Participants__Role_Operator = {
-  all?: InputMaybe<Array<InputMaybe<StreamGrid_Participants__Role_Input>>>;
-  equals?: InputMaybe<StreamGrid_Participants__Role_Input>;
-  in?: InputMaybe<Array<InputMaybe<StreamGrid_Participants__Role_Input>>>;
-  not_equals?: InputMaybe<StreamGrid_Participants__Role_Input>;
-  not_in?: InputMaybe<Array<InputMaybe<StreamGrid_Participants__Role_Input>>>;
-};
-
-export type StreamGrid_Participants__Streamer_Operator = {
-  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
-  equals?: InputMaybe<Scalars['JSON']['input']>;
-  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
-  not_equals?: InputMaybe<Scalars['JSON']['input']>;
-  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
 };
 
 export type StreamGrid_Slug_Operator = {
@@ -8394,10 +12602,6 @@ export type StreamGrid_Where = {
   dateStart?: InputMaybe<StreamGrid_DateStart_Operator>;
   description?: InputMaybe<StreamGrid_Description_Operator>;
   id?: InputMaybe<StreamGrid_Id_Operator>;
-  participants__id?: InputMaybe<StreamGrid_Participants__Id_Operator>;
-  participants__note?: InputMaybe<StreamGrid_Participants__Note_Operator>;
-  participants__role?: InputMaybe<StreamGrid_Participants__Role_Operator>;
-  participants__streamer?: InputMaybe<StreamGrid_Participants__Streamer_Operator>;
   slug?: InputMaybe<StreamGrid_Slug_Operator>;
   title?: InputMaybe<StreamGrid_Title_Operator>;
   type?: InputMaybe<StreamGrid_Type_Operator>;
@@ -8413,10 +12617,6 @@ export type StreamGrid_Where_And = {
   dateStart?: InputMaybe<StreamGrid_DateStart_Operator>;
   description?: InputMaybe<StreamGrid_Description_Operator>;
   id?: InputMaybe<StreamGrid_Id_Operator>;
-  participants__id?: InputMaybe<StreamGrid_Participants__Id_Operator>;
-  participants__note?: InputMaybe<StreamGrid_Participants__Note_Operator>;
-  participants__role?: InputMaybe<StreamGrid_Participants__Role_Operator>;
-  participants__streamer?: InputMaybe<StreamGrid_Participants__Streamer_Operator>;
   slug?: InputMaybe<StreamGrid_Slug_Operator>;
   title?: InputMaybe<StreamGrid_Title_Operator>;
   type?: InputMaybe<StreamGrid_Type_Operator>;
@@ -8432,10 +12632,6 @@ export type StreamGrid_Where_Or = {
   dateStart?: InputMaybe<StreamGrid_DateStart_Operator>;
   description?: InputMaybe<StreamGrid_Description_Operator>;
   id?: InputMaybe<StreamGrid_Id_Operator>;
-  participants__id?: InputMaybe<StreamGrid_Participants__Id_Operator>;
-  participants__note?: InputMaybe<StreamGrid_Participants__Note_Operator>;
-  participants__role?: InputMaybe<StreamGrid_Participants__Role_Operator>;
-  participants__streamer?: InputMaybe<StreamGrid_Participants__Streamer_Operator>;
   slug?: InputMaybe<StreamGrid_Slug_Operator>;
   title?: InputMaybe<StreamGrid_Title_Operator>;
   type?: InputMaybe<StreamGrid_Type_Operator>;
@@ -8668,7 +12864,6 @@ export type StreamGridsDocAccessFields_Participants = {
   __typename?: 'StreamGridsDocAccessFields_participants';
   create?: Maybe<StreamGridsDocAccessFields_Participants_Create>;
   delete?: Maybe<StreamGridsDocAccessFields_Participants_Delete>;
-  fields?: Maybe<StreamGridsDocAccessFields_Participants_Fields>;
   read?: Maybe<StreamGridsDocAccessFields_Participants_Read>;
   update?: Maybe<StreamGridsDocAccessFields_Participants_Update>;
 };
@@ -8683,14 +12878,6 @@ export type StreamGridsDocAccessFields_Participants_Delete = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type StreamGridsDocAccessFields_Participants_Fields = {
-  __typename?: 'StreamGridsDocAccessFields_participants_Fields';
-  id?: Maybe<StreamGridsDocAccessFields_Participants_Id>;
-  note?: Maybe<StreamGridsDocAccessFields_Participants_Note>;
-  role?: Maybe<StreamGridsDocAccessFields_Participants_Role>;
-  streamer?: Maybe<StreamGridsDocAccessFields_Participants_Streamer>;
-};
-
 export type StreamGridsDocAccessFields_Participants_Read = {
   __typename?: 'StreamGridsDocAccessFields_participants_Read';
   permission: Scalars['Boolean']['output'];
@@ -8698,118 +12885,6 @@ export type StreamGridsDocAccessFields_Participants_Read = {
 
 export type StreamGridsDocAccessFields_Participants_Update = {
   __typename?: 'StreamGridsDocAccessFields_participants_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Id = {
-  __typename?: 'StreamGridsDocAccessFields_participants_id';
-  create?: Maybe<StreamGridsDocAccessFields_Participants_Id_Create>;
-  delete?: Maybe<StreamGridsDocAccessFields_Participants_Id_Delete>;
-  read?: Maybe<StreamGridsDocAccessFields_Participants_Id_Read>;
-  update?: Maybe<StreamGridsDocAccessFields_Participants_Id_Update>;
-};
-
-export type StreamGridsDocAccessFields_Participants_Id_Create = {
-  __typename?: 'StreamGridsDocAccessFields_participants_id_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Id_Delete = {
-  __typename?: 'StreamGridsDocAccessFields_participants_id_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Id_Read = {
-  __typename?: 'StreamGridsDocAccessFields_participants_id_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Id_Update = {
-  __typename?: 'StreamGridsDocAccessFields_participants_id_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Note = {
-  __typename?: 'StreamGridsDocAccessFields_participants_note';
-  create?: Maybe<StreamGridsDocAccessFields_Participants_Note_Create>;
-  delete?: Maybe<StreamGridsDocAccessFields_Participants_Note_Delete>;
-  read?: Maybe<StreamGridsDocAccessFields_Participants_Note_Read>;
-  update?: Maybe<StreamGridsDocAccessFields_Participants_Note_Update>;
-};
-
-export type StreamGridsDocAccessFields_Participants_Note_Create = {
-  __typename?: 'StreamGridsDocAccessFields_participants_note_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Note_Delete = {
-  __typename?: 'StreamGridsDocAccessFields_participants_note_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Note_Read = {
-  __typename?: 'StreamGridsDocAccessFields_participants_note_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Note_Update = {
-  __typename?: 'StreamGridsDocAccessFields_participants_note_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Role = {
-  __typename?: 'StreamGridsDocAccessFields_participants_role';
-  create?: Maybe<StreamGridsDocAccessFields_Participants_Role_Create>;
-  delete?: Maybe<StreamGridsDocAccessFields_Participants_Role_Delete>;
-  read?: Maybe<StreamGridsDocAccessFields_Participants_Role_Read>;
-  update?: Maybe<StreamGridsDocAccessFields_Participants_Role_Update>;
-};
-
-export type StreamGridsDocAccessFields_Participants_Role_Create = {
-  __typename?: 'StreamGridsDocAccessFields_participants_role_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Role_Delete = {
-  __typename?: 'StreamGridsDocAccessFields_participants_role_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Role_Read = {
-  __typename?: 'StreamGridsDocAccessFields_participants_role_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Role_Update = {
-  __typename?: 'StreamGridsDocAccessFields_participants_role_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Streamer = {
-  __typename?: 'StreamGridsDocAccessFields_participants_streamer';
-  create?: Maybe<StreamGridsDocAccessFields_Participants_Streamer_Create>;
-  delete?: Maybe<StreamGridsDocAccessFields_Participants_Streamer_Delete>;
-  read?: Maybe<StreamGridsDocAccessFields_Participants_Streamer_Read>;
-  update?: Maybe<StreamGridsDocAccessFields_Participants_Streamer_Update>;
-};
-
-export type StreamGridsDocAccessFields_Participants_Streamer_Create = {
-  __typename?: 'StreamGridsDocAccessFields_participants_streamer_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Streamer_Delete = {
-  __typename?: 'StreamGridsDocAccessFields_participants_streamer_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Streamer_Read = {
-  __typename?: 'StreamGridsDocAccessFields_participants_streamer_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsDocAccessFields_Participants_Streamer_Update = {
-  __typename?: 'StreamGridsDocAccessFields_participants_streamer_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -9112,7 +13187,6 @@ export type StreamGridsFields_Participants = {
   __typename?: 'StreamGridsFields_participants';
   create?: Maybe<StreamGridsFields_Participants_Create>;
   delete?: Maybe<StreamGridsFields_Participants_Delete>;
-  fields?: Maybe<StreamGridsFields_Participants_Fields>;
   read?: Maybe<StreamGridsFields_Participants_Read>;
   update?: Maybe<StreamGridsFields_Participants_Update>;
 };
@@ -9127,14 +13201,6 @@ export type StreamGridsFields_Participants_Delete = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type StreamGridsFields_Participants_Fields = {
-  __typename?: 'StreamGridsFields_participants_Fields';
-  id?: Maybe<StreamGridsFields_Participants_Id>;
-  note?: Maybe<StreamGridsFields_Participants_Note>;
-  role?: Maybe<StreamGridsFields_Participants_Role>;
-  streamer?: Maybe<StreamGridsFields_Participants_Streamer>;
-};
-
 export type StreamGridsFields_Participants_Read = {
   __typename?: 'StreamGridsFields_participants_Read';
   permission: Scalars['Boolean']['output'];
@@ -9142,118 +13208,6 @@ export type StreamGridsFields_Participants_Read = {
 
 export type StreamGridsFields_Participants_Update = {
   __typename?: 'StreamGridsFields_participants_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Id = {
-  __typename?: 'StreamGridsFields_participants_id';
-  create?: Maybe<StreamGridsFields_Participants_Id_Create>;
-  delete?: Maybe<StreamGridsFields_Participants_Id_Delete>;
-  read?: Maybe<StreamGridsFields_Participants_Id_Read>;
-  update?: Maybe<StreamGridsFields_Participants_Id_Update>;
-};
-
-export type StreamGridsFields_Participants_Id_Create = {
-  __typename?: 'StreamGridsFields_participants_id_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Id_Delete = {
-  __typename?: 'StreamGridsFields_participants_id_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Id_Read = {
-  __typename?: 'StreamGridsFields_participants_id_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Id_Update = {
-  __typename?: 'StreamGridsFields_participants_id_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Note = {
-  __typename?: 'StreamGridsFields_participants_note';
-  create?: Maybe<StreamGridsFields_Participants_Note_Create>;
-  delete?: Maybe<StreamGridsFields_Participants_Note_Delete>;
-  read?: Maybe<StreamGridsFields_Participants_Note_Read>;
-  update?: Maybe<StreamGridsFields_Participants_Note_Update>;
-};
-
-export type StreamGridsFields_Participants_Note_Create = {
-  __typename?: 'StreamGridsFields_participants_note_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Note_Delete = {
-  __typename?: 'StreamGridsFields_participants_note_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Note_Read = {
-  __typename?: 'StreamGridsFields_participants_note_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Note_Update = {
-  __typename?: 'StreamGridsFields_participants_note_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Role = {
-  __typename?: 'StreamGridsFields_participants_role';
-  create?: Maybe<StreamGridsFields_Participants_Role_Create>;
-  delete?: Maybe<StreamGridsFields_Participants_Role_Delete>;
-  read?: Maybe<StreamGridsFields_Participants_Role_Read>;
-  update?: Maybe<StreamGridsFields_Participants_Role_Update>;
-};
-
-export type StreamGridsFields_Participants_Role_Create = {
-  __typename?: 'StreamGridsFields_participants_role_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Role_Delete = {
-  __typename?: 'StreamGridsFields_participants_role_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Role_Read = {
-  __typename?: 'StreamGridsFields_participants_role_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Role_Update = {
-  __typename?: 'StreamGridsFields_participants_role_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Streamer = {
-  __typename?: 'StreamGridsFields_participants_streamer';
-  create?: Maybe<StreamGridsFields_Participants_Streamer_Create>;
-  delete?: Maybe<StreamGridsFields_Participants_Streamer_Delete>;
-  read?: Maybe<StreamGridsFields_Participants_Streamer_Read>;
-  update?: Maybe<StreamGridsFields_Participants_Streamer_Update>;
-};
-
-export type StreamGridsFields_Participants_Streamer_Create = {
-  __typename?: 'StreamGridsFields_participants_streamer_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Streamer_Delete = {
-  __typename?: 'StreamGridsFields_participants_streamer_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Streamer_Read = {
-  __typename?: 'StreamGridsFields_participants_streamer_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamGridsFields_Participants_Streamer_Update = {
-  __typename?: 'StreamGridsFields_participants_streamer_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -9398,12 +13352,13 @@ export type Streamer = {
   avatar?: Maybe<Media>;
   banner?: Maybe<Media>;
   biography?: Maybe<Scalars['JSON']['output']>;
-  blocks?: Maybe<Array<Streamer_Blocks>>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   epochs?: Maybe<Streamer_Epochs>;
+  events?: Maybe<Streamer_Events>;
   id: Scalars['Int']['output'];
   name: Scalars['String']['output'];
-  nicknames?: Maybe<Array<Streamer_Nicknames>>;
+  nicknames?: Maybe<Streamer_Nicknames>;
+  photos?: Maybe<Streamer_Photos>;
   realName?: Maybe<Scalars['String']['output']>;
   slug: Scalars['String']['output'];
   squads?: Maybe<Streamer_Squads>;
@@ -9425,6 +13380,33 @@ export type StreamerEpochsArgs = {
 };
 
 
+export type StreamerEventsArgs = {
+  count?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  where?: InputMaybe<EventStreamer_Where>;
+};
+
+
+export type StreamerNicknamesArgs = {
+  count?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  where?: InputMaybe<StreamerNickname_Where>;
+};
+
+
+export type StreamerPhotosArgs = {
+  count?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  where?: InputMaybe<PhotoStreamer_Where>;
+};
+
+
 export type StreamerSquadsArgs = {
   count?: InputMaybe<Scalars['Boolean']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -9433,7 +13415,397 @@ export type StreamerSquadsArgs = {
   where?: InputMaybe<SquadMember_Where>;
 };
 
-export type Streamer_Blocks = Hero | Quote | YoutubeEmbed;
+export type StreamerNickname = {
+  __typename?: 'StreamerNickname';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  id: Scalars['Int']['output'];
+  nickname: Scalars['String']['output'];
+  streamer?: Maybe<Streamer>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type StreamerNickname_CreatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type StreamerNickname_Id_Operator = {
+  equals?: InputMaybe<Scalars['Int']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['Int']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  less_than?: InputMaybe<Scalars['Int']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  not_equals?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type StreamerNickname_Nickname_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type StreamerNickname_Streamer_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type StreamerNickname_UpdatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type StreamerNickname_Where = {
+  AND?: InputMaybe<Array<InputMaybe<StreamerNickname_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<StreamerNickname_Where_Or>>>;
+  createdAt?: InputMaybe<StreamerNickname_CreatedAt_Operator>;
+  id?: InputMaybe<StreamerNickname_Id_Operator>;
+  nickname?: InputMaybe<StreamerNickname_Nickname_Operator>;
+  streamer?: InputMaybe<StreamerNickname_Streamer_Operator>;
+  updatedAt?: InputMaybe<StreamerNickname_UpdatedAt_Operator>;
+};
+
+export type StreamerNickname_Where_And = {
+  AND?: InputMaybe<Array<InputMaybe<StreamerNickname_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<StreamerNickname_Where_Or>>>;
+  createdAt?: InputMaybe<StreamerNickname_CreatedAt_Operator>;
+  id?: InputMaybe<StreamerNickname_Id_Operator>;
+  nickname?: InputMaybe<StreamerNickname_Nickname_Operator>;
+  streamer?: InputMaybe<StreamerNickname_Streamer_Operator>;
+  updatedAt?: InputMaybe<StreamerNickname_UpdatedAt_Operator>;
+};
+
+export type StreamerNickname_Where_Or = {
+  AND?: InputMaybe<Array<InputMaybe<StreamerNickname_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<StreamerNickname_Where_Or>>>;
+  createdAt?: InputMaybe<StreamerNickname_CreatedAt_Operator>;
+  id?: InputMaybe<StreamerNickname_Id_Operator>;
+  nickname?: InputMaybe<StreamerNickname_Nickname_Operator>;
+  streamer?: InputMaybe<StreamerNickname_Streamer_Operator>;
+  updatedAt?: InputMaybe<StreamerNickname_UpdatedAt_Operator>;
+};
+
+export type StreamerNicknames = {
+  __typename?: 'StreamerNicknames';
+  docs: Array<StreamerNickname>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPrevPage: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  nextPage?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  page: Scalars['Int']['output'];
+  pagingCounter: Scalars['Int']['output'];
+  prevPage?: Maybe<Scalars['Int']['output']>;
+  totalDocs: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type StreamerNicknamesCreateAccess = {
+  __typename?: 'StreamerNicknamesCreateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type StreamerNicknamesCreateDocAccess = {
+  __typename?: 'StreamerNicknamesCreateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type StreamerNicknamesDeleteAccess = {
+  __typename?: 'StreamerNicknamesDeleteAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type StreamerNicknamesDeleteDocAccess = {
+  __typename?: 'StreamerNicknamesDeleteDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type StreamerNicknamesDocAccessFields = {
+  __typename?: 'StreamerNicknamesDocAccessFields';
+  createdAt?: Maybe<StreamerNicknamesDocAccessFields_CreatedAt>;
+  nickname?: Maybe<StreamerNicknamesDocAccessFields_Nickname>;
+  streamer?: Maybe<StreamerNicknamesDocAccessFields_Streamer>;
+  updatedAt?: Maybe<StreamerNicknamesDocAccessFields_UpdatedAt>;
+};
+
+export type StreamerNicknamesDocAccessFields_CreatedAt = {
+  __typename?: 'StreamerNicknamesDocAccessFields_createdAt';
+  create?: Maybe<StreamerNicknamesDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<StreamerNicknamesDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<StreamerNicknamesDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<StreamerNicknamesDocAccessFields_CreatedAt_Update>;
+};
+
+export type StreamerNicknamesDocAccessFields_CreatedAt_Create = {
+  __typename?: 'StreamerNicknamesDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'StreamerNicknamesDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_CreatedAt_Read = {
+  __typename?: 'StreamerNicknamesDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_CreatedAt_Update = {
+  __typename?: 'StreamerNicknamesDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_Nickname = {
+  __typename?: 'StreamerNicknamesDocAccessFields_nickname';
+  create?: Maybe<StreamerNicknamesDocAccessFields_Nickname_Create>;
+  delete?: Maybe<StreamerNicknamesDocAccessFields_Nickname_Delete>;
+  read?: Maybe<StreamerNicknamesDocAccessFields_Nickname_Read>;
+  update?: Maybe<StreamerNicknamesDocAccessFields_Nickname_Update>;
+};
+
+export type StreamerNicknamesDocAccessFields_Nickname_Create = {
+  __typename?: 'StreamerNicknamesDocAccessFields_nickname_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_Nickname_Delete = {
+  __typename?: 'StreamerNicknamesDocAccessFields_nickname_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_Nickname_Read = {
+  __typename?: 'StreamerNicknamesDocAccessFields_nickname_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_Nickname_Update = {
+  __typename?: 'StreamerNicknamesDocAccessFields_nickname_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_Streamer = {
+  __typename?: 'StreamerNicknamesDocAccessFields_streamer';
+  create?: Maybe<StreamerNicknamesDocAccessFields_Streamer_Create>;
+  delete?: Maybe<StreamerNicknamesDocAccessFields_Streamer_Delete>;
+  read?: Maybe<StreamerNicknamesDocAccessFields_Streamer_Read>;
+  update?: Maybe<StreamerNicknamesDocAccessFields_Streamer_Update>;
+};
+
+export type StreamerNicknamesDocAccessFields_Streamer_Create = {
+  __typename?: 'StreamerNicknamesDocAccessFields_streamer_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_Streamer_Delete = {
+  __typename?: 'StreamerNicknamesDocAccessFields_streamer_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_Streamer_Read = {
+  __typename?: 'StreamerNicknamesDocAccessFields_streamer_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_Streamer_Update = {
+  __typename?: 'StreamerNicknamesDocAccessFields_streamer_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_UpdatedAt = {
+  __typename?: 'StreamerNicknamesDocAccessFields_updatedAt';
+  create?: Maybe<StreamerNicknamesDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<StreamerNicknamesDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<StreamerNicknamesDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<StreamerNicknamesDocAccessFields_UpdatedAt_Update>;
+};
+
+export type StreamerNicknamesDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'StreamerNicknamesDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'StreamerNicknamesDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'StreamerNicknamesDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'StreamerNicknamesDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields = {
+  __typename?: 'StreamerNicknamesFields';
+  createdAt?: Maybe<StreamerNicknamesFields_CreatedAt>;
+  nickname?: Maybe<StreamerNicknamesFields_Nickname>;
+  streamer?: Maybe<StreamerNicknamesFields_Streamer>;
+  updatedAt?: Maybe<StreamerNicknamesFields_UpdatedAt>;
+};
+
+export type StreamerNicknamesFields_CreatedAt = {
+  __typename?: 'StreamerNicknamesFields_createdAt';
+  create?: Maybe<StreamerNicknamesFields_CreatedAt_Create>;
+  delete?: Maybe<StreamerNicknamesFields_CreatedAt_Delete>;
+  read?: Maybe<StreamerNicknamesFields_CreatedAt_Read>;
+  update?: Maybe<StreamerNicknamesFields_CreatedAt_Update>;
+};
+
+export type StreamerNicknamesFields_CreatedAt_Create = {
+  __typename?: 'StreamerNicknamesFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_CreatedAt_Delete = {
+  __typename?: 'StreamerNicknamesFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_CreatedAt_Read = {
+  __typename?: 'StreamerNicknamesFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_CreatedAt_Update = {
+  __typename?: 'StreamerNicknamesFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_Nickname = {
+  __typename?: 'StreamerNicknamesFields_nickname';
+  create?: Maybe<StreamerNicknamesFields_Nickname_Create>;
+  delete?: Maybe<StreamerNicknamesFields_Nickname_Delete>;
+  read?: Maybe<StreamerNicknamesFields_Nickname_Read>;
+  update?: Maybe<StreamerNicknamesFields_Nickname_Update>;
+};
+
+export type StreamerNicknamesFields_Nickname_Create = {
+  __typename?: 'StreamerNicknamesFields_nickname_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_Nickname_Delete = {
+  __typename?: 'StreamerNicknamesFields_nickname_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_Nickname_Read = {
+  __typename?: 'StreamerNicknamesFields_nickname_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_Nickname_Update = {
+  __typename?: 'StreamerNicknamesFields_nickname_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_Streamer = {
+  __typename?: 'StreamerNicknamesFields_streamer';
+  create?: Maybe<StreamerNicknamesFields_Streamer_Create>;
+  delete?: Maybe<StreamerNicknamesFields_Streamer_Delete>;
+  read?: Maybe<StreamerNicknamesFields_Streamer_Read>;
+  update?: Maybe<StreamerNicknamesFields_Streamer_Update>;
+};
+
+export type StreamerNicknamesFields_Streamer_Create = {
+  __typename?: 'StreamerNicknamesFields_streamer_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_Streamer_Delete = {
+  __typename?: 'StreamerNicknamesFields_streamer_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_Streamer_Read = {
+  __typename?: 'StreamerNicknamesFields_streamer_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_Streamer_Update = {
+  __typename?: 'StreamerNicknamesFields_streamer_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_UpdatedAt = {
+  __typename?: 'StreamerNicknamesFields_updatedAt';
+  create?: Maybe<StreamerNicknamesFields_UpdatedAt_Create>;
+  delete?: Maybe<StreamerNicknamesFields_UpdatedAt_Delete>;
+  read?: Maybe<StreamerNicknamesFields_UpdatedAt_Read>;
+  update?: Maybe<StreamerNicknamesFields_UpdatedAt_Update>;
+};
+
+export type StreamerNicknamesFields_UpdatedAt_Create = {
+  __typename?: 'StreamerNicknamesFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_UpdatedAt_Delete = {
+  __typename?: 'StreamerNicknamesFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_UpdatedAt_Read = {
+  __typename?: 'StreamerNicknamesFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesFields_UpdatedAt_Update = {
+  __typename?: 'StreamerNicknamesFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamerNicknamesReadAccess = {
+  __typename?: 'StreamerNicknamesReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type StreamerNicknamesReadDocAccess = {
+  __typename?: 'StreamerNicknamesReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type StreamerNicknamesUpdateAccess = {
+  __typename?: 'StreamerNicknamesUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type StreamerNicknamesUpdateDocAccess = {
+  __typename?: 'StreamerNicknamesUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
 
 export type Streamer_Epochs = {
   __typename?: 'Streamer_Epochs';
@@ -9442,10 +13814,25 @@ export type Streamer_Epochs = {
   totalDocs?: Maybe<Scalars['Int']['output']>;
 };
 
+export type Streamer_Events = {
+  __typename?: 'Streamer_Events';
+  docs: Array<EventStreamer>;
+  hasNextPage: Scalars['Boolean']['output'];
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
 export type Streamer_Nicknames = {
   __typename?: 'Streamer_Nicknames';
-  id?: Maybe<Scalars['String']['output']>;
-  nickname?: Maybe<Scalars['String']['output']>;
+  docs: Array<StreamerNickname>;
+  hasNextPage: Scalars['Boolean']['output'];
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
+export type Streamer_Photos = {
+  __typename?: 'Streamer_Photos';
+  docs: Array<PhotoStreamer>;
+  hasNextPage: Scalars['Boolean']['output'];
+  totalDocs?: Maybe<Scalars['Int']['output']>;
 };
 
 export type Streamer_Squads = {
@@ -9512,27 +13899,6 @@ export type Streamer_Name_Operator = {
   not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
-export type Streamer_Nicknames__Id_Operator = {
-  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  contains?: InputMaybe<Scalars['String']['input']>;
-  equals?: InputMaybe<Scalars['String']['input']>;
-  exists?: InputMaybe<Scalars['Boolean']['input']>;
-  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  like?: InputMaybe<Scalars['String']['input']>;
-  not_equals?: InputMaybe<Scalars['String']['input']>;
-  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type Streamer_Nicknames__Nickname_Operator = {
-  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  contains?: InputMaybe<Scalars['String']['input']>;
-  equals?: InputMaybe<Scalars['String']['input']>;
-  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  like?: InputMaybe<Scalars['String']['input']>;
-  not_equals?: InputMaybe<Scalars['String']['input']>;
-  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
 export type Streamer_RealName_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   contains?: InputMaybe<Scalars['String']['input']>;
@@ -9574,8 +13940,6 @@ export type Streamer_Where = {
   createdAt?: InputMaybe<Streamer_CreatedAt_Operator>;
   id?: InputMaybe<Streamer_Id_Operator>;
   name?: InputMaybe<Streamer_Name_Operator>;
-  nicknames__id?: InputMaybe<Streamer_Nicknames__Id_Operator>;
-  nicknames__nickname?: InputMaybe<Streamer_Nicknames__Nickname_Operator>;
   realName?: InputMaybe<Streamer_RealName_Operator>;
   slug?: InputMaybe<Streamer_Slug_Operator>;
   updatedAt?: InputMaybe<Streamer_UpdatedAt_Operator>;
@@ -9590,8 +13954,6 @@ export type Streamer_Where_And = {
   createdAt?: InputMaybe<Streamer_CreatedAt_Operator>;
   id?: InputMaybe<Streamer_Id_Operator>;
   name?: InputMaybe<Streamer_Name_Operator>;
-  nicknames__id?: InputMaybe<Streamer_Nicknames__Id_Operator>;
-  nicknames__nickname?: InputMaybe<Streamer_Nicknames__Nickname_Operator>;
   realName?: InputMaybe<Streamer_RealName_Operator>;
   slug?: InputMaybe<Streamer_Slug_Operator>;
   updatedAt?: InputMaybe<Streamer_UpdatedAt_Operator>;
@@ -9606,8 +13968,6 @@ export type Streamer_Where_Or = {
   createdAt?: InputMaybe<Streamer_CreatedAt_Operator>;
   id?: InputMaybe<Streamer_Id_Operator>;
   name?: InputMaybe<Streamer_Name_Operator>;
-  nicknames__id?: InputMaybe<Streamer_Nicknames__Id_Operator>;
-  nicknames__nickname?: InputMaybe<Streamer_Nicknames__Nickname_Operator>;
   realName?: InputMaybe<Streamer_RealName_Operator>;
   slug?: InputMaybe<Streamer_Slug_Operator>;
   updatedAt?: InputMaybe<Streamer_UpdatedAt_Operator>;
@@ -9657,11 +14017,12 @@ export type StreamersDocAccessFields = {
   avatar?: Maybe<StreamersDocAccessFields_Avatar>;
   banner?: Maybe<StreamersDocAccessFields_Banner>;
   biography?: Maybe<StreamersDocAccessFields_Biography>;
-  blocks?: Maybe<StreamersDocAccessFields_Blocks>;
   createdAt?: Maybe<StreamersDocAccessFields_CreatedAt>;
   epochs?: Maybe<StreamersDocAccessFields_Epochs>;
+  events?: Maybe<StreamersDocAccessFields_Events>;
   name?: Maybe<StreamersDocAccessFields_Name>;
   nicknames?: Maybe<StreamersDocAccessFields_Nicknames>;
+  photos?: Maybe<StreamersDocAccessFields_Photos>;
   realName?: Maybe<StreamersDocAccessFields_RealName>;
   slug?: Maybe<StreamersDocAccessFields_Slug>;
   squads?: Maybe<StreamersDocAccessFields_Squads>;
@@ -9752,34 +14113,6 @@ export type StreamersDocAccessFields_Biography_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type StreamersDocAccessFields_Blocks = {
-  __typename?: 'StreamersDocAccessFields_blocks';
-  create?: Maybe<StreamersDocAccessFields_Blocks_Create>;
-  delete?: Maybe<StreamersDocAccessFields_Blocks_Delete>;
-  read?: Maybe<StreamersDocAccessFields_Blocks_Read>;
-  update?: Maybe<StreamersDocAccessFields_Blocks_Update>;
-};
-
-export type StreamersDocAccessFields_Blocks_Create = {
-  __typename?: 'StreamersDocAccessFields_blocks_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamersDocAccessFields_Blocks_Delete = {
-  __typename?: 'StreamersDocAccessFields_blocks_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamersDocAccessFields_Blocks_Read = {
-  __typename?: 'StreamersDocAccessFields_blocks_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamersDocAccessFields_Blocks_Update = {
-  __typename?: 'StreamersDocAccessFields_blocks_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
 export type StreamersDocAccessFields_CreatedAt = {
   __typename?: 'StreamersDocAccessFields_createdAt';
   create?: Maybe<StreamersDocAccessFields_CreatedAt_Create>;
@@ -9836,6 +14169,34 @@ export type StreamersDocAccessFields_Epochs_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type StreamersDocAccessFields_Events = {
+  __typename?: 'StreamersDocAccessFields_events';
+  create?: Maybe<StreamersDocAccessFields_Events_Create>;
+  delete?: Maybe<StreamersDocAccessFields_Events_Delete>;
+  read?: Maybe<StreamersDocAccessFields_Events_Read>;
+  update?: Maybe<StreamersDocAccessFields_Events_Update>;
+};
+
+export type StreamersDocAccessFields_Events_Create = {
+  __typename?: 'StreamersDocAccessFields_events_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamersDocAccessFields_Events_Delete = {
+  __typename?: 'StreamersDocAccessFields_events_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamersDocAccessFields_Events_Read = {
+  __typename?: 'StreamersDocAccessFields_events_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamersDocAccessFields_Events_Update = {
+  __typename?: 'StreamersDocAccessFields_events_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type StreamersDocAccessFields_Name = {
   __typename?: 'StreamersDocAccessFields_name';
   create?: Maybe<StreamersDocAccessFields_Name_Create>;
@@ -9868,7 +14229,6 @@ export type StreamersDocAccessFields_Nicknames = {
   __typename?: 'StreamersDocAccessFields_nicknames';
   create?: Maybe<StreamersDocAccessFields_Nicknames_Create>;
   delete?: Maybe<StreamersDocAccessFields_Nicknames_Delete>;
-  fields?: Maybe<StreamersDocAccessFields_Nicknames_Fields>;
   read?: Maybe<StreamersDocAccessFields_Nicknames_Read>;
   update?: Maybe<StreamersDocAccessFields_Nicknames_Update>;
 };
@@ -9883,12 +14243,6 @@ export type StreamersDocAccessFields_Nicknames_Delete = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type StreamersDocAccessFields_Nicknames_Fields = {
-  __typename?: 'StreamersDocAccessFields_nicknames_Fields';
-  id?: Maybe<StreamersDocAccessFields_Nicknames_Id>;
-  nickname?: Maybe<StreamersDocAccessFields_Nicknames_Nickname>;
-};
-
 export type StreamersDocAccessFields_Nicknames_Read = {
   __typename?: 'StreamersDocAccessFields_nicknames_Read';
   permission: Scalars['Boolean']['output'];
@@ -9899,59 +14253,31 @@ export type StreamersDocAccessFields_Nicknames_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type StreamersDocAccessFields_Nicknames_Id = {
-  __typename?: 'StreamersDocAccessFields_nicknames_id';
-  create?: Maybe<StreamersDocAccessFields_Nicknames_Id_Create>;
-  delete?: Maybe<StreamersDocAccessFields_Nicknames_Id_Delete>;
-  read?: Maybe<StreamersDocAccessFields_Nicknames_Id_Read>;
-  update?: Maybe<StreamersDocAccessFields_Nicknames_Id_Update>;
+export type StreamersDocAccessFields_Photos = {
+  __typename?: 'StreamersDocAccessFields_photos';
+  create?: Maybe<StreamersDocAccessFields_Photos_Create>;
+  delete?: Maybe<StreamersDocAccessFields_Photos_Delete>;
+  read?: Maybe<StreamersDocAccessFields_Photos_Read>;
+  update?: Maybe<StreamersDocAccessFields_Photos_Update>;
 };
 
-export type StreamersDocAccessFields_Nicknames_Id_Create = {
-  __typename?: 'StreamersDocAccessFields_nicknames_id_Create';
+export type StreamersDocAccessFields_Photos_Create = {
+  __typename?: 'StreamersDocAccessFields_photos_Create';
   permission: Scalars['Boolean']['output'];
 };
 
-export type StreamersDocAccessFields_Nicknames_Id_Delete = {
-  __typename?: 'StreamersDocAccessFields_nicknames_id_Delete';
+export type StreamersDocAccessFields_Photos_Delete = {
+  __typename?: 'StreamersDocAccessFields_photos_Delete';
   permission: Scalars['Boolean']['output'];
 };
 
-export type StreamersDocAccessFields_Nicknames_Id_Read = {
-  __typename?: 'StreamersDocAccessFields_nicknames_id_Read';
+export type StreamersDocAccessFields_Photos_Read = {
+  __typename?: 'StreamersDocAccessFields_photos_Read';
   permission: Scalars['Boolean']['output'];
 };
 
-export type StreamersDocAccessFields_Nicknames_Id_Update = {
-  __typename?: 'StreamersDocAccessFields_nicknames_id_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamersDocAccessFields_Nicknames_Nickname = {
-  __typename?: 'StreamersDocAccessFields_nicknames_nickname';
-  create?: Maybe<StreamersDocAccessFields_Nicknames_Nickname_Create>;
-  delete?: Maybe<StreamersDocAccessFields_Nicknames_Nickname_Delete>;
-  read?: Maybe<StreamersDocAccessFields_Nicknames_Nickname_Read>;
-  update?: Maybe<StreamersDocAccessFields_Nicknames_Nickname_Update>;
-};
-
-export type StreamersDocAccessFields_Nicknames_Nickname_Create = {
-  __typename?: 'StreamersDocAccessFields_nicknames_nickname_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamersDocAccessFields_Nicknames_Nickname_Delete = {
-  __typename?: 'StreamersDocAccessFields_nicknames_nickname_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamersDocAccessFields_Nicknames_Nickname_Read = {
-  __typename?: 'StreamersDocAccessFields_nicknames_nickname_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamersDocAccessFields_Nicknames_Nickname_Update = {
-  __typename?: 'StreamersDocAccessFields_nicknames_nickname_Update';
+export type StreamersDocAccessFields_Photos_Update = {
+  __typename?: 'StreamersDocAccessFields_photos_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -10072,11 +14398,12 @@ export type StreamersFields = {
   avatar?: Maybe<StreamersFields_Avatar>;
   banner?: Maybe<StreamersFields_Banner>;
   biography?: Maybe<StreamersFields_Biography>;
-  blocks?: Maybe<StreamersFields_Blocks>;
   createdAt?: Maybe<StreamersFields_CreatedAt>;
   epochs?: Maybe<StreamersFields_Epochs>;
+  events?: Maybe<StreamersFields_Events>;
   name?: Maybe<StreamersFields_Name>;
   nicknames?: Maybe<StreamersFields_Nicknames>;
+  photos?: Maybe<StreamersFields_Photos>;
   realName?: Maybe<StreamersFields_RealName>;
   slug?: Maybe<StreamersFields_Slug>;
   squads?: Maybe<StreamersFields_Squads>;
@@ -10167,34 +14494,6 @@ export type StreamersFields_Biography_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type StreamersFields_Blocks = {
-  __typename?: 'StreamersFields_blocks';
-  create?: Maybe<StreamersFields_Blocks_Create>;
-  delete?: Maybe<StreamersFields_Blocks_Delete>;
-  read?: Maybe<StreamersFields_Blocks_Read>;
-  update?: Maybe<StreamersFields_Blocks_Update>;
-};
-
-export type StreamersFields_Blocks_Create = {
-  __typename?: 'StreamersFields_blocks_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamersFields_Blocks_Delete = {
-  __typename?: 'StreamersFields_blocks_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamersFields_Blocks_Read = {
-  __typename?: 'StreamersFields_blocks_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamersFields_Blocks_Update = {
-  __typename?: 'StreamersFields_blocks_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
 export type StreamersFields_CreatedAt = {
   __typename?: 'StreamersFields_createdAt';
   create?: Maybe<StreamersFields_CreatedAt_Create>;
@@ -10251,6 +14550,34 @@ export type StreamersFields_Epochs_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type StreamersFields_Events = {
+  __typename?: 'StreamersFields_events';
+  create?: Maybe<StreamersFields_Events_Create>;
+  delete?: Maybe<StreamersFields_Events_Delete>;
+  read?: Maybe<StreamersFields_Events_Read>;
+  update?: Maybe<StreamersFields_Events_Update>;
+};
+
+export type StreamersFields_Events_Create = {
+  __typename?: 'StreamersFields_events_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamersFields_Events_Delete = {
+  __typename?: 'StreamersFields_events_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamersFields_Events_Read = {
+  __typename?: 'StreamersFields_events_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type StreamersFields_Events_Update = {
+  __typename?: 'StreamersFields_events_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type StreamersFields_Name = {
   __typename?: 'StreamersFields_name';
   create?: Maybe<StreamersFields_Name_Create>;
@@ -10283,7 +14610,6 @@ export type StreamersFields_Nicknames = {
   __typename?: 'StreamersFields_nicknames';
   create?: Maybe<StreamersFields_Nicknames_Create>;
   delete?: Maybe<StreamersFields_Nicknames_Delete>;
-  fields?: Maybe<StreamersFields_Nicknames_Fields>;
   read?: Maybe<StreamersFields_Nicknames_Read>;
   update?: Maybe<StreamersFields_Nicknames_Update>;
 };
@@ -10298,12 +14624,6 @@ export type StreamersFields_Nicknames_Delete = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type StreamersFields_Nicknames_Fields = {
-  __typename?: 'StreamersFields_nicknames_Fields';
-  id?: Maybe<StreamersFields_Nicknames_Id>;
-  nickname?: Maybe<StreamersFields_Nicknames_Nickname>;
-};
-
 export type StreamersFields_Nicknames_Read = {
   __typename?: 'StreamersFields_nicknames_Read';
   permission: Scalars['Boolean']['output'];
@@ -10314,59 +14634,31 @@ export type StreamersFields_Nicknames_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type StreamersFields_Nicknames_Id = {
-  __typename?: 'StreamersFields_nicknames_id';
-  create?: Maybe<StreamersFields_Nicknames_Id_Create>;
-  delete?: Maybe<StreamersFields_Nicknames_Id_Delete>;
-  read?: Maybe<StreamersFields_Nicknames_Id_Read>;
-  update?: Maybe<StreamersFields_Nicknames_Id_Update>;
+export type StreamersFields_Photos = {
+  __typename?: 'StreamersFields_photos';
+  create?: Maybe<StreamersFields_Photos_Create>;
+  delete?: Maybe<StreamersFields_Photos_Delete>;
+  read?: Maybe<StreamersFields_Photos_Read>;
+  update?: Maybe<StreamersFields_Photos_Update>;
 };
 
-export type StreamersFields_Nicknames_Id_Create = {
-  __typename?: 'StreamersFields_nicknames_id_Create';
+export type StreamersFields_Photos_Create = {
+  __typename?: 'StreamersFields_photos_Create';
   permission: Scalars['Boolean']['output'];
 };
 
-export type StreamersFields_Nicknames_Id_Delete = {
-  __typename?: 'StreamersFields_nicknames_id_Delete';
+export type StreamersFields_Photos_Delete = {
+  __typename?: 'StreamersFields_photos_Delete';
   permission: Scalars['Boolean']['output'];
 };
 
-export type StreamersFields_Nicknames_Id_Read = {
-  __typename?: 'StreamersFields_nicknames_id_Read';
+export type StreamersFields_Photos_Read = {
+  __typename?: 'StreamersFields_photos_Read';
   permission: Scalars['Boolean']['output'];
 };
 
-export type StreamersFields_Nicknames_Id_Update = {
-  __typename?: 'StreamersFields_nicknames_id_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamersFields_Nicknames_Nickname = {
-  __typename?: 'StreamersFields_nicknames_nickname';
-  create?: Maybe<StreamersFields_Nicknames_Nickname_Create>;
-  delete?: Maybe<StreamersFields_Nicknames_Nickname_Delete>;
-  read?: Maybe<StreamersFields_Nicknames_Nickname_Read>;
-  update?: Maybe<StreamersFields_Nicknames_Nickname_Update>;
-};
-
-export type StreamersFields_Nicknames_Nickname_Create = {
-  __typename?: 'StreamersFields_nicknames_nickname_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamersFields_Nicknames_Nickname_Delete = {
-  __typename?: 'StreamersFields_nicknames_nickname_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamersFields_Nicknames_Nickname_Read = {
-  __typename?: 'StreamersFields_nicknames_nickname_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type StreamersFields_Nicknames_Nickname_Update = {
-  __typename?: 'StreamersFields_nicknames_nickname_Update';
+export type StreamersFields_Photos_Update = {
+  __typename?: 'StreamersFields_photos_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -10504,6 +14796,12 @@ export type StreamersUpdateDocAccess = {
   __typename?: 'StreamersUpdateDocAccess';
   permission: Scalars['Boolean']['output'];
   where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type TypeCount = {
+  __typename?: 'TypeCount';
+  count: Scalars['Int']['output'];
+  type: Scalars['String']['output'];
 };
 
 export type User = {
@@ -11278,15 +15576,6 @@ export type UsersUpdateDocAccess = {
   where?: Maybe<Scalars['JSONObject']['output']>;
 };
 
-export type YoutubeEmbed = {
-  __typename?: 'YoutubeEmbed';
-  blockName?: Maybe<Scalars['String']['output']>;
-  blockType?: Maybe<Scalars['String']['output']>;
-  caption?: Maybe<Scalars['String']['output']>;
-  id?: Maybe<Scalars['String']['output']>;
-  url?: Maybe<Scalars['String']['output']>;
-};
-
 export type AllMedia = {
   __typename?: 'allMedia';
   docs: Array<Media>;
@@ -11312,6 +15601,11 @@ export type CountEpochs = {
   totalDocs?: Maybe<Scalars['Int']['output']>;
 };
 
+export type CountEventStreamers = {
+  __typename?: 'countEventStreamers';
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
 export type CountEvents = {
   __typename?: 'countEvents';
   totalDocs?: Maybe<Scalars['Int']['output']>;
@@ -11332,6 +15626,36 @@ export type CountPayloadPreferences = {
   totalDocs?: Maybe<Scalars['Int']['output']>;
 };
 
+export type CountPhotoAlbumPhotos = {
+  __typename?: 'countPhotoAlbumPhotos';
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
+export type CountPhotoAlbums = {
+  __typename?: 'countPhotoAlbums';
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
+export type CountPhotoEpochs = {
+  __typename?: 'countPhotoEpochs';
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
+export type CountPhotoSquads = {
+  __typename?: 'countPhotoSquads';
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
+export type CountPhotoStreamers = {
+  __typename?: 'countPhotoStreamers';
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
+export type CountPhotos = {
+  __typename?: 'countPhotos';
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
 export type CountReviews = {
   __typename?: 'countReviews';
   totalDocs?: Maybe<Scalars['Int']['output']>;
@@ -11347,8 +15671,18 @@ export type CountSquads = {
   totalDocs?: Maybe<Scalars['Int']['output']>;
 };
 
+export type CountStreamGridStreamers = {
+  __typename?: 'countStreamGridStreamers';
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
 export type CountStreamGrids = {
   __typename?: 'countStreamGrids';
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
+export type CountStreamerNicknames = {
+  __typename?: 'countStreamerNicknames';
   totalDocs?: Maybe<Scalars['Int']['output']>;
 };
 
@@ -11401,6 +15735,24 @@ export type EpochsDocAccess = {
   fields?: Maybe<EpochsDocAccessFields>;
   read?: Maybe<EpochsReadDocAccess>;
   update?: Maybe<EpochsUpdateDocAccess>;
+};
+
+export type Event_StreamersAccess = {
+  __typename?: 'event_streamersAccess';
+  create?: Maybe<EventStreamersCreateAccess>;
+  delete?: Maybe<EventStreamersDeleteAccess>;
+  fields?: Maybe<EventStreamersFields>;
+  read?: Maybe<EventStreamersReadAccess>;
+  update?: Maybe<EventStreamersUpdateAccess>;
+};
+
+export type Event_StreamersDocAccess = {
+  __typename?: 'event_streamersDocAccess';
+  create?: Maybe<EventStreamersCreateDocAccess>;
+  delete?: Maybe<EventStreamersDeleteDocAccess>;
+  fields?: Maybe<EventStreamersDocAccessFields>;
+  read?: Maybe<EventStreamersReadDocAccess>;
+  update?: Maybe<EventStreamersUpdateDocAccess>;
 };
 
 export type EventsAccess = {
@@ -11457,7 +15809,9 @@ export type MutationEpochInput = {
 export type MutationEpochParticipantInput = {
   createdAt?: InputMaybe<Scalars['String']['input']>;
   epoch?: InputMaybe<Scalars['Int']['input']>;
-  roleInEpoch: EpochParticipant_RoleInEpoch_MutationInput;
+  joinedAt?: InputMaybe<Scalars['String']['input']>;
+  leftAt?: InputMaybe<Scalars['String']['input']>;
+  role: EpochParticipant_Role_MutationInput;
   streamer?: InputMaybe<Scalars['Int']['input']>;
   styleStrategy?: InputMaybe<EpochParticipant_StyleStrategy_MutationInput>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
@@ -11466,7 +15820,9 @@ export type MutationEpochParticipantInput = {
 export type MutationEpochParticipantUpdateInput = {
   createdAt?: InputMaybe<Scalars['String']['input']>;
   epoch?: InputMaybe<Scalars['Int']['input']>;
-  roleInEpoch?: InputMaybe<EpochParticipantUpdate_RoleInEpoch_MutationInput>;
+  joinedAt?: InputMaybe<Scalars['String']['input']>;
+  leftAt?: InputMaybe<Scalars['String']['input']>;
+  role?: InputMaybe<EpochParticipantUpdate_Role_MutationInput>;
   streamer?: InputMaybe<Scalars['Int']['input']>;
   styleStrategy?: InputMaybe<EpochParticipantUpdate_StyleStrategy_MutationInput>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
@@ -11488,29 +15844,39 @@ export type MutationEpochUpdateInput = {
 };
 
 export type MutationEventInput = {
-  contentBlocks?: InputMaybe<Scalars['JSON']['input']>;
-  coverImage?: InputMaybe<Scalars['Int']['input']>;
+  cover?: InputMaybe<Scalars['Int']['input']>;
   createdAt?: InputMaybe<Scalars['String']['input']>;
   date: Scalars['String']['input'];
   description?: InputMaybe<Scalars['String']['input']>;
   epoch?: InputMaybe<Scalars['Int']['input']>;
   grid?: InputMaybe<Scalars['Int']['input']>;
-  streamersPresent?: InputMaybe<Array<InputMaybe<Scalars['Int']['input']>>>;
   title: Scalars['String']['input'];
   type: Event_Type_MutationInput;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
   videoSlug?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type MutationEventStreamerInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  event?: InputMaybe<Scalars['Int']['input']>;
+  streamer?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationEventStreamerUpdateInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  event?: InputMaybe<Scalars['Int']['input']>;
+  streamer?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type MutationEventUpdateInput = {
-  contentBlocks?: InputMaybe<Scalars['JSON']['input']>;
-  coverImage?: InputMaybe<Scalars['Int']['input']>;
+  cover?: InputMaybe<Scalars['Int']['input']>;
   createdAt?: InputMaybe<Scalars['String']['input']>;
   date?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   epoch?: InputMaybe<Scalars['Int']['input']>;
   grid?: InputMaybe<Scalars['Int']['input']>;
-  streamersPresent?: InputMaybe<Array<InputMaybe<Scalars['Int']['input']>>>;
   title?: InputMaybe<Scalars['String']['input']>;
   type?: InputMaybe<EventUpdate_Type_MutationInput>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
@@ -11589,6 +15955,95 @@ export type MutationPayloadPreferenceUpdateInput = {
   value?: InputMaybe<Scalars['JSON']['input']>;
 };
 
+export type MutationPhotoAlbumInput = {
+  cover?: InputMaybe<Scalars['Int']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  title: Scalars['String']['input'];
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationPhotoAlbumPhotoInput = {
+  album?: InputMaybe<Scalars['Int']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  photo?: InputMaybe<Scalars['String']['input']>;
+  position: Scalars['Float']['input'];
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationPhotoAlbumPhotoUpdateInput = {
+  album?: InputMaybe<Scalars['Int']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  photo?: InputMaybe<Scalars['String']['input']>;
+  position?: InputMaybe<Scalars['Float']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationPhotoAlbumUpdateInput = {
+  cover?: InputMaybe<Scalars['Int']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationPhotoEpochInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  epoch?: InputMaybe<Scalars['Int']['input']>;
+  photo?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationPhotoEpochUpdateInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  epoch?: InputMaybe<Scalars['Int']['input']>;
+  photo?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationPhotoInput = {
+  caption?: InputMaybe<Scalars['String']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['String']['input'];
+  image?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationPhotoSquadInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  photo?: InputMaybe<Scalars['String']['input']>;
+  squad?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationPhotoSquadUpdateInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  photo?: InputMaybe<Scalars['String']['input']>;
+  squad?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationPhotoStreamerInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  photo?: InputMaybe<Scalars['String']['input']>;
+  streamer?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationPhotoStreamerUpdateInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  photo?: InputMaybe<Scalars['String']['input']>;
+  streamer?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationPhotoUpdateInput = {
+  caption?: InputMaybe<Scalars['String']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  image?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type MutationReviewInput = {
   attachedTo: Review_AttachedTo_MutationInput;
   author?: InputMaybe<Scalars['String']['input']>;
@@ -11625,9 +16080,9 @@ export type MutationSquadInput = {
 
 export type MutationSquadMemberInput = {
   createdAt?: InputMaybe<Scalars['String']['input']>;
-  joinDate?: InputMaybe<Scalars['String']['input']>;
-  leaveDate?: InputMaybe<Scalars['String']['input']>;
-  role?: InputMaybe<SquadMember_Role_MutationInput>;
+  joinedAt?: InputMaybe<Scalars['String']['input']>;
+  leftAt?: InputMaybe<Scalars['String']['input']>;
+  role: SquadMember_Role_MutationInput;
   squad?: InputMaybe<Scalars['Int']['input']>;
   streamer?: InputMaybe<Scalars['Int']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
@@ -11635,8 +16090,8 @@ export type MutationSquadMemberInput = {
 
 export type MutationSquadMemberUpdateInput = {
   createdAt?: InputMaybe<Scalars['String']['input']>;
-  joinDate?: InputMaybe<Scalars['String']['input']>;
-  leaveDate?: InputMaybe<Scalars['String']['input']>;
+  joinedAt?: InputMaybe<Scalars['String']['input']>;
+  leftAt?: InputMaybe<Scalars['String']['input']>;
   role?: InputMaybe<SquadMemberUpdate_Role_MutationInput>;
   squad?: InputMaybe<Scalars['Int']['input']>;
   streamer?: InputMaybe<Scalars['Int']['input']>;
@@ -11659,10 +16114,27 @@ export type MutationStreamGridInput = {
   dateEnd?: InputMaybe<Scalars['String']['input']>;
   dateStart?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['JSON']['input']>;
-  participants?: InputMaybe<Array<InputMaybe<MutationStreamGrid_ParticipantsInput>>>;
   slug: Scalars['String']['input'];
   title: Scalars['String']['input'];
   type: StreamGrid_Type_MutationInput;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationStreamGridStreamerInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  role: StreamGridStreamer_Role_MutationInput;
+  streamGrid?: InputMaybe<Scalars['Int']['input']>;
+  streamer?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationStreamGridStreamerUpdateInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  role?: InputMaybe<StreamGridStreamerUpdate_Role_MutationInput>;
+  streamGrid?: InputMaybe<Scalars['Int']['input']>;
+  streamer?: InputMaybe<Scalars['Int']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -11672,37 +16144,34 @@ export type MutationStreamGridUpdateInput = {
   dateEnd?: InputMaybe<Scalars['String']['input']>;
   dateStart?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['JSON']['input']>;
-  participants?: InputMaybe<Array<InputMaybe<MutationStreamGridUpdate_ParticipantsInput>>>;
   slug?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
   type?: InputMaybe<StreamGridUpdate_Type_MutationInput>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type MutationStreamGridUpdate_ParticipantsInput = {
-  id?: InputMaybe<Scalars['String']['input']>;
-  note?: InputMaybe<Scalars['String']['input']>;
-  role: StreamGridUpdate_Participants_Role_MutationInput;
-  streamer?: InputMaybe<Scalars['Int']['input']>;
-};
-
-export type MutationStreamGrid_ParticipantsInput = {
-  id?: InputMaybe<Scalars['String']['input']>;
-  note?: InputMaybe<Scalars['String']['input']>;
-  role: StreamGrid_Participants_Role_MutationInput;
-  streamer?: InputMaybe<Scalars['Int']['input']>;
-};
-
 export type MutationStreamerInput = {
   avatar?: InputMaybe<Scalars['Int']['input']>;
   banner?: InputMaybe<Scalars['Int']['input']>;
   biography?: InputMaybe<Scalars['JSON']['input']>;
-  blocks?: InputMaybe<Scalars['JSON']['input']>;
   createdAt?: InputMaybe<Scalars['String']['input']>;
   name: Scalars['String']['input'];
-  nicknames?: InputMaybe<Array<InputMaybe<MutationStreamer_NicknamesInput>>>;
   realName?: InputMaybe<Scalars['String']['input']>;
   slug: Scalars['String']['input'];
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationStreamerNicknameInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  nickname: Scalars['String']['input'];
+  streamer?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationStreamerNicknameUpdateInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  nickname?: InputMaybe<Scalars['String']['input']>;
+  streamer?: InputMaybe<Scalars['Int']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -11710,23 +16179,11 @@ export type MutationStreamerUpdateInput = {
   avatar?: InputMaybe<Scalars['Int']['input']>;
   banner?: InputMaybe<Scalars['Int']['input']>;
   biography?: InputMaybe<Scalars['JSON']['input']>;
-  blocks?: InputMaybe<Scalars['JSON']['input']>;
   createdAt?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
-  nicknames?: InputMaybe<Array<InputMaybe<MutationStreamerUpdate_NicknamesInput>>>;
   realName?: InputMaybe<Scalars['String']['input']>;
   slug?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type MutationStreamerUpdate_NicknamesInput = {
-  id?: InputMaybe<Scalars['String']['input']>;
-  nickname: Scalars['String']['input'];
-};
-
-export type MutationStreamer_NicknamesInput = {
-  id?: InputMaybe<Scalars['String']['input']>;
-  nickname: Scalars['String']['input'];
 };
 
 export type MutationUserInput = {
@@ -11829,6 +16286,114 @@ export type Payload_PreferencesDocAccess = {
   update?: Maybe<PayloadPreferencesUpdateDocAccess>;
 };
 
+export type Photo_Album_PhotosAccess = {
+  __typename?: 'photo_album_photosAccess';
+  create?: Maybe<PhotoAlbumPhotosCreateAccess>;
+  delete?: Maybe<PhotoAlbumPhotosDeleteAccess>;
+  fields?: Maybe<PhotoAlbumPhotosFields>;
+  read?: Maybe<PhotoAlbumPhotosReadAccess>;
+  update?: Maybe<PhotoAlbumPhotosUpdateAccess>;
+};
+
+export type Photo_Album_PhotosDocAccess = {
+  __typename?: 'photo_album_photosDocAccess';
+  create?: Maybe<PhotoAlbumPhotosCreateDocAccess>;
+  delete?: Maybe<PhotoAlbumPhotosDeleteDocAccess>;
+  fields?: Maybe<PhotoAlbumPhotosDocAccessFields>;
+  read?: Maybe<PhotoAlbumPhotosReadDocAccess>;
+  update?: Maybe<PhotoAlbumPhotosUpdateDocAccess>;
+};
+
+export type Photo_AlbumsAccess = {
+  __typename?: 'photo_albumsAccess';
+  create?: Maybe<PhotoAlbumsCreateAccess>;
+  delete?: Maybe<PhotoAlbumsDeleteAccess>;
+  fields?: Maybe<PhotoAlbumsFields>;
+  read?: Maybe<PhotoAlbumsReadAccess>;
+  update?: Maybe<PhotoAlbumsUpdateAccess>;
+};
+
+export type Photo_AlbumsDocAccess = {
+  __typename?: 'photo_albumsDocAccess';
+  create?: Maybe<PhotoAlbumsCreateDocAccess>;
+  delete?: Maybe<PhotoAlbumsDeleteDocAccess>;
+  fields?: Maybe<PhotoAlbumsDocAccessFields>;
+  read?: Maybe<PhotoAlbumsReadDocAccess>;
+  update?: Maybe<PhotoAlbumsUpdateDocAccess>;
+};
+
+export type Photo_EpochsAccess = {
+  __typename?: 'photo_epochsAccess';
+  create?: Maybe<PhotoEpochsCreateAccess>;
+  delete?: Maybe<PhotoEpochsDeleteAccess>;
+  fields?: Maybe<PhotoEpochsFields>;
+  read?: Maybe<PhotoEpochsReadAccess>;
+  update?: Maybe<PhotoEpochsUpdateAccess>;
+};
+
+export type Photo_EpochsDocAccess = {
+  __typename?: 'photo_epochsDocAccess';
+  create?: Maybe<PhotoEpochsCreateDocAccess>;
+  delete?: Maybe<PhotoEpochsDeleteDocAccess>;
+  fields?: Maybe<PhotoEpochsDocAccessFields>;
+  read?: Maybe<PhotoEpochsReadDocAccess>;
+  update?: Maybe<PhotoEpochsUpdateDocAccess>;
+};
+
+export type Photo_SquadsAccess = {
+  __typename?: 'photo_squadsAccess';
+  create?: Maybe<PhotoSquadsCreateAccess>;
+  delete?: Maybe<PhotoSquadsDeleteAccess>;
+  fields?: Maybe<PhotoSquadsFields>;
+  read?: Maybe<PhotoSquadsReadAccess>;
+  update?: Maybe<PhotoSquadsUpdateAccess>;
+};
+
+export type Photo_SquadsDocAccess = {
+  __typename?: 'photo_squadsDocAccess';
+  create?: Maybe<PhotoSquadsCreateDocAccess>;
+  delete?: Maybe<PhotoSquadsDeleteDocAccess>;
+  fields?: Maybe<PhotoSquadsDocAccessFields>;
+  read?: Maybe<PhotoSquadsReadDocAccess>;
+  update?: Maybe<PhotoSquadsUpdateDocAccess>;
+};
+
+export type Photo_StreamersAccess = {
+  __typename?: 'photo_streamersAccess';
+  create?: Maybe<PhotoStreamersCreateAccess>;
+  delete?: Maybe<PhotoStreamersDeleteAccess>;
+  fields?: Maybe<PhotoStreamersFields>;
+  read?: Maybe<PhotoStreamersReadAccess>;
+  update?: Maybe<PhotoStreamersUpdateAccess>;
+};
+
+export type Photo_StreamersDocAccess = {
+  __typename?: 'photo_streamersDocAccess';
+  create?: Maybe<PhotoStreamersCreateDocAccess>;
+  delete?: Maybe<PhotoStreamersDeleteDocAccess>;
+  fields?: Maybe<PhotoStreamersDocAccessFields>;
+  read?: Maybe<PhotoStreamersReadDocAccess>;
+  update?: Maybe<PhotoStreamersUpdateDocAccess>;
+};
+
+export type PhotosAccess = {
+  __typename?: 'photosAccess';
+  create?: Maybe<PhotosCreateAccess>;
+  delete?: Maybe<PhotosDeleteAccess>;
+  fields?: Maybe<PhotosFields>;
+  read?: Maybe<PhotosReadAccess>;
+  update?: Maybe<PhotosUpdateAccess>;
+};
+
+export type PhotosDocAccess = {
+  __typename?: 'photosDocAccess';
+  create?: Maybe<PhotosCreateDocAccess>;
+  delete?: Maybe<PhotosDeleteDocAccess>;
+  fields?: Maybe<PhotosDocAccessFields>;
+  read?: Maybe<PhotosReadDocAccess>;
+  update?: Maybe<PhotosUpdateDocAccess>;
+};
+
 export type ReviewsAccess = {
   __typename?: 'reviewsAccess';
   create?: Maybe<ReviewsCreateAccess>;
@@ -11883,6 +16448,24 @@ export type SquadsDocAccess = {
   update?: Maybe<SquadsUpdateDocAccess>;
 };
 
+export type Stream_Grid_StreamersAccess = {
+  __typename?: 'stream_grid_streamersAccess';
+  create?: Maybe<StreamGridStreamersCreateAccess>;
+  delete?: Maybe<StreamGridStreamersDeleteAccess>;
+  fields?: Maybe<StreamGridStreamersFields>;
+  read?: Maybe<StreamGridStreamersReadAccess>;
+  update?: Maybe<StreamGridStreamersUpdateAccess>;
+};
+
+export type Stream_Grid_StreamersDocAccess = {
+  __typename?: 'stream_grid_streamersDocAccess';
+  create?: Maybe<StreamGridStreamersCreateDocAccess>;
+  delete?: Maybe<StreamGridStreamersDeleteDocAccess>;
+  fields?: Maybe<StreamGridStreamersDocAccessFields>;
+  read?: Maybe<StreamGridStreamersReadDocAccess>;
+  update?: Maybe<StreamGridStreamersUpdateDocAccess>;
+};
+
 export type Stream_GridsAccess = {
   __typename?: 'stream_gridsAccess';
   create?: Maybe<StreamGridsCreateAccess>;
@@ -11899,6 +16482,24 @@ export type Stream_GridsDocAccess = {
   fields?: Maybe<StreamGridsDocAccessFields>;
   read?: Maybe<StreamGridsReadDocAccess>;
   update?: Maybe<StreamGridsUpdateDocAccess>;
+};
+
+export type Streamer_NicknamesAccess = {
+  __typename?: 'streamer_nicknamesAccess';
+  create?: Maybe<StreamerNicknamesCreateAccess>;
+  delete?: Maybe<StreamerNicknamesDeleteAccess>;
+  fields?: Maybe<StreamerNicknamesFields>;
+  read?: Maybe<StreamerNicknamesReadAccess>;
+  update?: Maybe<StreamerNicknamesUpdateAccess>;
+};
+
+export type Streamer_NicknamesDocAccess = {
+  __typename?: 'streamer_nicknamesDocAccess';
+  create?: Maybe<StreamerNicknamesCreateDocAccess>;
+  delete?: Maybe<StreamerNicknamesDeleteDocAccess>;
+  fields?: Maybe<StreamerNicknamesDocAccessFields>;
+  read?: Maybe<StreamerNicknamesReadDocAccess>;
+  update?: Maybe<StreamerNicknamesUpdateDocAccess>;
 };
 
 export type StreamersAccess = {
@@ -11980,85 +16581,110 @@ export type GetEpochParticipantsQueryVariables = Exact<{
 }>;
 
 
-export type GetEpochParticipantsQuery = { __typename?: 'Query', EpochParticipants?: { __typename?: 'EpochParticipants', docs: Array<{ __typename?: 'EpochParticipant', id: number, roleInEpoch: EpochParticipant_RoleInEpoch, epoch?: { __typename?: 'Epoch', id: number, title: string, dateStart: any, dateEnd?: any | null, squad?: { __typename?: 'Squad', id: number, name: string, slug: string } | null } | null }> } | null };
+export type GetEpochParticipantsQuery = { __typename?: 'Query', EpochParticipants?: { __typename?: 'EpochParticipants', docs: Array<{ __typename?: 'EpochParticipant', id: number, role: EpochParticipant_Role, joinedAt?: any | null, leftAt?: any | null, epoch?: { __typename?: 'Epoch', id: number, title: string, dateStart: any, dateEnd?: any | null, squad?: { __typename?: 'Squad', id: number, name: string, slug: string } | null } | null }> } | null };
+
+export type GetEventsPageQueryVariables = Exact<{
+  limit?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type GetEventsPageQuery = { __typename?: 'Query', Events?: { __typename?: 'Events', totalDocs: number, docs: Array<{ __typename?: 'Event', id: number, title: string, date: any, type: Event_Type, description?: string | null, videoSlug?: string | null, cover?: { __typename?: 'Media', url?: string | null, alt: string } | null, epoch?: { __typename?: 'Epoch', id: number, title: string } | null, grid?: { __typename?: 'StreamGrid', id: number, title: string, type: StreamGrid_Type } | null }> } | null };
+
+export type GetEventByIdQueryVariables = Exact<{
+  id: Scalars['Int']['input'];
+}>;
+
+
+export type GetEventByIdQuery = { __typename?: 'Query', Event?: { __typename?: 'Event', id: number, title: string, date: any, type: Event_Type, description?: string | null, videoSlug?: string | null, cover?: { __typename?: 'Media', url?: string | null, alt: string } | null, epoch?: { __typename?: 'Epoch', id: number, title: string } | null, grid?: { __typename?: 'StreamGrid', id: number, title: string, type: StreamGrid_Type } | null } | null };
+
+export type GetEventParticipantsQueryVariables = Exact<{
+  eventId?: InputMaybe<Scalars['JSON']['input']>;
+}>;
+
+
+export type GetEventParticipantsQuery = { __typename?: 'Query', EventStreamers?: { __typename?: 'EventStreamers', docs: Array<{ __typename?: 'EventStreamer', id: number, streamer?: { __typename?: 'Streamer', id: number, name: string, slug: string } | null }> } | null };
 
 export type GetEventsQueryVariables = Exact<{
   streamerId?: InputMaybe<Scalars['JSON']['input']>;
 }>;
 
 
-export type GetEventsQuery = { __typename?: 'Query', Events?: { __typename?: 'Events', docs: Array<{ __typename?: 'Event', id: number, title: string, date: any, type: Event_Type, epoch?: { __typename?: 'Epoch', id: number, title: string } | null, grid?: { __typename?: 'StreamGrid', id: number, title: string, type: StreamGrid_Type, cover?: { __typename?: 'Media', url?: string | null } | null } | null, contentBlocks?: Array<
-        | { __typename?: 'EventQuote', id?: string | null, blockType?: string | null, text: string, author?: string | null }
-        | { __typename?: 'EventReport', id?: string | null, blockType?: string | null, title?: string | null, htmlReport?: any | null }
-        | { __typename?: 'EventSMC', id?: string | null, blockType?: string | null, videoSlug: string, videoId?: string | null, videoTitle?: string | null, caption?: string | null }
-        | { __typename?: 'EventYoutube', id?: string | null, blockType?: string | null, url: string, caption?: string | null }
-      > | null }> } | null };
+export type GetEventsQuery = { __typename?: 'Query', EventStreamers?: { __typename?: 'EventStreamers', docs: Array<{ __typename?: 'EventStreamer', id: number, event?: { __typename?: 'Event', id: number, title: string, date: any, type: Event_Type, description?: string | null, videoSlug?: string | null, cover?: { __typename?: 'Media', url?: string | null, alt: string } | null, epoch?: { __typename?: 'Epoch', id: number, title: string } | null, grid?: { __typename?: 'StreamGrid', id: number, title: string, type: StreamGrid_Type, cover?: { __typename?: 'Media', url?: string | null } | null } | null } | null }> } | null };
 
 export type GetSquadMembersQueryVariables = Exact<{
   streamerId?: InputMaybe<Scalars['JSON']['input']>;
 }>;
 
 
-export type GetSquadMembersQuery = { __typename?: 'Query', SquadMembers?: { __typename?: 'SquadMembers', docs: Array<{ __typename?: 'SquadMember', id: number, role?: SquadMember_Role | null, joinDate?: any | null, leaveDate?: any | null, streamer?: { __typename?: 'Streamer', id: number, name: string, slug: string, avatar?: { __typename?: 'Media', url?: string | null } | null } | null, squad?: { __typename?: 'Squad', id: number, name: string, slug: string, logo?: { __typename?: 'Media', url?: string | null } | null } | null }> } | null };
+export type GetSquadMembersQuery = { __typename?: 'Query', SquadMembers?: { __typename?: 'SquadMembers', docs: Array<{ __typename?: 'SquadMember', id: number, role: SquadMember_Role, joinedAt?: any | null, leftAt?: any | null, streamer?: { __typename?: 'Streamer', id: number, name: string, slug: string, avatar?: { __typename?: 'Media', url?: string | null } | null } | null, squad?: { __typename?: 'Squad', id: number, name: string, slug: string, logo?: { __typename?: 'Media', url?: string | null } | null } | null }> } | null };
 
 export type GetSquadsPageQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetSquadsPageQuery = { __typename?: 'Query', Squads?: { __typename?: 'Squads', totalDocs: number, docs: Array<{ __typename?: 'Squad', id: number, name: string, slug: string, logo?: { __typename?: 'Media', url?: string | null, alt: string } | null, banner?: { __typename?: 'Media', url?: string | null, alt: string } | null, totalMembers?: { __typename?: 'Squad_Members', docs: Array<{ __typename?: 'SquadMember', id: number }> } | null, currentMembers?: { __typename?: 'Squad_Members', docs: Array<{ __typename?: 'SquadMember', id: number, role?: SquadMember_Role | null, streamer?: { __typename?: 'Streamer', id: number, name: string, avatar?: { __typename?: 'Media', url?: string | null, alt: string } | null } | null }> } | null, epochs?: { __typename?: 'Squad_Epochs', docs: Array<{ __typename?: 'Epoch', id: number, dateStart: any, dateEnd?: any | null }> } | null }> } | null, totalEpochs?: { __typename?: 'Epochs', totalDocs: number } | null, totalStreamers?: { __typename?: 'Streamers', totalDocs: number } | null };
+export type GetSquadsPageQuery = { __typename?: 'Query', Squads?: { __typename?: 'Squads', totalDocs: number, docs: Array<{ __typename?: 'Squad', id: number, name: string, slug: string, logo?: { __typename?: 'Media', url?: string | null, alt: string } | null, banner?: { __typename?: 'Media', url?: string | null, alt: string } | null, totalMembers?: { __typename?: 'Squad_Members', docs: Array<{ __typename?: 'SquadMember', id: number }> } | null, currentMembers?: { __typename?: 'Squad_Members', docs: Array<{ __typename?: 'SquadMember', id: number, role: SquadMember_Role, streamer?: { __typename?: 'Streamer', id: number, name: string, avatar?: { __typename?: 'Media', url?: string | null, alt: string } | null } | null }> } | null, epochs?: { __typename?: 'Squad_Epochs', docs: Array<{ __typename?: 'Epoch', id: number, dateStart: any, dateEnd?: any | null }> } | null }> } | null, totalEpochs?: { __typename?: 'Epochs', totalDocs: number } | null, totalStreamers?: { __typename?: 'Streamers', totalDocs: number } | null };
+
+export type GetSquadEventStatsQueryVariables = Exact<{
+  epochIds: Array<Scalars['Int']['input']> | Scalars['Int']['input'];
+}>;
+
+
+export type GetSquadEventStatsQuery = { __typename?: 'Query', getSquadEventStats: { __typename?: 'SquadEventStats', totalEvents: number, eventsByMonth: Array<{ __typename?: 'MonthCount', month: string, count: number }>, eventsByType: Array<{ __typename?: 'TypeCount', type: string, count: number }> } };
 
 export type GetSquadEventsQueryVariables = Exact<{
   epochIds?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>> | InputMaybe<Scalars['JSON']['input']>>;
 }>;
 
 
-export type GetSquadEventsQuery = { __typename?: 'Query', Events?: { __typename?: 'Events', docs: Array<{ __typename?: 'Event', id: number, title: string, date: any, type: Event_Type, description?: string | null, coverImage?: { __typename?: 'Media', url?: string | null, alt: string } | null, streamersPresent?: Array<{ __typename?: 'Streamer', id: number, name: string, slug: string, avatar?: { __typename?: 'Media', url?: string | null, alt: string } | null }> | null }> } | null };
+export type GetSquadEventsQuery = { __typename?: 'Query', Events?: { __typename?: 'Events', docs: Array<{ __typename?: 'Event', id: number, title: string, date: any, type: Event_Type, description?: string | null, cover?: { __typename?: 'Media', url?: string | null, alt: string } | null, streamers?: { __typename?: 'Event_Streamers', docs: Array<{ __typename?: 'EventStreamer', streamer?: { __typename?: 'Streamer', id: number, name: string, slug: string, avatar?: { __typename?: 'Media', url?: string | null, alt: string } | null } | null }> } | null }> } | null };
 
 export type GetSquadPageQueryVariables = Exact<{
   slug?: InputMaybe<Scalars['String']['input']>;
 }>;
 
 
-export type GetSquadPageQuery = { __typename?: 'Query', Squads?: { __typename?: 'Squads', docs: Array<{ __typename?: 'Squad', id: number, name: string, slug: string, history?: any | null, logo?: { __typename?: 'Media', url?: string | null, alt: string } | null, banner?: { __typename?: 'Media', url?: string | null, alt: string } | null, currentMembers?: { __typename?: 'Squad_Members', docs: Array<{ __typename?: 'SquadMember', id: number, role?: SquadMember_Role | null, joinDate?: any | null, streamer?: { __typename?: 'Streamer', id: number, name: string, slug: string, avatar?: { __typename?: 'Media', url?: string | null, alt: string } | null } | null }> } | null, pastMembers?: { __typename?: 'Squad_Members', docs: Array<{ __typename?: 'SquadMember', id: number, role?: SquadMember_Role | null, joinDate?: any | null, leaveDate?: any | null, streamer?: { __typename?: 'Streamer', id: number, name: string, slug: string, avatar?: { __typename?: 'Media', url?: string | null, alt: string } | null } | null }> } | null, epochs?: { __typename?: 'Squad_Epochs', docs: Array<{ __typename?: 'Epoch', id: number, title: string, slug: string, summary?: string | null, dateStart: any, dateEnd?: any | null, isFeatured?: boolean | null, coverImage?: { __typename?: 'Media', url?: string | null, alt: string } | null, events?: { __typename?: 'Epoch_Events', docs: Array<{ __typename?: 'Event', id: number }> } | null, participants?: { __typename?: 'Epoch_Participants', docs: Array<{ __typename?: 'EpochParticipant', id: number }> } | null }> } | null }> } | null };
+export type GetSquadPageQuery = { __typename?: 'Query', Squads?: { __typename?: 'Squads', docs: Array<{ __typename?: 'Squad', id: number, name: string, slug: string, history?: any | null, logo?: { __typename?: 'Media', url?: string | null, alt: string } | null, banner?: { __typename?: 'Media', url?: string | null, alt: string } | null, currentMembers?: { __typename?: 'Squad_Members', docs: Array<{ __typename?: 'SquadMember', id: number, role: SquadMember_Role, joinedAt?: any | null, streamer?: { __typename?: 'Streamer', id: number, name: string, slug: string, avatar?: { __typename?: 'Media', url?: string | null, alt: string } | null } | null }> } | null, pastMembers?: { __typename?: 'Squad_Members', docs: Array<{ __typename?: 'SquadMember', id: number, role: SquadMember_Role, joinedAt?: any | null, leftAt?: any | null, streamer?: { __typename?: 'Streamer', id: number, name: string, slug: string, avatar?: { __typename?: 'Media', url?: string | null, alt: string } | null } | null }> } | null, epochs?: { __typename?: 'Squad_Epochs', docs: Array<{ __typename?: 'Epoch', id: number, title: string, slug: string, summary?: string | null, dateStart: any, dateEnd?: any | null, isFeatured?: boolean | null, coverImage?: { __typename?: 'Media', url?: string | null, alt: string } | null, events?: { __typename?: 'Epoch_Events', docs: Array<{ __typename?: 'Event', id: number }> } | null, participants?: { __typename?: 'Epoch_Participants', docs: Array<{ __typename?: 'EpochParticipant', id: number }> } | null }> } | null }> } | null };
 
 export type GetStreamerGridsQueryVariables = Exact<{
   streamerId?: InputMaybe<Scalars['JSON']['input']>;
 }>;
 
 
-export type GetStreamerGridsQuery = { __typename?: 'Query', StreamGrids?: { __typename?: 'StreamGrids', docs: Array<{ __typename?: 'StreamGrid', id: number, title: string, type: StreamGrid_Type, cover?: { __typename?: 'Media', url?: string | null, alt: string } | null, events?: { __typename?: 'StreamGrid_Events', docs: Array<{ __typename?: 'Event', id: number, title: string, date: any, type: Event_Type, description?: string | null, contentBlocks?: Array<
-            | { __typename?: 'EventQuote', id?: string | null, blockType?: string | null, text: string, author?: string | null }
-            | { __typename?: 'EventReport', id?: string | null, blockType?: string | null, title?: string | null, htmlReport?: any | null }
-            | { __typename?: 'EventSMC', id?: string | null, blockType?: string | null, videoSlug: string, videoId?: string | null, videoTitle?: string | null, caption?: string | null }
-            | { __typename?: 'EventYoutube', id?: string | null, blockType?: string | null, url: string, caption?: string | null }
-          > | null }> } | null }> } | null };
+export type GetStreamerGridsQuery = { __typename?: 'Query', grids?: { __typename?: 'StreamGridStreamers', docs: Array<{ __typename?: 'StreamGridStreamer', id: number, streamGrid?: { __typename?: 'StreamGrid', id: number, title: string, type: StreamGrid_Type, cover?: { __typename?: 'Media', url?: string | null, alt: string } | null, events?: { __typename?: 'StreamGrid_Events', docs: Array<{ __typename?: 'Event', id: number, title: string, date: any, type: Event_Type, description?: string | null, videoSlug?: string | null, cover?: { __typename?: 'Media', url?: string | null, alt: string } | null }> } | null } | null }> } | null, eventLinks?: { __typename?: 'EventStreamers', docs: Array<{ __typename?: 'EventStreamer', event?: { __typename?: 'Event', id: number } | null }> } | null };
 
 export type GetStreamerPageQueryVariables = Exact<{
   slug: Scalars['String']['input'];
 }>;
 
 
-export type GetStreamerPageQuery = { __typename?: 'Query', Streamers?: { __typename?: 'Streamers', docs: Array<{ __typename?: 'Streamer', id: number, name: string, realName?: string | null, slug: string, nicknames?: Array<{ __typename?: 'Streamer_Nicknames', id?: string | null, nickname?: string | null }> | null, avatar?: { __typename?: 'Media', url?: string | null } | null, banner?: { __typename?: 'Media', url?: string | null } | null, blocks?: Array<
-        | { __typename?: 'Hero', id?: string | null, blockType?: string | null, title?: string | null, subtitle?: string | null }
-        | { __typename?: 'Quote', id?: string | null, blockType?: string | null, text?: string | null, author?: string | null }
-        | { __typename?: 'YoutubeEmbed', id?: string | null, blockType?: string | null, url?: string | null, caption?: string | null }
-      > | null, squads?: { __typename?: 'Streamer_Squads', docs: Array<{ __typename?: 'SquadMember', id: number, role?: SquadMember_Role | null, joinDate?: any | null, leaveDate?: any | null, squad?: { __typename?: 'Squad', id: number, name: string, slug: string, logo?: { __typename?: 'Media', url?: string | null } | null } | null }> } | null, epochs?: { __typename?: 'Streamer_Epochs', docs: Array<{ __typename?: 'EpochParticipant', id: number, roleInEpoch: EpochParticipant_RoleInEpoch, epoch?: { __typename?: 'Epoch', id: number, title: string, dateStart: any, dateEnd?: any | null, squad?: { __typename?: 'Squad', id: number, name: string, slug: string } | null } | null }> } | null }> } | null };
+export type GetStreamerPageQuery = { __typename?: 'Query', Streamers?: { __typename?: 'Streamers', docs: Array<{ __typename?: 'Streamer', id: number, name: string, realName?: string | null, slug: string, nicknames?: { __typename?: 'Streamer_Nicknames', docs: Array<{ __typename?: 'StreamerNickname', id: number, nickname: string }> } | null, avatar?: { __typename?: 'Media', url?: string | null, alt: string } | null, banner?: { __typename?: 'Media', url?: string | null, alt: string } | null, squads?: { __typename?: 'Streamer_Squads', docs: Array<{ __typename?: 'SquadMember', id: number, role: SquadMember_Role, joinedAt?: any | null, leftAt?: any | null, squad?: { __typename?: 'Squad', id: number, name: string, slug: string, logo?: { __typename?: 'Media', url?: string | null, alt: string } | null } | null }> } | null, epochs?: { __typename?: 'Streamer_Epochs', docs: Array<{ __typename?: 'EpochParticipant', id: number, role: EpochParticipant_Role, joinedAt?: any | null, leftAt?: any | null, epoch?: { __typename?: 'Epoch', id: number, title: string, dateStart: any, dateEnd?: any | null, squad?: { __typename?: 'Squad', id: number, name: string, slug: string } | null } | null }> } | null }> } | null };
 
-export type GetStreamerStatsQueryVariables = Exact<{
-  streamerIdJson?: InputMaybe<Scalars['JSON']['input']>;
-  streamerId: Scalars['Int']['input'];
-  recentLimit?: InputMaybe<Scalars['Int']['input']>;
+export type GetStreamerPhotosQueryVariables = Exact<{
+  streamerId?: InputMaybe<Scalars['JSON']['input']>;
 }>;
 
 
-export type GetStreamerStatsQuery = { __typename?: 'Query', allEvents?: { __typename?: 'Events', totalDocs: number } | null, soloEvents?: { __typename?: 'Events', totalDocs: number } | null, recentEvents?: { __typename?: 'Events', docs: Array<{ __typename?: 'Event', id: number, title: string, date: any }> } | null, gridCounts: { __typename?: 'GridCounts', marathon: number, tournament: number, series: number, collab: number, festival: number } };
+export type GetStreamerPhotosQuery = { __typename?: 'Query', photoLinks?: { __typename?: 'PhotoStreamers', totalDocs: number, docs: Array<{ __typename?: 'PhotoStreamer', id: number, photo?: { __typename?: 'Photo', id: string, caption?: string | null, image?: { __typename?: 'Media', url?: string | null, alt: string } | null } | null }> } | null, albums?: { __typename?: 'PhotoAlbums', docs: Array<{ __typename?: 'PhotoAlbum', id: number, title: string, description?: string | null, cover?: { __typename?: 'Media', url?: string | null, alt: string } | null, photos?: { __typename?: 'PhotoAlbum_Photos', totalDocs?: number | null, docs: Array<{ __typename?: 'PhotoAlbumPhoto', id: number, position: number, photo?: { __typename?: 'Photo', id: string, caption?: string | null, image?: { __typename?: 'Media', url?: string | null, alt: string } | null } | null }> } | null }> } | null };
+
+export type GetStreamerStatsQueryVariables = Exact<{
+  streamerId?: InputMaybe<Scalars['JSON']['input']>;
+  streamerIdInt: Scalars['Int']['input'];
+}>;
 
 
-export const GetEpochParticipantsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetEpochParticipants"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"JSON"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"EpochParticipants"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"streamer"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"50"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"roleInEpoch"}},{"kind":"Field","name":{"kind":"Name","value":"epoch"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"dateStart"}},{"kind":"Field","name":{"kind":"Name","value":"dateEnd"}},{"kind":"Field","name":{"kind":"Name","value":"squad"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetEpochParticipantsQuery, GetEpochParticipantsQueryVariables>;
-export const GetEventsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetEvents"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"JSON"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Events"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"streamersPresent"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"-date","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"20"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"date"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"epoch"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}}]}},{"kind":"Field","name":{"kind":"Name","value":"grid"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"contentBlocks"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"EventYoutube"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"blockType"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"caption"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"EventQuote"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"blockType"}},{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"author"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"EventReport"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"blockType"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"htmlReport"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"EventSMC"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"blockType"}},{"kind":"Field","name":{"kind":"Name","value":"videoSlug"}},{"kind":"Field","name":{"kind":"Name","value":"videoId"}},{"kind":"Field","name":{"kind":"Name","value":"videoTitle"}},{"kind":"Field","name":{"kind":"Name","value":"caption"}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetEventsQuery, GetEventsQueryVariables>;
-export const GetSquadMembersDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetSquadMembers"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"JSON"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"SquadMembers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"streamer"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"-joinDate","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"20"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"joinDate"}},{"kind":"Field","name":{"kind":"Name","value":"leaveDate"}},{"kind":"Field","name":{"kind":"Name","value":"streamer"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"avatar"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"squad"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"logo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetSquadMembersQuery, GetSquadMembersQueryVariables>;
-export const GetSquadsPageDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetSquadsPage"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Squads"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"name","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"100"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalDocs"}},{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"logo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","alias":{"kind":"Name","value":"totalMembers"},"name":{"kind":"Name","value":"members"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}},{"kind":"Field","alias":{"kind":"Name","value":"currentMembers"},"name":{"kind":"Name","value":"members"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"leaveDate"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"exists"},"value":{"kind":"BooleanValue","value":false}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"streamer"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"avatar"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"epochs"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"dateStart","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"dateStart"}},{"kind":"Field","name":{"kind":"Name","value":"dateEnd"}}]}}]}}]}}]}},{"kind":"Field","alias":{"kind":"Name","value":"totalEpochs"},"name":{"kind":"Name","value":"Epochs"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"1"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalDocs"}}]}},{"kind":"Field","alias":{"kind":"Name","value":"totalStreamers"},"name":{"kind":"Name","value":"Streamers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"1"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalDocs"}}]}}]}}]} as unknown as DocumentNode<GetSquadsPageQuery, GetSquadsPageQueryVariables>;
-export const GetSquadEventsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetSquadEvents"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"epochIds"}},"type":{"kind":"ListType","type":{"kind":"NamedType","name":{"kind":"Name","value":"JSON"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Events"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"epoch"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"in"},"value":{"kind":"Variable","name":{"kind":"Name","value":"epochIds"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"-date","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"200"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"date"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"coverImage"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"streamersPresent"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"avatar"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetSquadEventsQuery, GetSquadEventsQueryVariables>;
-export const GetSquadPageDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetSquadPage"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"slug"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Squads"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"slug"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"slug"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"1"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"logo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"history"}},{"kind":"Field","alias":{"kind":"Name","value":"currentMembers"},"name":{"kind":"Name","value":"members"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"leaveDate"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"exists"},"value":{"kind":"BooleanValue","value":false}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"joinDate"}},{"kind":"Field","name":{"kind":"Name","value":"streamer"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"avatar"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}}]}}]}}]}},{"kind":"Field","alias":{"kind":"Name","value":"pastMembers"},"name":{"kind":"Name","value":"members"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"leaveDate"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"exists"},"value":{"kind":"BooleanValue","value":true}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"joinDate"}},{"kind":"Field","name":{"kind":"Name","value":"leaveDate"}},{"kind":"Field","name":{"kind":"Name","value":"streamer"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"avatar"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"epochs"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"-dateStart","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"summary"}},{"kind":"Field","name":{"kind":"Name","value":"dateStart"}},{"kind":"Field","name":{"kind":"Name","value":"dateEnd"}},{"kind":"Field","name":{"kind":"Name","value":"isFeatured"}},{"kind":"Field","name":{"kind":"Name","value":"coverImage"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"events"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"participants"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetSquadPageQuery, GetSquadPageQueryVariables>;
-export const GetStreamerGridsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetStreamerGrids"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"JSON"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"StreamGrids"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"participants__streamer"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"events"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"streamersPresent"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"-date","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"date"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"contentBlocks"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"EventYoutube"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"blockType"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"caption"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"EventQuote"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"blockType"}},{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"author"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"EventReport"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"blockType"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"htmlReport"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"EventSMC"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"blockType"}},{"kind":"Field","name":{"kind":"Name","value":"videoSlug"}},{"kind":"Field","name":{"kind":"Name","value":"videoId"}},{"kind":"Field","name":{"kind":"Name","value":"videoTitle"}},{"kind":"Field","name":{"kind":"Name","value":"caption"}}]}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetStreamerGridsQuery, GetStreamerGridsQueryVariables>;
-export const GetStreamerPageDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetStreamerPage"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"slug"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Streamers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"slug"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"slug"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"1"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"realName"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"nicknames"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"nickname"}}]}},{"kind":"Field","name":{"kind":"Name","value":"avatar"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}},{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}},{"kind":"Field","name":{"kind":"Name","value":"blocks"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Hero"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"blockType"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"subtitle"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"YoutubeEmbed"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"blockType"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"caption"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Quote"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"blockType"}},{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"author"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"squads"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"joinDate"}},{"kind":"Field","name":{"kind":"Name","value":"leaveDate"}},{"kind":"Field","name":{"kind":"Name","value":"squad"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"logo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"epochs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"roleInEpoch"}},{"kind":"Field","name":{"kind":"Name","value":"epoch"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"dateStart"}},{"kind":"Field","name":{"kind":"Name","value":"dateEnd"}},{"kind":"Field","name":{"kind":"Name","value":"squad"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}}]}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetStreamerPageQuery, GetStreamerPageQueryVariables>;
-export const GetStreamerStatsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetStreamerStats"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"streamerIdJson"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"JSON"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"recentLimit"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","alias":{"kind":"Name","value":"allEvents"},"name":{"kind":"Name","value":"Events"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"streamersPresent"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerIdJson"}}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalDocs"}}]}},{"kind":"Field","alias":{"kind":"Name","value":"soloEvents"},"name":{"kind":"Name","value":"Events"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"streamersPresent"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerIdJson"}}}]}},{"kind":"ObjectField","name":{"kind":"Name","value":"grid"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"exists"},"value":{"kind":"BooleanValue","value":false}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalDocs"}}]}},{"kind":"Field","alias":{"kind":"Name","value":"recentEvents"},"name":{"kind":"Name","value":"Events"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"streamersPresent"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerIdJson"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"-date","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"Variable","name":{"kind":"Name","value":"recentLimit"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"date"}}]}}]}},{"kind":"Field","alias":{"kind":"Name","value":"gridCounts"},"name":{"kind":"Name","value":"GridCounts"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"streamerId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"marathon"}},{"kind":"Field","name":{"kind":"Name","value":"tournament"}},{"kind":"Field","name":{"kind":"Name","value":"series"}},{"kind":"Field","name":{"kind":"Name","value":"collab"}},{"kind":"Field","name":{"kind":"Name","value":"festival"}}]}}]}}]} as unknown as DocumentNode<GetStreamerStatsQuery, GetStreamerStatsQueryVariables>;
+export type GetStreamerStatsQuery = { __typename?: 'Query', eventLinks?: { __typename?: 'EventStreamers', totalDocs: number, docs: Array<{ __typename?: 'EventStreamer', id: number, event?: { __typename?: 'Event', id: number, title: string, date: any, type: Event_Type, description?: string | null, videoSlug?: string | null, cover?: { __typename?: 'Media', url?: string | null, alt: string } | null, grid?: { __typename?: 'StreamGrid', id: number } | null } | null }> } | null, gridCounts: { __typename?: 'GridCounts', marathon: number, tournament: number, series: number, collab: number, festival: number } };
+
+
+export const GetEpochParticipantsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetEpochParticipants"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"JSON"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"EpochParticipants"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"streamer"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"50"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"joinedAt"}},{"kind":"Field","name":{"kind":"Name","value":"leftAt"}},{"kind":"Field","name":{"kind":"Name","value":"epoch"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"dateStart"}},{"kind":"Field","name":{"kind":"Name","value":"dateEnd"}},{"kind":"Field","name":{"kind":"Name","value":"squad"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetEpochParticipantsQuery, GetEpochParticipantsQueryVariables>;
+export const GetEventsPageDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetEventsPage"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"limit"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Events"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"-date","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"Variable","name":{"kind":"Name","value":"limit"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalDocs"}},{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"date"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"videoSlug"}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"epoch"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}}]}},{"kind":"Field","name":{"kind":"Name","value":"grid"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"type"}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetEventsPageQuery, GetEventsPageQueryVariables>;
+export const GetEventByIdDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetEventById"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Event"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"date"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"videoSlug"}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"epoch"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}}]}},{"kind":"Field","name":{"kind":"Name","value":"grid"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"type"}}]}}]}}]}}]} as unknown as DocumentNode<GetEventByIdQuery, GetEventByIdQueryVariables>;
+export const GetEventParticipantsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetEventParticipants"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"eventId"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"JSON"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"EventStreamers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"event"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"eventId"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"100"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"streamer"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetEventParticipantsQuery, GetEventParticipantsQueryVariables>;
+export const GetEventsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetEvents"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"JSON"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"EventStreamers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"streamer"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"200"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"event"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"date"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"videoSlug"}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"epoch"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}}]}},{"kind":"Field","name":{"kind":"Name","value":"grid"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetEventsQuery, GetEventsQueryVariables>;
+export const GetSquadMembersDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetSquadMembers"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"JSON"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"SquadMembers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"streamer"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"-joinedAt","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"20"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"joinedAt"}},{"kind":"Field","name":{"kind":"Name","value":"leftAt"}},{"kind":"Field","name":{"kind":"Name","value":"streamer"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"avatar"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"squad"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"logo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetSquadMembersQuery, GetSquadMembersQueryVariables>;
+export const GetSquadsPageDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetSquadsPage"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Squads"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"name","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"100"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalDocs"}},{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"logo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","alias":{"kind":"Name","value":"totalMembers"},"name":{"kind":"Name","value":"members"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}},{"kind":"Field","alias":{"kind":"Name","value":"currentMembers"},"name":{"kind":"Name","value":"members"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"leftAt"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"exists"},"value":{"kind":"BooleanValue","value":false}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"streamer"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"avatar"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"epochs"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"dateStart","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"dateStart"}},{"kind":"Field","name":{"kind":"Name","value":"dateEnd"}}]}}]}}]}}]}},{"kind":"Field","alias":{"kind":"Name","value":"totalEpochs"},"name":{"kind":"Name","value":"Epochs"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"1"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalDocs"}}]}},{"kind":"Field","alias":{"kind":"Name","value":"totalStreamers"},"name":{"kind":"Name","value":"Streamers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"1"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalDocs"}}]}}]}}]} as unknown as DocumentNode<GetSquadsPageQuery, GetSquadsPageQueryVariables>;
+export const GetSquadEventStatsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetSquadEventStats"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"epochIds"}},"type":{"kind":"NonNullType","type":{"kind":"ListType","type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"getSquadEventStats"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"epochIds"},"value":{"kind":"Variable","name":{"kind":"Name","value":"epochIds"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalEvents"}},{"kind":"Field","name":{"kind":"Name","value":"eventsByMonth"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"month"}},{"kind":"Field","name":{"kind":"Name","value":"count"}}]}},{"kind":"Field","name":{"kind":"Name","value":"eventsByType"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"count"}}]}}]}}]}}]} as unknown as DocumentNode<GetSquadEventStatsQuery, GetSquadEventStatsQueryVariables>;
+export const GetSquadEventsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetSquadEvents"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"epochIds"}},"type":{"kind":"ListType","type":{"kind":"NamedType","name":{"kind":"Name","value":"JSON"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Events"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"epoch"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"in"},"value":{"kind":"Variable","name":{"kind":"Name","value":"epochIds"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"-date","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"200"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"date"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"streamers"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"streamer"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"avatar"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetSquadEventsQuery, GetSquadEventsQueryVariables>;
+export const GetSquadPageDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetSquadPage"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"slug"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Squads"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"slug"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"slug"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"1"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"logo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"history"}},{"kind":"Field","alias":{"kind":"Name","value":"currentMembers"},"name":{"kind":"Name","value":"members"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"leftAt"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"exists"},"value":{"kind":"BooleanValue","value":false}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"joinedAt"}},{"kind":"Field","name":{"kind":"Name","value":"streamer"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"avatar"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}}]}}]}}]}},{"kind":"Field","alias":{"kind":"Name","value":"pastMembers"},"name":{"kind":"Name","value":"members"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"leftAt"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"exists"},"value":{"kind":"BooleanValue","value":true}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"joinedAt"}},{"kind":"Field","name":{"kind":"Name","value":"leftAt"}},{"kind":"Field","name":{"kind":"Name","value":"streamer"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"avatar"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"epochs"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"-dateStart","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"summary"}},{"kind":"Field","name":{"kind":"Name","value":"dateStart"}},{"kind":"Field","name":{"kind":"Name","value":"dateEnd"}},{"kind":"Field","name":{"kind":"Name","value":"isFeatured"}},{"kind":"Field","name":{"kind":"Name","value":"coverImage"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"events"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"participants"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetSquadPageQuery, GetSquadPageQueryVariables>;
+export const GetStreamerGridsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetStreamerGrids"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"JSON"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","alias":{"kind":"Name","value":"grids"},"name":{"kind":"Name","value":"StreamGridStreamers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"streamer"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"100"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"streamGrid"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"events"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"-date","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"200"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"date"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"videoSlug"}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}}]}}]}}]}}]}}]}},{"kind":"Field","alias":{"kind":"Name","value":"eventLinks"},"name":{"kind":"Name","value":"EventStreamers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"streamer"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"500"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"event"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetStreamerGridsQuery, GetStreamerGridsQueryVariables>;
+export const GetStreamerPageDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetStreamerPage"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"slug"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Streamers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"slug"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"slug"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"1"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"realName"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"nicknames"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"nickname"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"avatar"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"squads"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"joinedAt"}},{"kind":"Field","name":{"kind":"Name","value":"leftAt"}},{"kind":"Field","name":{"kind":"Name","value":"squad"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"logo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"epochs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"joinedAt"}},{"kind":"Field","name":{"kind":"Name","value":"leftAt"}},{"kind":"Field","name":{"kind":"Name","value":"epoch"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"dateStart"}},{"kind":"Field","name":{"kind":"Name","value":"dateEnd"}},{"kind":"Field","name":{"kind":"Name","value":"squad"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}}]}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetStreamerPageQuery, GetStreamerPageQueryVariables>;
+export const GetStreamerPhotosDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetStreamerPhotos"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"JSON"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","alias":{"kind":"Name","value":"photoLinks"},"name":{"kind":"Name","value":"PhotoStreamers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"streamer"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"-createdAt","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"500"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalDocs"}},{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"photo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"caption"}}]}}]}}]}},{"kind":"Field","alias":{"kind":"Name","value":"albums"},"name":{"kind":"Name","value":"PhotoAlbums"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"StringValue","value":"-createdAt","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"100"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"photos"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"500"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalDocs"}},{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"position"}},{"kind":"Field","name":{"kind":"Name","value":"photo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"caption"}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetStreamerPhotosQuery, GetStreamerPhotosQueryVariables>;
+export const GetStreamerStatsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetStreamerStats"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"JSON"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"streamerIdInt"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","alias":{"kind":"Name","value":"eventLinks"},"name":{"kind":"Name","value":"EventStreamers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"streamer"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"equals"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerId"}}}]}}]}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"500"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalDocs"}},{"kind":"Field","name":{"kind":"Name","value":"docs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"event"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"date"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"videoSlug"}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"alt"}}]}},{"kind":"Field","name":{"kind":"Name","value":"grid"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]}}]}},{"kind":"Field","alias":{"kind":"Name","value":"gridCounts"},"name":{"kind":"Name","value":"GridCounts"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"streamerId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"streamerIdInt"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"marathon"}},{"kind":"Field","name":{"kind":"Name","value":"tournament"}},{"kind":"Field","name":{"kind":"Name","value":"series"}},{"kind":"Field","name":{"kind":"Name","value":"collab"}},{"kind":"Field","name":{"kind":"Name","value":"festival"}}]}}]}}]} as unknown as DocumentNode<GetStreamerStatsQuery, GetStreamerStatsQueryVariables>;

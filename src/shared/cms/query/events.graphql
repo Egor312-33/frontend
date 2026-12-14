@@ -1,48 +1,31 @@
+# Участие стримера в событиях — через коллекцию EventStreamers
+# (в Event_where нет фильтра по участникам: relation has-many через EventStreamer)
 query GetEvents($streamerId: JSON) {
-	Events(where: { streamersPresent: { equals: $streamerId } }, sort: "-date", limit: 20) {
+	EventStreamers(where: { streamer: { equals: $streamerId } }, limit: 200) {
 		docs {
 			id
-			title
-			date
-			type
-			epoch {
+			event {
 				id
 				title
-			}
-			grid {
-				id
-				title
+				date
 				type
+				description
+				videoSlug
 				cover {
 					url
+					alt
 				}
-			}
-			contentBlocks {
-				... on EventYoutube {
+				epoch {
 					id
-					blockType
-					url
-					caption
-				}
-				... on EventQuote {
-					id
-					blockType
-					text
-					author
-				}
-				... on EventReport {
-					id
-					blockType
 					title
-					htmlReport
 				}
-				... on EventSMC {
+				grid {
 					id
-					blockType
-					videoSlug
-					videoId
-					videoTitle
-					caption
+					title
+					type
+					cover {
+						url
+					}
 				}
 			}
 		}

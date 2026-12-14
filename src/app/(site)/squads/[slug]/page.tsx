@@ -18,7 +18,10 @@ export default async function SquadMembersPage({ params }: { params: Promise<{ s
 	const currentStreamerIds = new Set(currentMembers.map(m => m.streamer?.id).filter((id): id is number => id != null))
 	const lastEventByStreamer = new Map<number, EventDoc>()
 	for (const event of events) {
-		for (const s of event.streamersPresent ?? []) {
+		const participants = (event.streamers?.docs ?? [])
+			.map(link => link.streamer)
+			.filter((s): s is NonNullable<typeof s> => s !== null)
+		for (const s of participants) {
 			if (s && currentStreamerIds.has(s.id) && !lastEventByStreamer.has(s.id)) {
 				lastEventByStreamer.set(s.id, event)
 			}

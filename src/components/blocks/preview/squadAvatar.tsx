@@ -12,7 +12,7 @@ export function SquadAvatar({ src, alt, fallback }: SquadAvatarProps) {
 	return (
 		<div className='group relative h-33 w-33 shrink-0 md:h-50 md:w-50'>
 			<div
-				className='from-primary/50 to-primary/30 absolute inset-0 rounded-2xl bg-linear-to-br via-white/6 p-px'
+				className='from-primary/50 to-primary/30 absolute inset-0 rounded-2xl bg-linear-to-br via-highlight/6 p-px'
 				aria-hidden
 			/>
 

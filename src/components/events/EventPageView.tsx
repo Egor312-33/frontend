@@ -1,12 +1,12 @@
-import { AlertTriangle, ArrowLeft, Calendar, Clock, Users } from 'lucide-react'
+import { ArrowLeft, Calendar, Clock, Layers, Users } from 'lucide-react'
 import Link from 'next/link'
 
-import { QuoteBlock } from '@/components/blocks/universal/QuoteBlock'
-import { YoutubeEmbedBlock } from '@/components/blocks/universal/YoutubeEmbedBlock'
 import { cn } from '@/components/lib/utils'
 
-import type { Epoch, Event, StreamGrid, Streamer } from '@/payload-types'
 import { formatDate } from '@/utils/format-date'
+import { getMediaCMS } from '@/utils/get-media-source'
+
+import type { EventDetail, EventParticipant } from './types'
 
 const EVENT_TYPE_LABELS: Record<string, string> = {
 	stream: 'Стрим',
@@ -24,38 +24,28 @@ const EVENT_TYPE_STYLES: Record<string, string> = {
 	announcement: 'bg-destructive/10 text-destructive border-destructive/30'
 }
 
-function getFirstYoutubeId(event: Event) {
-	const block = event.contentBlocks?.find(b => b.blockType === 'eventYoutube')
-	if (!block || block.blockType !== 'eventYoutube') return null
-	return block.url?.match(/(?:youtu\.be\/|watch\?v=|embed\/|shorts\/)([\w-]{11})/)?.[1] ?? null
-}
-
 type EventPageViewProps = {
-	event: Event
+	event: EventDetail
+	participants: EventParticipant[]
 }
 
-export function EventPageView({ event }: EventPageViewProps) {
-	const epoch = typeof event.epoch === 'object' ? (event.epoch as Epoch) : null
-	const grid = event.grid && typeof event.grid === 'object' ? (event.grid as StreamGrid) : null
-	const streamers = (event.streamersPresent ?? []).filter((s): s is Streamer => typeof s === 'object')
-	const videoId = getFirstYoutubeId(event)
+export function EventPageView({ event, participants }: EventPageViewProps) {
+	const epoch = event.epoch ?? null
+	const grid = event.grid ?? null
+	const coverUrl = event.cover?.url ?? null
 
 	return (
 		<div className='space-y-0'>
 			{/* Герой */}
 			<div className='relative overflow-hidden rounded-2xl'>
-				{/* Фон — превью видео или градиент */}
+				{/* Фон — обложка события или градиент */}
 				<div className='absolute inset-0'>
-					{videoId ? (
+					{coverUrl ? (
 						<>
 							<img
-								src={`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`}
-								alt={event.title}
+								src={getMediaCMS(coverUrl)}
+								alt={event.cover?.alt ?? event.title}
 								className='h-full w-full object-cover'
-								onError={e => {
-									;(e.target as HTMLImageElement).src =
-										`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
-								}}
 							/>
 							<div className='from-background via-background/80 to-background/30 absolute inset-0 bg-gradient-to-t' />
 						</>
@@ -109,10 +99,10 @@ export function EventPageView({ event }: EventPageViewProps) {
 					)}
 
 					{/* Участники */}
-					{streamers.length > 0 && (
+					{participants.length > 0 && (
 						<div className='mt-6 flex flex-wrap items-center gap-2'>
 							<Users className='text-muted-foreground h-4 w-4' />
-							{streamers.map(s => (
+							{participants.map(s => (
 								<Link
 									key={s.id}
 									href={`/streamers/${s.slug}`}
@@ -127,53 +117,30 @@ export function EventPageView({ event }: EventPageViewProps) {
 			</div>
 
 			{/* Контент */}
-			{event.contentBlocks && event.contentBlocks.length > 0 && (
-				<div className='mt-8 space-y-6'>
-					{/* Сетка если есть */}
-					{grid && (
-						<div className='border-border/50 bg-card/50 flex items-center justify-between rounded-xl border px-5 py-4'>
-							<div>
-								<p className='text-muted-foreground text-xs font-medium tracking-wider uppercase'>
-									Часть сетки
-								</p>
-								<p className='mt-0.5 font-bold'>{grid.title}</p>
-							</div>
-							<span className='border-border/50 bg-muted text-muted-foreground rounded-lg border px-3 py-1 text-xs'>
-								{grid.type}
-							</span>
+			<div className='mt-8 space-y-6'>
+				{/* Сетка, если событие — часть сетки */}
+				{grid && (
+					<div className='border-border/50 bg-card/50 flex items-center justify-between rounded-xl border px-5 py-4'>
+						<div>
+							<p className='text-muted-foreground flex items-center gap-1.5 text-xs font-medium tracking-wider uppercase'>
+								<Layers className='h-3.5 w-3.5' />
+								Часть сетки
+							</p>
+							<p className='mt-0.5 font-bold'>{grid.title}</p>
 						</div>
-					)}
+						<span className='border-border/50 bg-muted text-muted-foreground rounded-lg border px-3 py-1 text-xs'>
+							{grid.type}
+						</span>
+					</div>
+				)}
 
-					{event.contentBlocks.map((block, i) => {
-						switch (block.blockType) {
-							case 'eventYoutube':
-								return <YoutubeEmbedBlock key={i} url={block.url} caption={block.caption} />
-
-							case 'eventQuote':
-								if (!block.text) return null
-								return <QuoteBlock key={i} text={block.text} author={block.author} />
-
-							case 'eventReport':
-								return (
-									<div
-										key={i}
-										className='border-destructive/20 bg-destructive/5 rounded-xl border p-5'
-									>
-										{block.title && (
-											<p className='text-destructive flex items-center gap-2 text-xs font-bold tracking-wider uppercase'>
-												<AlertTriangle className='h-3.5 w-3.5' />
-												{block.title}
-											</p>
-										)}
-									</div>
-								)
-
-							default:
-								return null
-						}
-					})}
-				</div>
-			)}
+				{/* Одиночное событие без сетки — просто пометка */}
+				{!grid && (
+					<div className='border-border/50 bg-card/50 text-muted-foreground rounded-xl border border-dashed px-5 py-4 text-sm'>
+						Одиночное событие вне сетки
+					</div>
+				)}
+			</div>
 		</div>
 	)
 }

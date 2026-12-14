@@ -1,10 +1,10 @@
 query GetSquadMembers($streamerId: JSON) {
-	SquadMembers(where: { streamer: { equals: $streamerId } }, sort: "-joinDate", limit: 20) {
+	SquadMembers(where: { streamer: { equals: $streamerId } }, sort: "-joinedAt", limit: 20) {
 		docs {
 			id
 			role
-			joinDate
-			leaveDate
+			joinedAt
+			leftAt
 			streamer {
 				id
 				name

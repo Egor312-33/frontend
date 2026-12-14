@@ -20,11 +20,12 @@ import {
 	YAxis
 } from 'recharts'
 
-import type { GetSquadEventsQuery, GetSquadPageQuery } from '@/shared/gql/cms/graphql'
+import { SquadEventStats } from '@/app/(site)/squads/[slug]/_data'
+
+import type { GetSquadPageQuery } from '@/shared/gql/cms/graphql'
 import { formatDate } from '@/utils/format-date'
 
-type EventDoc = NonNullable<GetSquadEventsQuery['Events']>['docs'][number]
-type EventType = NonNullable<EventDoc['type']>
+type EventType = SquadEventStats['eventsByType'][number]['type']
 type EpochDoc = NonNullable<NonNullable<GetSquadPageQuery['Squads']>['docs'][number]['epochs']>['docs'][number]
 type CurrentMember = NonNullable<
 	NonNullable<GetSquadPageQuery['Squads']>['docs'][number]['currentMembers']
@@ -70,12 +71,12 @@ function toRadarScore(count: number, max: number) {
 }
 
 export function SquadCharts({
-	events = [],
+	stats,
 	epochs = [],
 	currentMembers = [],
 	pastMembers = []
 }: {
-	events?: EventDoc[]
+	stats: SquadEventStats
 	epochs?: EpochDoc[]
 	currentMembers?: CurrentMember[]
 	pastMembers?: PastMember[]
@@ -84,37 +85,33 @@ export function SquadCharts({
 	const currentMembersCount = currentMembers.length
 	const membersCount = currentMembersCount + pastMembers.length
 
-	const timelineData = useMemo(() => {
-		const map = new Map<string, number>()
-		for (const e of events) {
-			const month = String(e.date).slice(0, 7)
-			map.set(month, (map.get(month) ?? 0) + 1)
-		}
-		return [...map.entries()].sort().map(([month, count]) => ({ month: formatDate(month), events: count }))
-	}, [events])
+	const timelineData = useMemo(
+		() =>
+			[...stats.eventsByMonth]
+				.sort((a, b) => a.month.localeCompare(b.month))
+				.map(({ month, count }) => ({ month: formatDate(month), events: count })),
+		[stats.eventsByMonth]
+	)
 
-	const typeData = useMemo(() => {
-		const counts: Partial<Record<EventType, number>> = {}
-		for (const e of events) {
-			const t = e.type ?? 'stream'
-			counts[t] = (counts[t] ?? 0) + 1
-		}
-		return (Object.entries(counts) as [EventType, number][]).map(([type, count]) => ({
-			type,
-			count,
-			label: TYPE_LABELS[type]
-		}))
-	}, [events])
+	const typeData = useMemo(
+		() =>
+			stats.eventsByType.map(({ type, count }) => ({
+				type,
+				count,
+				label: TYPE_LABELS[type]
+			})),
+		[stats.eventsByType]
+	)
 
 	const radarData = useMemo(
 		() => [
-			{ metric: 'Активность', value: toRadarScore(events.length, 20), fullMark: 100 },
+			{ metric: 'Активность', value: toRadarScore(stats.totalEvents, 20), fullMark: 100 },
 			{ metric: 'Участники', value: toRadarScore(membersCount, 10), fullMark: 100 },
 			{ metric: 'Эпохи', value: toRadarScore(epochsCount, 5), fullMark: 100 },
 			{ metric: 'Текущие', value: toRadarScore(currentMembersCount, 100 / 15), fullMark: 100 },
-			{ metric: 'События', value: toRadarScore(events.length, 100 / 3), fullMark: 100 }
+			{ metric: 'События', value: toRadarScore(stats.totalEvents, 100 / 3), fullMark: 100 }
 		],
-		[events.length, membersCount, epochsCount, currentMembersCount]
+		[stats.totalEvents, membersCount, epochsCount, currentMembersCount]
 	)
 
 	return (

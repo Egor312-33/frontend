@@ -1,49 +1,39 @@
+# Сетки стримера — через StreamGridStreamers (в StreamGrid_where нет participants__streamer).
+# eventLinks — участия стримера в событиях: используем их, чтобы оставить внутри сетки
+# только события, в которых стример реально участвовал (фильтрация на клиенте в _data.ts).
 query GetStreamerGrids($streamerId: JSON) {
-	StreamGrids(where: { participants__streamer: { equals: $streamerId } }) {
+	grids: StreamGridStreamers(where: { streamer: { equals: $streamerId } }, limit: 100) {
 		docs {
 			id
-			title
-			type
-			cover {
-				url
-				alt
-			}
-			events(where: { streamersPresent: { equals: $streamerId } }, sort: "-date") {
-				docs {
-					id
-					title
-					date
-					type
-					description
-					contentBlocks {
-						... on EventYoutube {
-							id
-							blockType
+			streamGrid {
+				id
+				title
+				type
+				cover {
+					url
+					alt
+				}
+				events(sort: "-date", limit: 200) {
+					docs {
+						id
+						title
+						date
+						type
+						description
+						videoSlug
+						cover {
 							url
-							caption
-						}
-						... on EventQuote {
-							id
-							blockType
-							text
-							author
-						}
-						... on EventReport {
-							id
-							blockType
-							title
-							htmlReport
-						}
-						... on EventSMC {
-							id
-							blockType
-							videoSlug
-							videoId
-							videoTitle
-							caption
+							alt
 						}
 					}
 				}
+			}
+		}
+	}
+	eventLinks: EventStreamers(where: { streamer: { equals: $streamerId } }, limit: 500) {
+		docs {
+			event {
+				id
 			}
 		}
 	}

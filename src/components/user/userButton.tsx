@@ -65,7 +65,7 @@ export const UserButton = memo(function UserButton() {
 					leaveTo='opacity-0 -translate-y-2 scale-96'
 				>
 					<MenuItems
-						className='bg-background border-border [&::-webkit-scrollbar-track]:bg-secondary-dark [&::-webkit-scrollbar-thumb]:bg-secondary-hover [&::-webkit-scrollbar-thumb:hover]:bg-muted-foreground absolute top-[calc(100%+8px)] right-0 z-1000 max-h-[calc(100vh-80px)] w-70 overflow-y-auto rounded-lg border shadow-[0_8px_16px_rgba(0,0,0,0.4),0_0_1px_rgba(0,0,0,0.4)] focus:outline-none [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded'
+						className='bg-background border-border [&::-webkit-scrollbar-track]:bg-secondary-dark [&::-webkit-scrollbar-thumb]:bg-secondary-hover [&::-webkit-scrollbar-thumb:hover]:bg-muted-foreground absolute top-[calc(100%+8px)] right-0 z-1000 max-h-[calc(100vh-80px)] w-70 overflow-y-auto rounded-lg border shadow-(--shadow-dropdown) focus:outline-none [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded'
 						modal={false}
 					>
 						<div className='flex items-center gap-3 p-4'>
@@ -152,7 +152,7 @@ export const UserButton = memo(function UserButton() {
 function UserButtonSkeleton() {
 	return (
 		<div className='relative inline-block'>
-			<div className="bg-secondary-dark relative h-10 w-10 overflow-hidden rounded-full before:absolute before:top-0 before:-left-full before:h-full before:w-full before:animate-[shimmer_1.5s_infinite] before:bg-linear-to-r before:from-transparent before:via-white/5 before:to-transparent before:content-['']" />
+			<div className="bg-secondary-dark relative h-10 w-10 overflow-hidden rounded-full before:absolute before:top-0 before:-left-full before:h-full before:w-full before:animate-[shimmer_1.5s_infinite] before:bg-linear-to-r before:from-transparent before:via-highlight/5 before:to-transparent before:content-['']" />
 		</div>
 	)
 }

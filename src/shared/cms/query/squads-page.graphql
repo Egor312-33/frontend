@@ -20,7 +20,7 @@ query GetSquadsPage {
 				}
 			}
 
-			currentMembers: members(where: { leaveDate: { exists: false } }) {
+			currentMembers: members(where: { leftAt: { exists: false } }) {
 				docs {
 					id
 					role

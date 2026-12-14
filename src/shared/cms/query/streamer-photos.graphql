@@ -1,0 +1,46 @@
+# Фото стримера:
+#  - PhotoStreamers — связь «стример ↔ фото» (у Photo нет поля streamer);
+#  - альбомы собираем из PhotoAlbums, фильтруя фото по id стримерских на клиенте
+#    (PhotoAlbum/PhotoAlbumPhoto не связаны со стримером напрямую).
+query GetStreamerPhotos($streamerId: JSON) {
+	photoLinks: PhotoStreamers(where: { streamer: { equals: $streamerId } }, sort: "-createdAt", limit: 500) {
+		totalDocs
+		docs {
+			id
+			photo {
+				id
+				image {
+					url
+					alt
+				}
+				caption
+			}
+		}
+	}
+	albums: PhotoAlbums(sort: "-createdAt", limit: 100) {
+		docs {
+			id
+			title
+			description
+			cover {
+				url
+				alt
+			}
+			photos(limit: 500) {
+				totalDocs
+				docs {
+					id
+					position
+					photo {
+						id
+						image {
+							url
+							alt
+						}
+						caption
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,9 +1,8 @@
-// app/.../squads/[slug]/charts/page.tsx
 import { notFound } from 'next/navigation'
 
-import { SquadCharts } from '@/components/squads/squad/SquadCharts/SquadCharts'
+import { SquadCharts } from '@/components/squads/squad/charts/SquadCharts/SquadCharts'
 
-import { getSquadBySlug, getSquadEventsForSquad } from '../_data'
+import { getSquadBySlug, getSquadEventStatsForSquad } from '../_data'
 
 export default async function SquadChartsPage({ params }: { params: Promise<{ slug: string }> }) {
 	const { slug } = await params
@@ -12,7 +11,7 @@ export default async function SquadChartsPage({ params }: { params: Promise<{ sl
 
 	return (
 		<SquadCharts
-			events={await getSquadEventsForSquad(slug)}
+			stats={await getSquadEventStatsForSquad(slug)}
 			epochs={squad.epochs?.docs ?? []}
 			currentMembers={squad.currentMembers?.docs ?? []}
 			pastMembers={squad.pastMembers?.docs ?? []}

@@ -1,0 +1,7 @@
+# src/shared/server/mutation/streamers/photo/setPhotoLike.graphql
+mutation SetPhotoLike($input: SetPhotoLikeInput!) {
+	setPhotoLike(input: $input) {
+		likesCount
+		myLiked
+	}
+}

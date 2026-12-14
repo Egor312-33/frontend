@@ -18,7 +18,7 @@ export function Sidebar() {
 		<>
 			{!isCollapsed && (
 				<div
-					className='animate-in fade-in fixed inset-0 z-998 bg-black/50 duration-300 md:hidden'
+					className='animate-in fade-in fixed inset-0 z-998 bg-overlay-bg/50 duration-300 md:hidden'
 					onClick={close}
 					aria-hidden='true'
 				/>

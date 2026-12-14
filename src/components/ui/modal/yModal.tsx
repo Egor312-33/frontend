@@ -8,7 +8,7 @@ import { SQUAD_ROLE_FALLBACK_TONE, SQUAD_ROLE_TONES, type SquadRole } from '@/co
 import { SquadMemberPopulated } from '@/types/squad'
 
 import { Modal } from './modal'
-import { formatDate } from '@/utils/format-date'
+import { formatDateClient } from '@/utils/format-date-client'
 
 function isActive(m: SquadMemberPopulated): boolean {
 	return !m.leaveDate
@@ -123,8 +123,8 @@ export function SquadHistoryModal({
 											<div className='text-muted-foreground mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs'>
 												<span className='inline-flex items-center gap-1'>
 													<CalendarRange className='h-3 w-3' />
-													{m.joinDate ? formatDate(m.joinDate) : '—'} —
-													{m.leaveDate ? formatDate(m.leaveDate) : 'по сей день'}
+													{m.joinDate ? formatDateClient(m.joinDate) : '—'} —
+													{m.leaveDate ? formatDateClient(m.leaveDate) : 'по сей день'}
 												</span>
 											</div>
 										</div>

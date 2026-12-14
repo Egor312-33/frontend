@@ -19,10 +19,11 @@ interface HeroBlockProps {
 }
 
 export function HeroBlock({ streamerInfo, squadHistory = [] }: HeroBlockProps) {
-	const { name, realName, nicknames, avatar, banner } = streamerInfo
+	const { name, realName, avatar, banner } = streamerInfo
+	const nicknames = streamerInfo.nicknames?.docs ?? []
 	const [historyOpen, setHistoryOpen] = useState(false)
 
-	const currentMembership = squadHistory.find(m => !m.leaveDate) ?? squadHistory[0] ?? null
+	const currentMembership = squadHistory.find(m => !m.leftAt) ?? squadHistory[0] ?? null
 	const currentSquad = currentMembership ? currentMembership.squad : null
 
 	return (
@@ -65,7 +66,7 @@ export function HeroBlock({ streamerInfo, squadHistory = [] }: HeroBlockProps) {
 							<SquadPill
 								squadName={currentSquad?.name ?? null}
 								role={currentMembership?.role ?? null}
-								active={!currentMembership?.leaveDate}
+								active={!currentMembership?.leftAt}
 							/>
 
 							<Button

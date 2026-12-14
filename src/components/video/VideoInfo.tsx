@@ -4,7 +4,7 @@ import { Bell, Calendar, Eye, MoreHorizontal, Share2, ThumbsDown, ThumbsUp } fro
 import Image from 'next/image'
 
 import type { GetPublicVideoBySlugQuery } from '@/shared/gql/graphql'
-import { formatDate } from '@/utils/format-date'
+import { formatDateClient } from '@/utils/format-date-client'
 import { formatDuration } from '@/utils/format-duration'
 
 const STUB_AUTHOR = {
@@ -47,7 +47,7 @@ export function VideoInfo({ video }: VideoInfoProps) {
 						<span className='text-muted-foreground text-xs'>{STUB_AUTHOR.subscribers} подписчиков</span>
 					</div>
 
-					<button className='bg-primary text-primary-foreground ml-2 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 hover:shadow-[0_4px_20px_rgba(200,255,0,0.4)] hover:brightness-110'>
+					<button className='bg-primary text-primary-foreground ml-2 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 hover:shadow-(--shadow-primary-md) hover:brightness-110'>
 						<Bell size={14} />
 						Подписаться
 					</button>
@@ -84,7 +84,7 @@ export function VideoInfo({ video }: VideoInfoProps) {
 					<span className='text-border-sub'>•</span>
 					<span className='flex items-center gap-1.5'>
 						<Calendar size={14} />
-						{formatDate(video.createdAt)}
+						{formatDateClient(video.createdAt)}
 					</span>
 					{video.durationSeconds && (
 						<>

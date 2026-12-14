@@ -1,27 +1,25 @@
-import config from '@payload-config'
 import { notFound } from 'next/navigation'
-import { getPayload } from 'payload'
 
 import { EventPageView } from '@/components/events/EventPageView'
-
-import type { Epoch, StreamGrid, Streamer } from '@/payload-types'
+import type { EventParticipant } from '@/components/events/types'
+import { payloadQuery } from '@/libs/payload-graphql'
+import { GetEventByIdDocument, GetEventParticipantsDocument } from '@/shared/gql/cms/graphql'
 
 export default async function EventPage({ params }: { params: Promise<{ id: string }> }) {
 	const { id } = await params
-	const payload = await getPayload({ config })
 
-	const event = await payload.findByID({
-		collection: 'events',
-		id: Number(id),
-		depth: 2
-	})
+	const data = await payloadQuery(GetEventByIdDocument, { id: Number(id) })
+	if (!data?.Event) notFound()
 
-	if (!event) return notFound()
+	const participantsData = await payloadQuery(GetEventParticipantsDocument, { eventId: Number(id) })
+	const participants = (participantsData.EventStreamers?.docs ?? [])
+		.map(doc => doc.streamer)
+		.filter((streamer): streamer is EventParticipant => Boolean(streamer))
 
 	return (
 		<div className='bg-background min-h-screen'>
 			<div className='mx-auto max-w-4xl px-4 py-12 sm:px-6'>
-				<EventPageView event={event} />
+				<EventPageView event={data.Event} participants={participants} />
 			</div>
 		</div>
 	)

@@ -80,9 +80,9 @@ export function RecommendedVideos() {
 								</div>
 							)}
 
-							<div className='absolute right-1.5 bottom-1.5 flex items-center gap-1 rounded bg-black/80 px-1.5 py-0.5'>
-								<Clock size={10} className='text-white' />
-								<span className='font-mono text-[10px] leading-none font-medium text-white'>
+							<div className='absolute right-1.5 bottom-1.5 flex items-center gap-1 rounded bg-overlay-bg/80 px-1.5 py-0.5'>
+								<Clock size={10} className='text-overlay-fg' />
+								<span className='font-mono text-[10px] leading-none font-medium text-overlay-fg'>
 									{video.duration}
 								</span>
 							</div>

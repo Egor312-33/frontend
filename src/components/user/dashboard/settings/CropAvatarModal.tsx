@@ -93,7 +93,7 @@ export function CropAvatarModal({ imageSrc, isOpen, onClose, onCropComplete }: C
 			}
 		>
 			{/* Область кропа */}
-			<div className='relative h-80 w-full overflow-hidden rounded-xl bg-black'>
+			<div className='relative h-80 w-full overflow-hidden rounded-xl bg-overlay-bg'>
 				<Cropper
 					image={imageSrc}
 					crop={crop}

@@ -4,6 +4,8 @@ import type { SquadStatsData } from '@/components/squads/SquadStats'
 
 import { payloadQuery } from '@/libs/payload-graphql'
 import {
+	GetSquadEventStatsDocument,
+	type GetSquadEventStatsQuery,
 	GetSquadEventsDocument,
 	type GetSquadEventsQuery,
 	GetSquadPageDocument,
@@ -12,6 +14,7 @@ import {
 
 export type SquadDoc = NonNullable<GetSquadPageQuery['Squads']>['docs'][number]
 export type EventDoc = NonNullable<GetSquadEventsQuery['Events']>['docs'][number]
+export type SquadEventStats = NonNullable<GetSquadEventStatsQuery['getSquadEventStats']>
 
 export const getSquadBySlug = cache(async (slug: string) => {
 	const data = await payloadQuery(GetSquadPageDocument, { slug })
@@ -24,6 +27,15 @@ export const getSquadEventsForSquad = cache(async (slug: string): Promise<EventD
 	const epochIds = (squad.epochs?.docs ?? []).map(e => e.id)
 	const data = await payloadQuery(GetSquadEventsDocument, { epochIds })
 	return data.Events?.docs ?? []
+})
+
+export const getSquadEventStatsForSquad = cache(async (slug: string): Promise<SquadEventStats> => {
+	const squad = await getSquadBySlug(slug)
+	const empty: SquadEventStats = { totalEvents: 0, eventsByMonth: [], eventsByType: [] }
+	if (!squad) return empty
+	const epochIds = (squad.epochs?.docs ?? []).map(e => e.id)
+	const data = await payloadQuery(GetSquadEventStatsDocument, { epochIds })
+	return data.getSquadEventStats ?? empty
 })
 
 export function computeStats(squad: SquadDoc, events: EventDoc[]): SquadStatsData {

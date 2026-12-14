@@ -6,17 +6,21 @@ query GetSquadEvents($epochIds: [JSON]) {
 			date
 			type
 			description
-			coverImage {
+			cover {
 				url
 				alt
 			}
-			streamersPresent {
-				id
-				name
-				slug
-				avatar {
-					url
-					alt
+			streamers {
+				docs {
+					streamer {
+						id
+						name
+						slug
+						avatar {
+							url
+							alt
+						}
+					}
 				}
 			}
 		}

@@ -1,82 +1,120 @@
 @import 'tailwindcss';
 
 :root {
-	--background: #faf8f5;
-	--foreground: #1c1917;
+	/* Surfaces — лавандовый off-white, карточки белые */
+	--background: #f6f5ff;
+	--foreground: #1b1535;
 	--card: #ffffff;
-	--card-foreground: #1c1917;
-	--primary: #0d9488;
+	--card-foreground: #1b1535;
+
+	/* Brand: violet (primary) + teal (accent, оставлен от старого дизайна) */
+	--primary: #6d4aff;
 	--primary-foreground: #ffffff;
-	--title-color: #0a0a0a;
-	--secondary: #f0ede7;
-	--secondary-foreground: #292524;
-	--secondary-hover: #e5e1d9;
-	--secondary-dark: #d1ccc0;
+	--title-color: #120d2e;
+	--secondary: #eeebfb;
+	--secondary-foreground: #2a2150;
+	--secondary-hover: #e2ddf7;
+	--secondary-dark: #cdc6ee;
+
+	/* Destructive — БЕЗ ИЗМЕНЕНИЙ (красный как был) */
 	--destructive: #ef4444;
 	--destructive-foreground: #ffffff;
 	--destructive-dark: #dc2626;
 	--destructive-light: #f87171;
-	--muted: #f2efe9;
-	--muted-foreground: #78716c;
+
+	--muted: #f1effb;
+	--muted-foreground: #6b6790;
 	--accent: #14b8a6;
 	--accent-foreground: #042f2c;
 	--accent-2: #e11d48;
 	--accent-2-foreground: #ffffff;
-	--border: #ddd8ce;
-	--border-sub: #b3aea3;
-	--input: #ece8e1;
-	--ring: #14b8a6;
-	--radius: 0.625rem;
-	--shadow-primary-sm: 0 2px 12px rgba(13, 148, 136, 0.18);
-	--shadow-primary-md: 0 4px 20px rgba(13, 148, 136, 0.28);
+	--border: #e1ddf3;
+	--border-sub: #b9b2e0;
+	--input: #ebe8f8;
+	--ring: #7c5cff;
+	--radius: 0.75rem;
+
+	--shadow-primary-sm: 0 2px 12px rgba(109, 74, 255, 0.2);
+	--shadow-primary-md: 0 4px 20px rgba(109, 74, 255, 0.32);
 	--shadow-destructive-sm: 0 2px 12px rgba(239, 68, 68, 0.18);
 	--shadow-destructive-md: 0 4px 20px rgba(239, 68, 68, 0.28);
 	--shadow-destructive-hover: 0 4px 15px rgba(239, 68, 68, 0.2);
 	--shadow-accent-hover: 0 4px 15px rgba(20, 184, 166, 0.15);
 
-	/* Overlay tokens: for content placed on top of images with a dark scrim
-	   (event cards, hero media, etc). Deliberately branded rather than flat
-	   black/white — bg is a deep teal drawn from --primary (not desaturated
-	   black), fg is the same warm cream family as --background. Use
-	   Tailwind's opacity modifier (e.g. text-overlay-fg/70, bg-overlay-bg/70)
-	   for intensity. Constant across light/dark theme since the scrim is
-	   always dark regardless of the active theme. */
 	--overlay-fg: #f7f4ef;
-	--overlay-bg: #072220;
+	--overlay-bg: #0a0618;
+	--flame-1: #7dd3fc;
+	--flame-2: #5eead4;
+	--flame-3: #fcd34d;
+	--flame-4: #fb923c;
+	--shadow-flame-1: 0 0 18px rgba(125, 211, 252, 0.35);
+	--shadow-flame-2: 0 0 18px rgba(94, 234, 212, 0.35);
+	--shadow-flame-3: 0 0 18px rgba(252, 211, 77, 0.35);
+	--shadow-flame-4: 0 0 18px rgba(251, 146, 60, 0.35);
+	--shadow-flame-5: 0 0 18px rgba(225, 29, 72, 0.35);
+	--shadow-flame-soft: 0 0 24px rgba(148, 163, 184, 0.08);
+	--shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.5);
+	--shadow-modal-lg: 0 20px 60px rgba(0, 0, 0, 0.6);
+	--shadow-dropdown: 0 8px 16px rgba(0, 0, 0, 0.4), 0 0 1px rgba(0, 0, 0, 0.4);
+	--drop-shadow-overlay: 0 2px 8px rgba(0, 0, 0, 0.6);
+	--highlight: #ffffff;
+
+	--online: #34d399;
+	--gold: #f59e0b;
+
+	/* НОВЫЕ токены: мягкое свечение фона страницы (см. body) */
+	--bg-glow-1: rgba(124, 92, 255, 0.16);
+	--bg-glow-2: rgba(20, 184, 166, 0.08);
+	--inset: transparent;
+	--gs-a: 16%;
+	--gs-b: 11%;
+	--gs-c: 7%;
 }
 
 .dark {
-	--background: #0a0f0e;
-	--foreground: #f2f4f3;
-	--card: #121917;
-	--card-foreground: #f2f4f3;
-	--primary: #2dd4bf;
-	--primary-foreground: #06201c;
-	--title-color: #5eead4;
-	--secondary: #1b2422;
-	--secondary-foreground: #d7dedc;
-	--secondary-hover: #253330;
-	--secondary-dark: #0f1513;
+	/* Surfaces — глубокий индиго-чёрный, карточки чуть светлее */
+	--background: #0c0920;
+	--foreground: #f3f1ff;
+	--card: #130f33;
+	--card-foreground: #f3f1ff;
+
+	--primary: #7c5cff;
+	--primary-foreground: #ffffff;
+	--title-color: #c4b5fd;
+	--secondary: #231c52;
+	--secondary-foreground: #d9d4f5;
+	--secondary-hover: #2e2563;
+	--secondary-dark: #120e2c;
+
 	--destructive: #f87171;
 	--destructive-foreground: #0f0f0f;
 	--destructive-dark: #ef4444;
 	--destructive-light: #fca5a5;
-	--muted: #141b19;
-	--muted-foreground: #8a9997;
-	--accent: #5eead4;
+
+	--muted: #1a1544;
+	--muted-foreground: #9a94c4;
+	--accent: #2dd4bf;
 	--accent-foreground: #04231f;
 	--accent-2: #fb7185;
 	--accent-2-foreground: #0a0a0a;
-	--border: #1f2a27;
-	--border-sub: #2dd4bf;
-	--input: #161e1c;
-	--ring: #2dd4bf;
-	--shadow-primary-sm: 0 2px 12px rgba(45, 212, 191, 0.35);
-	--shadow-primary-md: 0 4px 20px rgba(45, 212, 191, 0.5);
+	--border: #3a307a;
+	--border-sub: #6a58d0;
+	--input: #1d1748;
+	--ring: #8b6dff;
+
+	--shadow-primary-sm: 0 2px 12px rgba(124, 92, 255, 0.35);
+	--shadow-primary-md: 0 4px 20px rgba(124, 92, 255, 0.5);
 	--shadow-destructive-sm: 0 2px 12px rgba(248, 113, 113, 0.35);
 	--shadow-destructive-md: 0 4px 20px rgba(248, 113, 113, 0.5);
 	--shadow-destructive-hover: 0 4px 15px rgba(248, 113, 113, 0.2);
-	--shadow-accent-hover: 0 4px 15px rgba(94, 234, 212, 0.2);
+	--shadow-accent-hover: 0 4px 15px rgba(45, 212, 191, 0.2);
+
+	--bg-glow-1: rgba(124, 92, 255, 0.45);
+	--bg-glow-2: rgba(45, 212, 191, 0.14);
+	--inset: #0a0719;
+	--gs-a: 20%;
+	--gs-b: 12%;
+	--gs-c: 8%;
 }
 
 @theme inline {
@@ -120,44 +158,72 @@
 
 	--color-overlay-fg: var(--overlay-fg);
 	--color-overlay-bg: var(--overlay-bg);
+
+	--color-flame-1: var(--flame-1);
+	--color-flame-2: var(--flame-2);
+	--color-flame-3: var(--flame-3);
+	--color-flame-4: var(--flame-4);
+
+	--color-highlight: var(--highlight);
+	--color-online: var(--online);
+	--color-gold: var(--gold);
 }
 
+/* Системная тёмная тема, если класс .light/.dark не выставлен.
+   Значения синхронизированы с .dark (раньше тут был рассинхрон: другой --secondary, не было accent-2). */
 @media (prefers-color-scheme: dark) {
-	:root:not(.light) {
-		--background: #0a0f0e;
-		--foreground: #f2f4f3;
-		--card: #121917;
-		--card-foreground: #f2f4f3;
-		--primary: #2dd4bf;
-		--primary-foreground: #06201c;
-		--title-color: #5eead4;
-		--secondary: #1b2422;
-		--secondary-foreground: #d7dedc;
-		--secondary-hover: #253330;
-		--secondary-dark: #0f1513;
+	:root:not(.light):not(.dark) {
+		--background: #0c0920;
+		--foreground: #f3f1ff;
+		--card: #130f33;
+		--card-foreground: #f3f1ff;
+		--primary: #7c5cff;
+		--primary-foreground: #ffffff;
+		--title-color: #c4b5fd;
+		--secondary: #231c52;
+		--secondary-foreground: #d9d4f5;
+		--secondary-hover: #2e2563;
+		--secondary-dark: #120e2c;
 		--destructive: #f87171;
 		--destructive-foreground: #0f0f0f;
 		--destructive-dark: #ef4444;
 		--destructive-light: #fca5a5;
-		--muted: #141b19;
-		--muted-foreground: #8a9997;
-		--accent: #5eead4;
+		--muted: #1a1544;
+		--muted-foreground: #9a94c4;
+		--accent: #2dd4bf;
 		--accent-foreground: #04231f;
-		--border: #1f2a27;
-		--border-sub: #2dd4bf;
-		--input: #161e1c;
-		--ring: #2dd4bf;
-		--shadow-primary-sm: 0 2px 12px rgba(45, 212, 191, 0.35);
-		--shadow-primary-md: 0 4px 20px rgba(45, 212, 191, 0.5);
+		--accent-2: #fb7185;
+		--accent-2-foreground: #0a0a0a;
+		--border: #3a307a;
+		--border-sub: #6a58d0;
+		--input: #1d1748;
+		--ring: #8b6dff;
+		--shadow-primary-sm: 0 2px 12px rgba(124, 92, 255, 0.35);
+		--shadow-primary-md: 0 4px 20px rgba(124, 92, 255, 0.5);
 		--shadow-destructive-sm: 0 2px 12px rgba(248, 113, 113, 0.35);
 		--shadow-destructive-md: 0 4px 20px rgba(248, 113, 113, 0.5);
 		--shadow-destructive-hover: 0 4px 15px rgba(248, 113, 113, 0.2);
-		--shadow-accent-hover: 0 4px 15px rgba(94, 234, 212, 0.2);
+		--shadow-accent-hover: 0 4px 15px rgba(45, 212, 191, 0.2);
+		--bg-glow-1: rgba(124, 92, 255, 0.45);
+		--bg-glow-2: rgba(45, 212, 191, 0.14);
+		--inset: #0a0719;
+		--gs-a: 20%;
+		--gs-b: 12%;
+		--gs-c: 8%;
 	}
 }
 
 body {
 	background-color: var(--background);
+	background-image:
+		radial-gradient(ellipse 70% 50% at 8% -5%, var(--bg-glow-1), transparent 60%),
+		radial-gradient(ellipse 60% 45% at 95% 5%, var(--bg-glow-2), transparent 60%),
+		radial-gradient(
+			ellipse 70% 50% at 50% 110%,
+			color-mix(in srgb, var(--accent-2) var(--gs-c), transparent),
+			transparent 65%
+		);
+	background-attachment: fixed;
 	color: var(--foreground);
 	transition:
 		background-color 0.2s ease,
@@ -214,50 +280,42 @@ body {
 		position: relative;
 	}
 
+	/* Было hsl(var(--primary) / …) — не работало, т.к. переменные в hex.
+	   color-mix работает с любым форматом цвета. */
 	#timeline::before {
 		content: '';
-
 		position: absolute;
-
 		inset: 0;
-
 		background-image:
-			radial-gradient(circle at 20% 0%, hsl(var(--primary) / 0.08), transparent 40%),
-			radial-gradient(circle at 80% 100%, hsl(var(--accent) / 0.06), transparent 40%);
-
+			radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 40%),
+			radial-gradient(circle at 80% 100%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 40%);
 		pointer-events: none;
-
 		z-index: 0;
 	}
 
 	#timeline > * {
 		position: relative;
-
 		z-index: 1;
 	}
 
 	.timeline-grid-bg {
 		background-image:
-			linear-gradient(hsl(var(--border) / 0.4) 1px, transparent 1px),
-			linear-gradient(90deg, hsl(var(--border) / 0.4) 1px, transparent 1px);
-
+			linear-gradient(color-mix(in srgb, var(--border) 40%, transparent) 1px, transparent 1px),
+			linear-gradient(90deg, color-mix(in srgb, var(--border) 40%, transparent) 1px, transparent 1px);
 		background-size: 32px 32px;
-
 		background-position: -1px -1px;
-
 		mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-
 		-webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 	}
 
 	@keyframes timeline-pulse {
 		0%,
 		100% {
-			box-shadow: 0 0 0 0 hsl(var(--primary) / 0.5);
+			box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 50%, transparent);
 		}
 
 		50% {
-			box-shadow: 0 0 0 8px hsl(var(--primary) / 0);
+			box-shadow: 0 0 0 8px color-mix(in srgb, var(--primary) 0%, transparent);
 		}
 	}
 
@@ -274,12 +332,12 @@ body {
 	}
 
 	.nice-scrollbar::-webkit-scrollbar-thumb {
-		background: hsl(var(--border) / 0.6);
+		background: color-mix(in srgb, var(--border) 60%, transparent);
 		border-radius: 999px;
 	}
 
 	.nice-scrollbar::-webkit-scrollbar-thumb:hover {
-		background: hsl(var(--primary) / 0.5);
+		background: color-mix(in srgb, var(--primary) 50%, transparent);
 	}
 }
 
@@ -288,3 +346,46 @@ body {
 		text-wrap: balance;
 	}
 }
+
+/* ===== Градиенты в стиле AnyModel =====
+   Многоцветные: violet (primary) + teal (accent) + rose (accent-2).
+   Всё считается из токенов через color-mix — хардкода цветов нет.
+   Не в @layer — чтобы перебить базовые утилиты Tailwind.
+   box-shadow не трогаем, чтобы не ломать shadow-* классы. */
+
+/* Карточки/модалки/панели: фиолетовый свет сверху-слева, teal снизу-справа, розовый блик сверху-справа */
+.bg-card {
+	background-image:
+		radial-gradient(
+			120% 90% at 0% 0%,
+			color-mix(in srgb, var(--primary) var(--gs-a), transparent),
+			transparent 60%
+		),
+		radial-gradient(
+			100% 80% at 100% 100%,
+			color-mix(in srgb, var(--accent) var(--gs-b), transparent),
+			transparent 60%
+		),
+		radial-gradient(
+			70% 60% at 100% 0%,
+			color-mix(in srgb, var(--accent-2) var(--gs-c), transparent),
+			transparent 60%
+		);
+}
+
+/* Основные кнопки и активные табы: violet -> розово-фиолетовый */
+.bg-primary {
+	background-image: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 62%, var(--accent-2)));
+}
+
+/* Вторичные поверхности: мягкий tint, чтобы не были плоскими */
+.bg-secondary,
+.bg-muted {
+	background-image: linear-gradient(
+		135deg,
+		color-mix(in srgb, var(--primary) var(--gs-b), transparent),
+		transparent 70%
+	);
+}
+
+/* bg-destructive намеренно НЕ трогаем — красный остаётся плоским */

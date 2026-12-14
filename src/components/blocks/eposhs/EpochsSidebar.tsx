@@ -39,7 +39,7 @@ export function EpochsSidebar({ epochs }: { epochs?: EpochDoc[] }) {
 					) : (
 						<div className='space-y-4'>
 							{epochs.map(ep => {
-								const role = ep.roleInEpoch ? EPOCH_ROLE[ep.roleInEpoch] : null
+								const role = ep.role ? EPOCH_ROLE[ep.role] : null
 
 								return (
 									<Link
@@ -67,7 +67,7 @@ export function EpochsSidebar({ epochs }: { epochs?: EpochDoc[] }) {
 											<span
 												className={`rounded-md border px-1.5 py-0.5 text-[10px] font-bold tracking-wider uppercase ${role?.style ?? SQUAD_ROLE_FALLBACK_TONE}`}
 											>
-												{role?.label ?? ep.roleInEpoch ?? '—'}
+												{role?.label ?? ep.role ?? '—'}
 											</span>
 
 											<span className='text-muted-foreground'>

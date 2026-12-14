@@ -1,0 +1,8 @@
+# src/shared/server/mutation/streamers/photo/setPhotoRating.graphql
+mutation SetPhotoRating($input: SetPhotoRatingInput!) {
+	setPhotoRating(input: $input) {
+		ratingAvg
+		ratingCount
+		myRating
+	}
+}

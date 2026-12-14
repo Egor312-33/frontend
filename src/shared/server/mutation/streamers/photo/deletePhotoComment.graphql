@@ -1,0 +1,3 @@
+mutation DeletePhotoComment($input: DeletePhotoCommentInput!) {
+	deletePhotoComment(input: $input)
+}

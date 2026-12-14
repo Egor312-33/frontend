@@ -1,0 +1,67 @@
+# Архив всех событий — страница /events (в CMS у Event нет contentBlocks;
+# медиа события — videoSlug и cover)
+query GetEventsPage($limit: Int) {
+	Events(sort: "-date", limit: $limit) {
+		totalDocs
+		docs {
+			id
+			title
+			date
+			type
+			description
+			videoSlug
+			cover {
+				url
+				alt
+			}
+			epoch {
+				id
+				title
+			}
+			grid {
+				id
+				title
+				type
+			}
+		}
+	}
+}
+
+# Одна страница события /events/[id]
+query GetEventById($id: Int!) {
+	Event(id: $id) {
+		id
+		title
+		date
+		type
+		description
+		videoSlug
+		cover {
+			url
+			alt
+		}
+		epoch {
+			id
+			title
+		}
+		grid {
+			id
+			title
+			type
+		}
+	}
+}
+
+# Участники события — join-коллекция event-streamers
+query GetEventParticipants($eventId: JSON) {
+	EventStreamers(where: { event: { equals: $eventId } }, limit: 100) {
+		docs {
+			id
+			streamer {
+				id
+				name
+				slug
+			}
+		}
+	}
+}

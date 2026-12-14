@@ -6,47 +6,32 @@ query GetStreamerPage($slug: String!) {
 			realName
 			slug
 			nicknames {
-				id
-				nickname
+				docs {
+					id
+					nickname
+				}
 			}
 			avatar {
 				url
+				alt
 			}
 			banner {
 				url
-			}
-			blocks {
-				... on Hero {
-					id
-					blockType
-					title
-					subtitle
-				}
-				... on YoutubeEmbed {
-					id
-					blockType
-					url
-					caption
-				}
-				... on Quote {
-					id
-					blockType
-					text
-					author
-				}
+				alt
 			}
 			squads {
 				docs {
 					id
 					role
-					joinDate
-					leaveDate
+					joinedAt
+					leftAt
 					squad {
 						id
 						name
 						slug
 						logo {
 							url
+							alt
 						}
 					}
 				}
@@ -54,7 +39,9 @@ query GetStreamerPage($slug: String!) {
 			epochs {
 				docs {
 					id
-					roleInEpoch
+					role
+					joinedAt
+					leftAt
 					epoch {
 						id
 						title

@@ -1,4 +1,3 @@
-// components/route-tabs-nav.tsx
 'use client'
 
 import { Tab, TabGroup, TabList } from '@headlessui/react'
@@ -40,7 +39,7 @@ export function RouteTabsNav<T extends string>({
 				as='nav'
 				aria-label={ariaLabel}
 				className={cn(
-					'border-border/40 bg-card/30 nice-scrollbar flex snap-x snap-mandatory gap-1 overflow-x-auto scroll-smooth rounded-2xl border p-1.5 backdrop-blur-sm',
+					'border-border/50 bg-card/40 nice-scrollbar mb-8 flex snap-x snap-mandatory gap-1.5 overflow-x-auto scroll-smooth rounded-2xl border p-1.5 backdrop-blur-xl',
 					className
 				)}
 			>
@@ -54,7 +53,7 @@ export function RouteTabsNav<T extends string>({
 							as={Link}
 							href={href}
 							prefetch
-							className='group focus-visible:ring-ring relative flex shrink-0 snap-start items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors outline-none hover:bg-white/5 focus-visible:ring-2'
+							className='group focus-visible:ring-ring relative flex shrink-0 snap-start items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-2'
 						>
 							{({ selected }) => (
 								<>

@@ -1,0 +1,8 @@
+# src/shared/server/query/streamers/photo/getPhotoLikes.graphql
+# Лайки — независимые данные от рейтинга: отдельный запрос.
+query GetPhotoLikes($photoId: Int!) {
+	getPhotoLikes(photoId: $photoId) {
+		likesCount
+		myLiked
+	}
+}

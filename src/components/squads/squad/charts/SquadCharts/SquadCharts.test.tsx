@@ -3,9 +3,9 @@ import type { ReactNode } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { SquadCharts } from './SquadCharts'
-import type { GetSquadEventsQuery, GetSquadPageQuery } from '@/shared/gql/cms/graphql'
+import type { SquadEventStats } from '@/app/(site)/squads/[slug]/_data'
+import { Event_Type, type GetSquadPageQuery } from '@/shared/gql/cms/graphql'
 
-type EventDoc = NonNullable<GetSquadEventsQuery['Events']>['docs'][number]
 type EpochDoc = NonNullable<NonNullable<GetSquadPageQuery['Squads']>['docs'][number]['epochs']>['docs'][number]
 type CurrentMember = NonNullable<
 	NonNullable<GetSquadPageQuery['Squads']>['docs'][number]['currentMembers']
@@ -20,11 +20,17 @@ vi.mock('recharts', async () => {
 	}
 })
 
-const events = [
-	{ id: 1, title: 'Стрим 1', date: '2026-06-01T00:00:00Z', type: 'stream' },
-	{ id: 2, title: 'Поход 1', date: '2026-06-15T00:00:00Z', type: 'trip' },
-	{ id: 3, title: 'Стрим 2', date: '2026-07-01T00:00:00Z', type: 'stream' }
-] as unknown as EventDoc[]
+const stats: SquadEventStats = {
+	totalEvents: 12,
+	eventsByMonth: [
+		{ month: '2026-06', count: 5 },
+		{ month: '2026-07', count: 7 }
+	],
+	eventsByType: [
+		{ type: Event_Type.Stream, count: 8 },
+		{ type: Event_Type.Trip, count: 4 }
+	]
+}
 
 const epochs = [{ id: 1 }, { id: 2 }] as unknown as EpochDoc[]
 const currentMembers = [{ id: 1 }] as unknown as CurrentMember[]
@@ -33,7 +39,7 @@ const pastMembers = [{ id: 2 }, { id: 3 }] as unknown as PastMember[]
 describe('SquadCharts', () => {
 	it('рендерит заголовок и три секции статистики', () => {
 		render(
-			<SquadCharts events={events} epochs={epochs} currentMembers={currentMembers} pastMembers={pastMembers} />
+			<SquadCharts stats={stats} epochs={epochs} currentMembers={currentMembers} pastMembers={pastMembers} />
 		)
 
 		expect(screen.getByText('Статистика сквада')).toBeInTheDocument()
@@ -43,7 +49,14 @@ describe('SquadCharts', () => {
 	})
 
 	it('не падает на пустых данных', () => {
-		render(<SquadCharts events={[]} epochs={[]} currentMembers={[]} pastMembers={[]} />)
+		render(
+			<SquadCharts
+				stats={{ totalEvents: 0, eventsByMonth: [], eventsByType: [] }}
+				epochs={[]}
+				currentMembers={[]}
+				pastMembers={[]}
+			/>
+		)
 		expect(screen.getByText('Статистика сквада')).toBeInTheDocument()
 	})
 })

@@ -9,7 +9,10 @@ import { getMediaCMS } from '@/utils/get-media-source'
 
 type EventDoc = NonNullable<GetSquadEventsQuery['Events']>['docs'][number]
 type EventType = NonNullable<EventDoc['type']>
-type Participant = NonNullable<NonNullable<EventDoc['streamersPresent']>[number]>
+// Участники теперь через relation EventStreamer: event.streamers.docs[].streamer
+type Participant = NonNullable<
+	NonNullable<NonNullable<EventDoc['streamers']>['docs'][number]['streamer']>
+>
 
 const EVENT_TYPE_META: Record<
 	EventType,
@@ -102,10 +105,12 @@ function EventCard({ event }: { event: EventDoc }) {
 	const meta = EVENT_TYPE_META[event.type ?? 'stream']
 	const Icon = meta.icon
 	const { day, monthYear } = dateParts(event.date)
-	const participants = (event.streamersPresent ?? []).filter((p): p is Participant => p != null)
+	const participants = (event.streamers?.docs ?? [])
+		.map(link => link.streamer)
+		.filter((p): p is Participant => p != null)
 	const shownAvatars = participants.slice(0, 4)
 	const extra = participants.length - shownAvatars.length
-	const coverUrl = event.coverImage?.url
+	const coverUrl = event.cover?.url
 
 	return (
 		<article className='border-border/40 hover:border-primary/60 relative flex aspect-video flex-col overflow-hidden rounded-2xl border shadow-md transition-colors'>
@@ -140,7 +145,7 @@ function EventCard({ event }: { event: EventDoc }) {
 					<Typography
 						tag='h3'
 						variant='title-5'
-						className='text-overlay-fg line-clamp-1 text-xl leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]'
+						className='text-overlay-fg line-clamp-1 text-xl leading-tight drop-shadow-(--drop-shadow-overlay)'
 					>
 						{event.title}
 					</Typography>

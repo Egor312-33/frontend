@@ -1,19 +1,29 @@
-# src/shared/cms/query/GetStreamerStats.graphql
-query GetStreamerStats($streamerIdJson: JSON, $streamerId: Int!, $recentLimit: Int) {
-	allEvents: Events(where: { streamersPresent: { equals: $streamerIdJson } }) {
+# src/shared/cms/query/streamer-stats.graphql
+# Статистика стримера: участия в событиях через EventStreamers
+# (в Event_where нет streamersPresent), split solo/grid — на клиенте.
+query GetStreamerStats($streamerId: JSON, $streamerIdInt: Int!) {
+	eventLinks: EventStreamers(where: { streamer: { equals: $streamerId } }, limit: 500) {
 		totalDocs
-	}
-	soloEvents: Events(where: { streamersPresent: { equals: $streamerIdJson }, grid: { exists: false } }) {
-		totalDocs
-	}
-	recentEvents: Events(where: { streamersPresent: { equals: $streamerIdJson } }, sort: "-date", limit: $recentLimit) {
 		docs {
 			id
-			title
-			date
+			event {
+				id
+				title
+				date
+				type
+				description
+				videoSlug
+				cover {
+					url
+					alt
+				}
+				grid {
+					id
+				}
+			}
 		}
 	}
-	gridCounts: GridCounts(streamerId: $streamerId) {
+	gridCounts: GridCounts(streamerId: $streamerIdInt) {
 		marathon
 		tournament
 		series

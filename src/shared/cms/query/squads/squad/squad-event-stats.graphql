@@ -1,0 +1,13 @@
+query GetSquadEventStats($epochIds: [Int!]!) {
+	getSquadEventStats(epochIds: $epochIds) {
+		totalEvents
+		eventsByMonth {
+			month
+			count
+		}
+		eventsByType {
+			type
+			count
+		}
+	}
+}

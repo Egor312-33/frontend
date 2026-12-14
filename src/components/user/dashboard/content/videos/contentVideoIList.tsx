@@ -87,8 +87,8 @@ export function ContentVideoList() {
 											<CameraOff className='text-primary h-6 w-6' />
 										</div>
 									)}
-									<div className='absolute right-1 bottom-1 rounded bg-black/70 px-1 py-0.5'>
-										<span className='text-[10px] leading-none font-medium text-white'>
+									<div className='absolute right-1 bottom-1 rounded bg-overlay-bg/70 px-1 py-0.5'>
+										<span className='text-[10px] leading-none font-medium text-overlay-fg'>
 											{TEMP_DURATION}
 										</span>
 									</div>

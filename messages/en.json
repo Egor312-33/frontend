@@ -263,5 +263,15 @@
 			"empty": "No epochs found",
 			"ongoing": "present"
 		}
+	},
+	"squadsPage": {
+		"badge": "Community",
+		"title": "Squads",
+		"description": "Group formats: marathons, tournaments and joint projects of our streamers.",
+		"stats": {
+			"squads": "{count, plural, one {# squad} other {# squads}}",
+			"streamers": "{count, plural, one {# streamer} other {# streamers}}",
+			"epochs": "{count, plural, one {# epoch} other {# epochs}}"
+		}
 	}
 }

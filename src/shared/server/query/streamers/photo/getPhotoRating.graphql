@@ -1,0 +1,9 @@
+# src/shared/server/query/streamers/photo/getPhotoRating.graphql
+# Рейтинг — независимые данные от лайков: отдельный запрос.
+query GetPhotoRating($photoId: Int!) {
+	getPhotoRating(photoId: $photoId) {
+		ratingCount
+		ratingAvg
+		myRating
+	}
+}

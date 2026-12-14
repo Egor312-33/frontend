@@ -62,8 +62,8 @@ export function SquadCard({ squad }: { squad: SquadDoc }) {
 					{isActive && (
 						<span className='border-border/50 bg-card/80 absolute top-3 right-3 flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium backdrop-blur'>
 							<span className='relative flex h-2 w-2'>
-								<span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60' />
-								<span className='relative inline-flex h-2 w-2 rounded-full bg-emerald-400' />
+								<span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-online opacity-60' />
+								<span className='relative inline-flex h-2 w-2 rounded-full bg-online' />
 							</span>
 							Активен
 						</span>

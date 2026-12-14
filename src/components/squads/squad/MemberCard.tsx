@@ -17,9 +17,9 @@ type EventDoc = NonNullable<GetSquadEventsQuery['Events']>['docs'][number]
 type Member = CurrentMember | PastMember
 
 export function MemberCard({ member, lastEvent }: { member: Member; lastEvent?: EventDoc }) {
-	const { streamer, role, joinDate } = member
-	const leaveDate = 'leaveDate' in member ? member.leaveDate : null
-	const isCurrent = !leaveDate
+	const { streamer, role, joinedAt } = member
+	const leftAt = 'leftAt' in member ? member.leftAt : null
+	const isCurrent = !leftAt
 
 	if (!streamer) return null
 
@@ -76,22 +76,22 @@ export function MemberCard({ member, lastEvent }: { member: Member; lastEvent?: 
 
 			<div className='border-border/30 border-t px-5 pt-3 pb-5'>
 				<div className='text-muted-foreground mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs'>
-					{isCurrent && joinDate && (
+					{isCurrent && joinedAt && (
 						<span className='flex items-center gap-1'>
-							<Calendar className='h-3 w-3 opacity-60' />В скваде с {formatDate(joinDate)}
+							<Calendar className='h-3 w-3 opacity-60' />В скваде с {formatDate(joinedAt)}
 						</span>
 					)}
 					{!isCurrent && (
 						<>
-							{joinDate && (
+							{joinedAt && (
 								<span className='flex items-center gap-1'>
-									<Calendar className='h-3 w-3 opacity-60' />с {formatDate(joinDate)}
+									<Calendar className='h-3 w-3 opacity-60' />с {formatDate(joinedAt)}
 								</span>
 							)}
-							{leaveDate && (
+							{leftAt && (
 								<span className='flex items-center gap-1'>
 									<UserX className='h-3 w-3 opacity-60' />
-									до {formatDate(leaveDate)}
+									до {formatDate(leftAt)}
 								</span>
 							)}
 						</>

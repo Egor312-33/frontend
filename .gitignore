@@ -49,3 +49,17 @@ public/_next-video
 
 
 /media
+
+# Additional build artifacts
+/dist
+/build
+
+# Logs
+*.log
+*_err.txt
+*_out.txt
+
+# Environment files
+.env
+.env.*
+!.env.example

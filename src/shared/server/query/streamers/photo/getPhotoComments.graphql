@@ -1,0 +1,18 @@
+# src/shared/server/query/streamers/photo/getPhotoComments.graphql
+query GetPhotoComments($input: GetPhotoCommentsInput!) {
+	getPhotoComments(input: $input) {
+		nextPageToken
+		comments {
+			id
+			text
+			createdAt
+			isMine
+			author {
+				id
+				userName
+				displayName
+				avatar
+			}
+		}
+	}
+}

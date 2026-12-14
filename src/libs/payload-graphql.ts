@@ -6,6 +6,18 @@ const CMS_API_KEY = process.env.CMS_API_KEY
 
 type CacheConfig = { revalidate?: number; tags?: string[] }
 
+type GraphQLErrorLike = { message: string; extensions?: { statusCode?: number } }
+
+type GraphQLResponse<TResult> = { data?: TResult | null; errors?: GraphQLErrorLike[] }
+
+/**
+ * Payload на отсутствующий документ отдаёт ошибку NotFound (404) вместе с `data: { Event: null }`.
+ * Для страниц это не сбой запроса, а штатное «не найдено» — отдаём данные, решает вызывающий код.
+ */
+function isNotFoundOnly<TResult>(json: GraphQLResponse<TResult>) {
+	return Boolean(json.data) && (json.errors ?? []).every(error => error.extensions?.statusCode === 404)
+}
+
 export async function payloadQuery<TResult, TVariables>(
 	document: TypedDocumentNode<TResult, TVariables>,
 	...args: TVariables extends Record<string, never>
@@ -24,7 +36,7 @@ export async function payloadQuery<TResult, TVariables>(
 		...(cache ? { next: cache } : { cache: 'no-store' as const })
 	})
 
-	const json = await res.json()
-	if (json.errors) throw new Error(json.errors[0].message)
+	const json = (await res.json()) as GraphQLResponse<TResult>
+	if (json.errors && !isNotFoundOnly(json)) throw new Error(json.errors[0].message)
 	return json.data as TResult
 }

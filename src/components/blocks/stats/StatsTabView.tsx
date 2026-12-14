@@ -4,9 +4,10 @@ import { StatRow } from './StatRow'
 import type { GetStreamerStatsQuery } from '@/shared/gql/cms/graphql'
 import { formatDate } from '@/utils/format-date'
 
-type StreamerStats = NonNullable<GetStreamerStatsQuery['StreamerStats']>
-type CountsType = StreamerStats['counts']
-type RecentEvents = StreamerStats['recentEvents']
+type CountsType = { all: number; events: number } & NonNullable<GetStreamerStatsQuery['gridCounts']>
+type RecentEvents = NonNullable<
+	NonNullable<NonNullable<GetStreamerStatsQuery['eventLinks']>['docs'][number]['event']>[]
+>
 
 interface StatsTabViewProps {
 	counts?: CountsType
@@ -56,7 +57,9 @@ export function StatsTabView({ counts, events }: StatsTabViewProps) {
 				</div>
 
 				<div className='space-y-3'>
-					{events ??
+					{(events?.length ?? 0) === 0 ? (
+						<p className='text-muted-foreground text-sm'>Последние эфиры появятся здесь</p>
+					) : (
 						events?.map(event => (
 							<div
 								key={event.id}
@@ -70,7 +73,8 @@ export function StatsTabView({ counts, events }: StatsTabViewProps) {
 									{event.title}
 								</p>
 							</div>
-						))}
+						))
+					)}
 				</div>
 			</div>
 		</div>

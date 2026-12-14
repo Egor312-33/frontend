@@ -65,8 +65,8 @@ export function CategoryCard({ slug, thumbnailUrl, title }: CategoryCardProps) {
 					</div>
 				)}
 
-				<div className='absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/90 via-black/50 to-transparent p-4 transition-all duration-250 group-hover:from-black/95'>
-					<p className='line-clamp-2 text-sm leading-snug font-bold text-white'>{title}</p>
+				<div className='absolute inset-0 flex flex-col justify-end bg-linear-to-t from-overlay-bg/90 via-overlay-bg/50 to-transparent p-4 transition-all duration-250 group-hover:from-overlay-bg/95'>
+					<p className='line-clamp-2 text-sm leading-snug font-bold text-overlay-fg'>{title}</p>
 				</div>
 
 				<div className='absolute top-2 right-2 flex gap-1.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100'>

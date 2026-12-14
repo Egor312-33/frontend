@@ -8,7 +8,7 @@ import { Fragment, ReactNode } from 'react'
 import { cn } from '@/components/lib/utils'
 
 const modalVariants = cva(
-	'relative w-full overflow-hidden rounded-2xl border bg-card shadow-[0_20px_60px_rgba(0,0,0,0.5)]',
+	'relative w-full overflow-hidden rounded-2xl border bg-card shadow-(--shadow-modal)',
 	{
 		variants: {
 			variant: {
